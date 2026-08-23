@@ -1,32 +1,33 @@
 # FA — Find Anonymity
 
-Break the trail. On your schedule. Nothing leaves the device.
+**FA** is an offline-first Android **privacy scheduler**. Your phone leaves an unbroken record of
+where it has been, because its radios never stop announcing it. FA cuts that record into pieces: on
+intervals you define, it switches **Wi-Fi**, **mobile data**, **airplane mode**, **Bluetooth** and
+**location** off and back on, so the continuous trail becomes a series of gaps you control. It also
+reboots the device on a timer, shows you what is actually being transmitted, and — under duress —
+locks the phone behind a password nobody can force out of you. Everything runs on the device: FA has
+**no internet permission at all**.
 
-Your phone keeps an unbroken record of where it has been, because its radios never stop announcing
-it. FA cuts that record into pieces. On intervals you define, it switches Wi-Fi, mobile data,
-airplane mode, Bluetooth and location off and back on, so the continuous trail becomes a series of
-gaps you control. It can reboot the device on a timer, show you exactly what is being transmitted,
-and — under duress — lock the phone behind a password nobody can force out of you.
+> **Open source.** Licensed under the **GNU General Public License v3.0** — free to use, study,
+> modify and redistribute under the same terms. See [LICENSE](LICENSE).
 
-Built for people who want their movement profile to be their own decision: journalists, activists,
-travellers, and anyone who would rather not be continuously locatable by default.
+> 💸 You spent this whole page worrying about who is tracking you, and the one party you have
+> successfully given nothing to is the person who built the countermeasure.
+> **Ko-fi:** [ko-fi.com/eversorhn](https://ko-fi.com/eversorhn)
+> **PayPal:** paypal.me/FAMarco
+> **Bitcoin:** `bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv`
 
-## Status / License
+Author / copyright: **© 2026 eVersor-HN**.
+This is the **official** distribution repository — get FA only from here:
+**https://github.com/eVersor-HN/FindAnonymity**
 
-Open-source software licensed under the **GNU General Public License v3.0**. The full text is in
-[LICENSE](LICENSE).
+---
 
-## Support the project
+## Local first, private by design
 
-- **Ko-fi:** https://ko-fi.com/eversorhn
-- **PayPal:** https://paypal.me/FAMarco
-- **Bitcoin:** `bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv`
-
-## Local first / private by design
-
-FA has **no internet permission at all**. There is no account, no telemetry, no analytics, no cloud
-component and no mandatory setup beyond granting the privileged access it needs to control your
-radios. Everything it does happens on your device, and everything it stores stays there.
+FA has no account, no telemetry, no analytics and no cloud component. It cannot phone home, because
+it never requests network access. The only privileged actions it takes are the documented system
+commands it runs on your behalf.
 
 Be clear-eyed about the boundaries, because they matter more than the marketing:
 
@@ -43,65 +44,110 @@ Be clear-eyed about the boundaries, because they matter more than the marketing:
 - FA controls radios, not individual apps. Pair it with a firewall if you want per-app control while
   staying online.
 
-## Official source
+---
 
-Author: **eVersor-HN**
-Official repository: **https://github.com/eVersor-HN/FindAnonymity**
+## Download & install
 
-Releases published anywhere else are not ours.
+1. Open the [**Releases**](https://github.com/eVersor-HN/FindAnonymity/releases) page and download
+   the latest **`FindAnonymity-<version>.apk`**.
+2. **Verify it is the genuine original** (see below) before installing it.
+3. On your phone, open the APK and allow installing from this source if prompted
+   ("Install unknown apps"). FA is sideloaded — it is **not** on the Play Store.
+4. Open **Setup** and grant root or Shizuku access.
 
-## Download / Install
+### Updating
 
-1. Download the signed APK from the [latest release](../../releases/latest).
-2. Verify it against the SHA-256 hash published in that release.
-3. Install it.
-4. Open Setup and grant root or Shizuku access.
+FA has no auto-update, by design — it has no network access. Download the newest signed APK and
+install it over the old one; the signing key is unchanged, so it updates in place and keeps your
+rules. **Settings → Updates** opens the releases page for you.
 
-**Updating:** FA has no auto-update, by design — it has no network access. Download the newest
-signed APK and install it over the old one; the signing key is unchanged, so it updates in place.
-Settings → Updates opens the releases page for you.
+---
 
-## Verify authenticity // SHA-256
+## ✅ Verify authenticity (SHA-256)
 
-Every published release lists the SHA-256 hash of each asset. Check the file you downloaded against
-that hash before installing it — a mismatch means the file is not the one we published.
+Every official release publishes the **SHA-256 checksum** of the APK. Comparing the checksum of your
+download against the published value proves the file is the **unmodified original** and was not
+tampered with.
 
-```bash
-sha256sum FindAnonymity-0.3.5.apk
+**v0.3.5 — `FindAnonymity-0.3.5.apk`:**
+
 ```
+d51617f1f5a0203d46c744a220710b7c1c6eb13891fbf297f8175a3a68a17416
+```
+
+The authoritative value for each release is published in that release's notes.
+
+**Check it:**
 
 ```powershell
-Get-FileHash FindAnonymity-0.3.5.apk -Algorithm SHA256
+# Windows (PowerShell)
+Get-FileHash .\FindAnonymity-0.3.5.apk -Algorithm SHA256
 ```
+
+```bash
+# macOS                                  # Linux
+shasum -a 256 FindAnonymity-0.3.5.apk    sha256sum FindAnonymity-0.3.5.apk
+```
+
+The printed hash must match the value above (case-insensitive). If it does **not** match, do **not**
+install the file — it is not the genuine FA build. The APK is signed with the release key
+`d35bd3c4f93c781853bfe7ae1d55dc64b477dbf6929dba908d19589730dc442a`; Android will refuse any later
+update that is not signed with the same key.
+
+---
 
 ## Features
 
-**CONTROL**
-- Schedule Wi-Fi, mobile data, airplane mode, Bluetooth and location independently, or set all of
-  them at once.
-- Repeating cycles from seconds to years, or clock schedules with on and off times on the weekdays
-  you pick — including windows that cross midnight.
-- Always on, always off, or left alone: every radio, your choice.
-- Timed reboots that return the device to its locked, encrypted-at-rest state.
+### Connectivity scheduler
 
-**PRIVACY**
-- No account, no telemetry, no network access.
-- Everything runs and stays on the device.
-- A live transmission monitor shows the byte rates actually leaving the device, the real state of
-  every radio, and the established outbound connections — including traffic that escapes while you
-  believe the device is dark.
+Control **Wi-Fi**, **mobile data**, **airplane mode**, **Bluetooth** and **location** independently,
+or set all of them at once. Each radio runs a repeating **cycle** (on 1 minute every 3 minutes, or
+any span from seconds to years) or a **clock schedule** — on and off times on the weekdays you pick,
+including windows that cross midnight such as 22:00 → 06:00. Always on, always off and unmanaged are
+there too, so FA only touches what you tell it to.
 
-**DURESS DEFENSE**
-- An optional panic-lock: rapid presses of the power button instantly replace your lock-screen
-  password with a long random string you have backed up elsewhere, and lock the device.
-- Keeps working even if FA itself is stopped or killed, and is restored after a reboot.
-- Arming requires two deliberate typed confirmations and a verified current credential, so it cannot
-  arm by accident or into a state where it would fail.
+Rules are enforced against wall-clock time from a fixed anchor, so a delayed wake-up never
+compounds: the next switch happens when it was due, not when the last one finished.
 
-**CLARITY**
-- Live countdown to the next change, in the app and in the notification.
-- 15 languages with full right-to-left support.
-- A cold cyberpunk-corpo terminal interface.
+### Timed reboots
+
+Reboot on an interval to clear volatile state and return the device to its **Before-First-Unlock**
+posture, where the encryption keys are not in memory and the data is far harder to extract. Useful
+on its own, and the reason a stolen-but-unlocked phone can lock itself again without you touching
+it.
+
+**Forced reboot** is a per-rule option: normally the reboot is driven by FA's foreground service, so
+stopping FA from the notification cancels it — convenient for you, but a thief could do the same.
+With *Force reboot* on, it runs from a detached privileged daemon that survives FA being stopped or
+killed. Root re-arms it on every boot; under Shizuku it fires once, since Shizuku is not running that
+early.
+
+### Panic-lock (duress defense)
+
+An optional watcher notices rapid power-button presses — say five within three seconds — and
+instantly replaces your lock-screen password with a long random string you have backed up
+externally, then locks the device. Under coercion you press a button and lock yourself out; the
+phone can no longer be unlocked on demand. It keeps working even if FA's own process is killed, and
+is restored after a reboot.
+
+Arming is deliberately hard to do by accident: two typed confirmations, and FA verifies your current
+lock-screen credential first, so it refuses to arm into a state where the rotation would silently
+fail.
+
+### Transmission monitor
+
+A live view of what the device is actually sending: byte rates with a 60-second history, the real
+state of every radio, and the established outbound connections. It flags the two things people
+usually miss — traffic leaving while Wi-Fi and mobile data are both off, and **airplane mode being
+bypassed** because Wi-Fi or data were switched back on top of it.
+
+### Everyday
+
+Live countdown to the next change in the app and in the notification, stop automation straight from
+the notification, **15 languages** with full right-to-left support, and a cold cyberpunk-corpo
+terminal interface.
+
+---
 
 ## System requirements
 
@@ -114,9 +160,35 @@ Get-FileHash FindAnonymity-0.3.5.apk -Algorithm SHA256
 | Timed reboots | ✅ | ✅ |
 | Panic-lock | ✅ | ⚠️ experimental |
 
-Root enables everything and is the recommended backend for the panic-lock. Under Shizuku the
-panic-lock is experimental: changing the lock-screen password is not dependable on every device, and
-protection ends at reboot without restoring itself. Test it on a spare device before relying on it.
+Root enables everything and is the recommended backend for the panic-lock: the watcher runs as a
+detached root daemon and FA re-arms it after a reboot. Under Shizuku (paired via Wireless Debugging,
+or root-mode Sui) the connectivity and reboot automation work fully, but the panic-lock is
+**experimental** — changing the lock-screen password from a shell-uid process is not dependable on
+every device, and protection ends at reboot with no auto re-arm. Test on a spare device first.
+
+---
+
+## Security notes
+
+- **No plaintext credentials at rest.** While the panic-lock is armed, the watcher holds its two
+  secrets in memory only; the on-disk copies are shredded and unlinked the moment it starts.
+- **Restoring protection after a reboot.** A reboot — including FA's own scheduled one — ends the
+  watcher, so FA restores it at boot from Keystore-encrypted, device-bound, app-private copies of the
+  credentials, which are cleared on disarm. If they are missing or privileged access is unavailable,
+  FA does not touch your password: it disarms and tells you, rather than leaving you believing you
+  are still protected.
+- **A stale credential cannot lock you out.** If a panic had already rotated your password, the
+  stored credential no longer matches, so a later trigger simply does nothing until you reconfigure.
+- **Real lockout risk remains.** The panic-lock sets a genuinely random password. If you lose your
+  external backup of it, you can be permanently locked out of your device, including possible data
+  loss. Test on a spare device before arming it on your daily phone.
+- The next password is generated with `SecureRandom`.
+- Backup and device-transfer extraction are disabled, so the stored credentials never leave the
+  device through a system backup.
+- Some manufacturers restrict background apps beyond Android's own limits. If automation stops
+  unexpectedly, allow FA to autostart in your system settings.
+
+---
 
 ## Build from source
 
@@ -142,28 +214,9 @@ keyPassword=…
 
 Without `keystore.properties` the release build stays unsigned.
 
-## Security / privacy notes
-
-These are the trust assumptions worth knowing before you rely on FA:
-
-- **No plaintext credentials at rest.** While the panic-lock is armed, its secrets live only in the
-  watcher's memory; the on-disk copies are shredded and removed the moment it starts.
-- **Restoring protection after a reboot.** A reboot — including FA's own scheduled one — ends the
-  watcher, so FA restores it at boot from encrypted, device-bound, app-private copies of the
-  credentials. These are cleared when you disarm. If they are missing, or privileged access is
-  unavailable, FA does not touch your password: it disarms and tells you, rather than leaving you
-  believing you are still protected.
-- **A stale credential cannot lock you out.** If a panic had already rotated your password, the
-  stored credential no longer matches, so a later trigger simply does nothing until you reconfigure.
-- **Real lockout risk remains.** The panic-lock sets a genuinely random password. If you lose your
-  external backup of it, you can be permanently locked out of your device, including possible data
-  loss. Test on a spare device first.
-- The next password is generated from a cryptographically secure random source.
-- **FA makes no network requests.** The only privileged actions it takes are the documented system
-  commands it runs on your behalf.
-- Some manufacturers restrict background apps beyond Android's own limits. If automation stops
-  unexpectedly, allow FA to autostart in your system settings.
+---
 
 ## License
 
-[GNU General Public License v3.0](LICENSE) © eVersor-HN.
+[GNU General Public License v3.0](LICENSE) © 2026 eVersor-HN. Full user-visible history is in
+[CHANGELOG.md](CHANGELOG.md).
