@@ -5,34 +5,34 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Event-horizon ring, outer bloom (fake neon glow) -->
+    <!-- Event-horizon ring, outer bloom (soft white halo instead of neon) -->
     <path
-        android:strokeColor="#66FCEE0A"
+        android:strokeColor="#40FFFFFF"
         android:strokeWidth="11"
         android:strokeLineCap="round"
         android:pathData="M64.3,25.8 A30,30 0 1,1 43.7,25.8" />
 
-    <!-- Event-horizon ring, crisp neon edge with a void gap at the top -->
+    <!-- Event-horizon ring, crisp edge with a void gap at the top -->
     <path
-        android:strokeColor="#FCEE0A"
+        android:strokeColor="#FFF4F4F4"
         android:strokeWidth="5"
         android:strokeLineCap="round"
         android:pathData="M64.3,25.8 A30,30 0 1,1 43.7,25.8" />
 
-    <!-- Inner cyberpunk accent ring (thin cyan, offset gap at bottom) -->
+    <!-- Inner accent ring (thin grey, offset gap at bottom) -->
     <path
-        android:strokeColor="#6634E7F5"
+        android:strokeColor="#73A8A8A8"
         android:strokeWidth="1.6"
         android:strokeLineCap="round"
         android:pathData="M43.7,73.4 A20,20 0 1,1 64.3,73.4" />
 
     <!-- Singularity core: soft glow -->
     <path
-        android:fillColor="#33FCEE0A"
+        android:fillColor="#33FFFFFF"
         android:pathData="M47,54 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0" />
 
     <!-- Singularity core: solid node -->
     <path
-        android:fillColor="#FCEE0A"
+        android:fillColor="#FFF4F4F4"
         android:pathData="M50,54 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
 </vector>

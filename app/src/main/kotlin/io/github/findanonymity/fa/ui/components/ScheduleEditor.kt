@@ -32,8 +32,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.data.model.ToggleRuleConfig
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 
 private val WEEKDAY_LABELS = intArrayOf(
     R.string.weekday_mon, R.string.weekday_tue, R.string.weekday_wed, R.string.weekday_thu,
@@ -102,8 +102,8 @@ fun ScheduleFields(rule: ToggleRuleConfig, onChange: (ToggleRuleConfig) -> Unit)
                     onClick = { onChange(rule.copy(scheduleDaysMask = rule.scheduleDaysMask xor (1 shl bit))) },
                     label = { Text(stringResource(WEEKDAY_LABELS[bit])) },
                     colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = CorpoCyan.copy(alpha = 0.20f),
-                        selectedLabelColor = CorpoCyan,
+                        selectedContainerColor = CorpoAccentMuted.copy(alpha = 0.20f),
+                        selectedLabelColor = CorpoAccentMuted,
                     ),
                 )
             }
@@ -113,13 +113,13 @@ fun ScheduleFields(rule: ToggleRuleConfig, onChange: (ToggleRuleConfig) -> Unit)
             CorpoOutlinedButton(
                 text = "${stringResource(R.string.schedule_from)} ${formatMinuteOfDay(rule.scheduleStartMinute)}",
                 onClick = { editing = WindowEdge.START },
-                accent = CorpoCyan,
+                accent = CorpoAccentMuted,
                 modifier = Modifier.weight(1f),
             )
             CorpoOutlinedButton(
                 text = "${stringResource(R.string.schedule_to)} ${formatMinuteOfDay(rule.scheduleEndMinute)}",
                 onClick = { editing = WindowEdge.END },
-                accent = CorpoCyan,
+                accent = CorpoAccentMuted,
                 modifier = Modifier.weight(1f),
             )
         }
@@ -140,7 +140,7 @@ fun ScheduleFields(rule: ToggleRuleConfig, onChange: (ToggleRuleConfig) -> Unit)
                     if (rule.scheduleOnDuringWindow) R.string.schedule_on_during else R.string.schedule_off_during,
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                color = if (rule.scheduleOnDuringWindow) CorpoYellow else MaterialTheme.colorScheme.onSurface,
+                color = if (rule.scheduleOnDuringWindow) CorpoAccent else MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.weight(1f).padding(end = 8.dp),
             )
             Switch(checked = rule.scheduleOnDuringWindow, onCheckedChange = null)

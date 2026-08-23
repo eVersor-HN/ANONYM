@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.findanonymity.fa.R
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.CorpoSteel
 
 private data class OnboardingStep(val titleRes: Int, val bodyRes: Int)
@@ -66,12 +66,12 @@ fun OnboardingScreen(onDone: () -> Unit) {
                             modifier = Modifier
                                 .weight(1f)
                                 .height(3.dp)
-                                .background(if (index <= stepIndex) CorpoYellow else CorpoSteel),
+                                .background(if (index <= stepIndex) CorpoAccent else CorpoSteel),
                         )
                     }
                 }
                 Spacer(modifier = Modifier.height(32.dp))
-                Text(stringResource(step.titleRes), style = MaterialTheme.typography.titleLarge, color = CorpoYellow)
+                Text(stringResource(step.titleRes), style = MaterialTheme.typography.titleLarge, color = CorpoAccent)
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(stringResource(step.bodyRes), style = MaterialTheme.typography.bodyLarge)
             }

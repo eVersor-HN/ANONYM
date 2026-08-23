@@ -9,13 +9,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 
 private val CorpoColorScheme = darkColorScheme(
-    primary = CorpoYellow,
+    primary = CorpoAccent,
     onPrimary = CorpoVoid,
-    secondary = CorpoCyan,
+    secondary = CorpoAccentMuted,
     onSecondary = CorpoVoid,
-    tertiary = CorpoAmber,
+    tertiary = CorpoWarn,
     onTertiary = CorpoVoid,
-    error = CorpoRed,
+    error = CorpoDanger,
     onError = CorpoVoid,
     background = CorpoVoid,
     onBackground = CorpoTextPrimary,

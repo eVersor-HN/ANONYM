@@ -37,10 +37,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoAmber
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoRed
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoDanger
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.MonoData
 
 private fun formatBytes(bytes: Long): String = when {
@@ -79,11 +79,11 @@ fun TransmissionMonitorScreen(
     ) { padding ->
         FormContainer(scaffoldPadding = padding) {
             if (state.leak) {
-                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoRed) {
+                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoDanger) {
                     Text(
                         stringResource(R.string.monitor_leak_title),
                         style = MaterialTheme.typography.titleSmall,
-                        color = CorpoRed,
+                        color = CorpoDanger,
                     )
                     Text(
                         stringResource(R.string.monitor_leak_body),
@@ -94,11 +94,11 @@ fun TransmissionMonitorScreen(
             }
 
             if (state.airplaneBypassed) {
-                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAmber) {
+                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoWarn) {
                     Text(
                         stringResource(R.string.monitor_bypass_title),
                         style = MaterialTheme.typography.titleSmall,
-                        color = CorpoAmber,
+                        color = CorpoWarn,
                     )
                     Text(
                         stringResource(R.string.monitor_bypass_body),
@@ -110,7 +110,7 @@ fun TransmissionMonitorScreen(
 
             // ── Live traffic ────────────────────────────────────────────────────────────────
             val active = state.txRate > 0 || state.rxRate > 0
-            val trafficAccent = if (active) CorpoYellow else CorpoCyan
+            val trafficAccent = if (active) CorpoAccent else CorpoAccentMuted
             TerminalCard(modifier = Modifier.fillMaxWidth(), accent = trafficAccent) {
                 Text(stringResource(R.string.monitor_traffic), style = MaterialTheme.typography.titleSmall, color = trafficAccent)
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
@@ -119,7 +119,7 @@ fun TransmissionMonitorScreen(
                         label = stringResource(R.string.monitor_sent),
                         rate = state.txRate,
                         session = state.txSession,
-                        accent = if (state.txRate > 0) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant,
+                        accent = if (state.txRate > 0) CorpoAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
                     RateColumn(
@@ -127,7 +127,9 @@ fun TransmissionMonitorScreen(
                         label = stringResource(R.string.monitor_received),
                         rate = state.rxRate,
                         session = state.rxSession,
-                        accent = if (state.rxRate > 0) CorpoCyan else MaterialTheme.colorScheme.onSurfaceVariant,
+                        // Same weight as sent: hue used to tell the two apart, lightness must not,
+                        // or received traffic would read as the less important of the two.
+                        accent = if (state.rxRate > 0) CorpoAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -140,7 +142,7 @@ fun TransmissionMonitorScreen(
                 }
                 Sparkline(
                     values = state.history,
-                    color = if (state.leak) CorpoRed else CorpoYellow,
+                    color = if (state.leak) CorpoDanger else CorpoAccent,
                     contentDescription = sparklineDescription,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -151,14 +153,16 @@ fun TransmissionMonitorScreen(
                     Text(
                         stringResource(R.string.monitor_quiet),
                         style = MaterialTheme.typography.bodySmall,
-                        color = CorpoCyan,
+                        color = CorpoAccentMuted,
                         modifier = Modifier.padding(top = 6.dp),
                     )
                 }
             }
 
             // ── Radio states ────────────────────────────────────────────────────────────────
-            val radiosAccent = if (state.radiosSilent) CorpoCyan else CorpoAmber
+            // Monochrome on purpose: radios being on is the information this screen reports, not a
+            // fault. Amber is left to the leak and bypass cards, which flag an actual contradiction.
+            val radiosAccent = if (state.radiosSilent) CorpoAccentMuted else CorpoAccent
             TerminalCard(modifier = Modifier.fillMaxWidth(), accent = radiosAccent) {
                 Text(stringResource(R.string.monitor_radios), style = MaterialTheme.typography.titleSmall, color = radiosAccent)
                 Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -172,7 +176,7 @@ fun TransmissionMonitorScreen(
 
             // ── Outbound connections ────────────────────────────────────────────────────────
             val connections = state.connections
-            val connectionsAccent = if (!connections.isNullOrEmpty()) CorpoAmber else CorpoCyan
+            val connectionsAccent = if (!connections.isNullOrEmpty()) CorpoAccent else CorpoAccentMuted
             TerminalCard(
                 modifier = Modifier.fillMaxWidth(),
                 accent = connectionsAccent,
@@ -187,20 +191,20 @@ fun TransmissionMonitorScreen(
                     state.connectionsError != null -> Text(
                         stringResource(R.string.monitor_connections_failed, state.connectionsError!!),
                         style = MaterialTheme.typography.bodySmall,
-                        color = CorpoAmber,
+                        color = CorpoWarn,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     connections.isNullOrEmpty() -> Text(
                         stringResource(R.string.monitor_connections_none),
                         style = MaterialTheme.typography.bodySmall,
-                        color = CorpoCyan,
+                        color = CorpoAccentMuted,
                         modifier = Modifier.padding(top = 4.dp),
                     )
                     else -> {
                         Text(
                             stringResource(R.string.monitor_connections_count, connections.size),
                             style = MaterialTheme.typography.bodyMedium,
-                            color = CorpoAmber,
+                            color = CorpoAccent,
                             modifier = Modifier.padding(top = 4.dp),
                         )
                         Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -235,11 +239,13 @@ fun TransmissionMonitorScreen(
             }
 
             // ── The "mobile data off is not radio off" explainer ─────────────────────────────
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAmber) {
+            // Always present and purely educational, so it stays monochrome; an amber card that
+            // never goes away trains the user to ignore amber.
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAccentMuted) {
                 Text(
                     stringResource(R.string.monitor_hint_title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = CorpoAmber,
+                    color = CorpoAccentMuted,
                 )
                 Text(
                     stringResource(R.string.monitor_hint_body),
@@ -294,9 +300,11 @@ private fun RateColumn(
 
 @Composable
 private fun RadioRow(iconRes: Int, label: String, on: Boolean, onIsSilent: Boolean = false) {
-    // Airplane mode is the one radio where "ON" means silence, so it reads cyan when enabled.
-    val good = if (onIsSilent) on else !on
-    val accent = if (good) CorpoCyan else CorpoAmber
+    // Airplane mode is the one radio where "ON" means silence, so it is the inverse of the others.
+    // Emitting reads bright, silent reads muted — lightness alone, so nothing here competes with
+    // the amber of a real warning elsewhere on the screen.
+    val silent = if (onIsSilent) on else !on
+    val accent = if (silent) CorpoAccentMuted else CorpoAccent
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Icon(painterResource(iconRes), contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
         Spacer(modifier = Modifier.width(8.dp))

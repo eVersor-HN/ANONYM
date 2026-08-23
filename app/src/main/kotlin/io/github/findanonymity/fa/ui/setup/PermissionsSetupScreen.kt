@@ -40,9 +40,9 @@ import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoAmber
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import kotlinx.coroutines.launch
 
 private fun isBatteryExempt(context: Context): Boolean =
@@ -89,11 +89,11 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
         },
     ) { padding ->
         FormContainer(scaffoldPadding = padding) {
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (rootReady) CorpoCyan else CorpoAmber) {
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (rootReady) CorpoAccentMuted else CorpoWarn) {
                 Text(stringResource(R.string.permissions_root_title), style = MaterialTheme.typography.titleSmall)
                 Text(
                     text = stringResource(if (rootReady) R.string.permissions_root_available else R.string.permissions_root_unavailable),
-                    color = if (rootReady) CorpoCyan else CorpoAmber,
+                    color = if (rootReady) CorpoAccentMuted else CorpoWarn,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (rootReady) {
@@ -110,14 +110,14 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                         Text(
                             stringResource(R.string.home_backend_none),
                             style = MaterialTheme.typography.bodySmall,
-                            color = CorpoAmber,
+                            color = CorpoWarn,
                             modifier = Modifier.padding(top = 6.dp),
                         )
                     }
                 }
             }
 
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (shizukuReady) CorpoCyan else CorpoAmber) {
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (shizukuReady) CorpoAccentMuted else CorpoWarn) {
                 Text(stringResource(R.string.permissions_shizuku_title), style = MaterialTheme.typography.titleSmall)
                 Text(
                     text = stringResource(
@@ -127,7 +127,7 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                             ShizukuAvailability.UNREACHABLE -> R.string.permissions_shizuku_unreachable
                         },
                     ),
-                    color = if (shizukuReady) CorpoCyan else CorpoAmber,
+                    color = if (shizukuReady) CorpoAccentMuted else CorpoWarn,
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (shizukuReady) {
@@ -146,7 +146,7 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                 }
             }
 
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (batteryExempt) CorpoCyan else CorpoAmber) {
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (batteryExempt) CorpoAccentMuted else CorpoWarn) {
                 Text(stringResource(R.string.permissions_battery_title), style = MaterialTheme.typography.titleSmall)
                 Text(
                     stringResource(R.string.permissions_battery_body),
@@ -164,11 +164,11 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                 }
             }
 
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAmber) {
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoWarn) {
                 Text(
                     stringResource(R.string.permissions_oem_title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = CorpoAmber,
+                    color = CorpoWarn,
                 )
                 Text(
                     stringResource(R.string.permissions_oem_body),
@@ -192,7 +192,7 @@ private fun GrantedStatus() {
         Text(
             stringResource(R.string.permissions_granted),
             style = MaterialTheme.typography.labelLarge,
-            color = CorpoCyan,
+            color = CorpoAccentMuted,
         )
     }
 }

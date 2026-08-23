@@ -69,10 +69,10 @@ import io.github.findanonymity.fa.service.RuleScheduler
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoAmber
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoRed
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoDanger
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.MonoData
 import kotlinx.coroutines.delay
 
@@ -125,7 +125,7 @@ fun HomeScreen(
                 title = {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (config.masterAutomationEnabled) {
-                            PulsingDot(CorpoCyan)
+                            PulsingDot(CorpoAccent)
                             Spacer(modifier = Modifier.width(10.dp))
                         }
                         Text(stringResource(R.string.home_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -136,7 +136,7 @@ fun HomeScreen(
                         Icon(
                             painterResource(R.drawable.ic_pulse),
                             contentDescription = stringResource(R.string.monitor_open),
-                            tint = CorpoCyan,
+                            tint = CorpoAccentMuted,
                         )
                     }
                     IconButton(onClick = onOpenSettings) {
@@ -178,11 +178,11 @@ fun HomeScreen(
             }
 
             item {
-                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoYellow, contentPadding = cardPad) {
+                TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAccent, contentPadding = cardPad) {
                     // On short screens the section title is dropped — the rows are self-explanatory
                     // and the space is what keeps the dashboard scroll-free.
                     if (!compact) {
-                        Text(stringResource(R.string.home_rules_title), style = MaterialTheme.typography.titleSmall, color = CorpoYellow)
+                        Text(stringResource(R.string.home_rules_title), style = MaterialTheme.typography.titleSmall, color = CorpoAccent)
                     }
                     Column(
                         modifier = Modifier.padding(top = if (compact) 0.dp else 8.dp),
@@ -203,7 +203,7 @@ fun HomeScreen(
                         text = stringResource(R.string.home_bulk),
                         onClick = onOpenBulk,
                         icon = painterResource(R.drawable.ic_tune),
-                        accent = CorpoCyan,
+                        accent = CorpoAccentMuted,
                         modifier = Modifier.fillMaxWidth().padding(top = if (compact) 6.dp else 8.dp),
                     )
                 }
@@ -211,7 +211,9 @@ fun HomeScreen(
 
             // One row tall: spanning the full width keeps wide screens from showing a void beside it.
             item(span = { GridItemSpan(maxLineSpan) }) {
-                val panicAccent = if (config.panicLock.armed) CorpoRed else CorpoAmber
+                // Disarmed is the resting state, not a caution: it stays monochrome so that the
+                // red of an armed panic-lock is the only thing on this screen shouting.
+                val panicAccent = if (config.panicLock.armed) CorpoDanger else CorpoAccentMuted
                 // Title lives in the row label itself — one line keeps the dashboard scroll-free.
                 TerminalCard(modifier = Modifier.fillMaxWidth(), accent = panicAccent, contentPadding = cardPad) {
                     RuleRowSurface(
@@ -267,7 +269,7 @@ private fun MasterSwitchCard(
 ) {
     // Card accent doubles as the title colour, so the "off" accent is a readable muted tone
     // rather than the hairline outline grey.
-    val accent = if (enabled) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant
+    val accent = if (enabled) CorpoAccent else MaterialTheme.colorScheme.onSurfaceVariant
     TerminalCard(modifier = Modifier.fillMaxWidth(), accent = accent, contentPadding = contentPadding) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -283,7 +285,7 @@ private fun MasterSwitchCard(
                 Text(
                     text = stringResource(if (enabled) R.string.home_automation_running else R.string.home_automation_stopped),
                     style = MaterialTheme.typography.bodySmall.merge(MonoData),
-                    color = if (enabled) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (enabled) CorpoAccent else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Switch(checked = enabled, onCheckedChange = onToggle)
@@ -293,7 +295,7 @@ private fun MasterSwitchCard(
             Text(
                 stringResource(R.string.home_backend_missing_note),
                 style = MaterialTheme.typography.bodySmall,
-                color = CorpoAmber,
+                color = CorpoWarn,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(top = 6.dp),
@@ -308,10 +310,10 @@ private fun BackendStatusCard(state: BackendState, onConnectShizuku: () -> Unit,
     val statusText: String
     val accent: Color
     when (state) {
-        is BackendState.RootAvailable -> { statusText = stringResource(R.string.home_backend_root); accent = CorpoCyan }
-        is BackendState.ShizukuAvailable -> { statusText = stringResource(R.string.home_backend_shizuku_ok); accent = CorpoCyan }
-        is BackendState.ShizukuNeedsPermission -> { statusText = stringResource(R.string.home_backend_shizuku_perm); accent = CorpoAmber }
-        is BackendState.NoneAvailable -> { statusText = stringResource(R.string.home_backend_none); accent = CorpoAmber }
+        is BackendState.RootAvailable -> { statusText = stringResource(R.string.home_backend_root); accent = CorpoAccentMuted }
+        is BackendState.ShizukuAvailable -> { statusText = stringResource(R.string.home_backend_shizuku_ok); accent = CorpoAccentMuted }
+        is BackendState.ShizukuNeedsPermission -> { statusText = stringResource(R.string.home_backend_shizuku_perm); accent = CorpoWarn }
+        is BackendState.NoneAvailable -> { statusText = stringResource(R.string.home_backend_none); accent = CorpoWarn }
     }
     // Connected → a quiet, single-line status. Needs action → an emphasised card with buttons.
     TerminalCard(modifier = Modifier.fillMaxWidth(), accent = accent, strip = !connected, contentPadding = contentPadding) {
@@ -394,8 +396,8 @@ private fun ToggleRuleRow(target: ToggleTarget, rule: ToggleRuleConfig, now: Lon
     }
     val color = when {
         !rule.enabled -> MaterialTheme.colorScheme.onSurfaceVariant
-        phase?.shouldBeOn == true -> CorpoYellow
-        else -> CorpoAmber
+        phase?.shouldBeOn == true -> CorpoAccent
+        else -> CorpoWarn
     }
     RuleRowSurface(painterResource(iconRes(target)), stringResource(target.labelRes), statusText, color, verticalPadding, onClick)
 }
@@ -415,7 +417,7 @@ private fun RebootRuleRow(rule: RebootRuleConfig, now: Long, verticalPadding: an
         painterResource(R.drawable.ic_reboot),
         stringResource(R.string.home_reboot_label),
         statusText,
-        if (rule.enabled) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant,
+        if (rule.enabled) CorpoAccent else MaterialTheme.colorScheme.onSurfaceVariant,
         verticalPadding,
         onClick,
     )

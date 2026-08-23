@@ -19,7 +19,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import io.github.findanonymity.fa.ui.theme.CorpoVoid
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 
 /** Angular, chamfered corner to match the HUD panels (never the default rounded pill). */
 private val CorpoButtonShape = CutCornerShape(topEnd = 10.dp)
@@ -34,7 +34,7 @@ fun CorpoButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    container: Color = CorpoYellow,
+    container: Color = CorpoAccent,
     onContainer: Color = CorpoVoid,
     icon: Painter? = null,
 ) {
@@ -56,7 +56,7 @@ fun CorpoOutlinedButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    accent: Color = CorpoYellow,
+    accent: Color = CorpoAccent,
     icon: Painter? = null,
 ) {
     OutlinedButton(

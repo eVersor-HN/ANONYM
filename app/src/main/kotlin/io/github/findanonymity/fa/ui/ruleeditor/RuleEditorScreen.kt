@@ -44,7 +44,7 @@ import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.DurationPicker
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.ScheduleFields
-import io.github.findanonymity.fa.ui.theme.CorpoRed
+import io.github.findanonymity.fa.ui.theme.CorpoDanger
 
 private fun ruleFor(config: AppConfig, target: ToggleTarget): ToggleRuleConfig = when (target) {
     ToggleTarget.WIFI -> config.wifiRule
@@ -137,7 +137,7 @@ fun ToggleRuleEditorScreen(
                     if (!isValid) {
                         Text(
                             stringResource(R.string.rule_editor_validation_error),
-                            color = CorpoRed,
+                            color = CorpoDanger,
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }
@@ -146,7 +146,7 @@ fun ToggleRuleEditorScreen(
                 if (currentRule.mode == ToggleMode.SCHEDULED) {
                     ScheduleFields(currentRule) { rule = it }
                     if (!isValid) {
-                        Text(stringResource(R.string.schedule_validation_error), color = CorpoRed, style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(R.string.schedule_validation_error), color = CorpoDanger, style = MaterialTheme.typography.bodySmall)
                     }
                 }
 
@@ -286,13 +286,13 @@ fun BulkRuleEditorScreen(
                     onCheckedChange = { rule = rule.copy(startOn = it) },
                 )
                 if (!isValid) {
-                    Text(stringResource(R.string.rule_editor_validation_error), color = CorpoRed, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.rule_editor_validation_error), color = CorpoDanger, style = MaterialTheme.typography.bodySmall)
                 }
             }
             if (rule.mode == ToggleMode.SCHEDULED) {
                 ScheduleFields(rule) { rule = it }
                 if (!isValid) {
-                    Text(stringResource(R.string.schedule_validation_error), color = CorpoRed, style = MaterialTheme.typography.bodySmall)
+                    Text(stringResource(R.string.schedule_validation_error), color = CorpoDanger, style = MaterialTheme.typography.bodySmall)
                 }
             }
 

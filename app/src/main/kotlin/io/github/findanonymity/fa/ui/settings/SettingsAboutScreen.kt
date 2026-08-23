@@ -48,8 +48,8 @@ import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.MonoData
 
 private const val GITHUB_URL = "https://github.com/eVersor-HN/FindAnonymity"
@@ -122,7 +122,7 @@ fun SettingsAboutScreen(
                                 text = {
                                     Text(
                                         language.nativeName,
-                                        color = if (selected) CorpoCyan else MaterialTheme.colorScheme.onSurface,
+                                        color = if (selected) CorpoAccentMuted else MaterialTheme.colorScheme.onSurface,
                                     )
                                 },
                                 trailingIcon = {
@@ -130,7 +130,7 @@ fun SettingsAboutScreen(
                                         Icon(
                                             Icons.Filled.Check,
                                             contentDescription = null,
-                                            tint = CorpoCyan,
+                                            tint = CorpoAccentMuted,
                                             modifier = Modifier.size(18.dp),
                                         )
                                     }
@@ -218,7 +218,7 @@ fun SettingsAboutScreen(
                 Text(
                     stringResource(R.string.settings_about_author),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = CorpoYellow,
+                    color = CorpoAccent,
                     modifier = Modifier.padding(top = 4.dp),
                 )
                 Row(

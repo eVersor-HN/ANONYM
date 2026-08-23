@@ -50,9 +50,9 @@ import io.github.findanonymity.fa.panic.PanicDaemonInstaller
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoAmber
-import io.github.findanonymity.fa.ui.theme.CorpoRed
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.CorpoDanger
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.MonoData
 
 /** Minimums the generator/daemon enforce anyway — surfaced here so the fields never lie. */
@@ -113,7 +113,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
         if (armStep == 1) {
             AlertDialog(
                 onDismissRequest = { armStep = 0 },
-                title = { Text(stringResource(R.string.panic_arm_dialog_title), color = CorpoRed) },
+                title = { Text(stringResource(R.string.panic_arm_dialog_title), color = CorpoDanger) },
                 text = {
                     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                         Text(
@@ -133,7 +133,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                         Text(
                             phrase,
                             style = MaterialTheme.typography.titleMedium,
-                            color = CorpoYellow,
+                            color = CorpoAccent,
                             modifier = Modifier.padding(top = 8.dp),
                         )
                         OutlinedTextField(
@@ -154,7 +154,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             armStep = 2
                         },
                     ) {
-                        Text(stringResource(R.string.panic_confirm_continue), color = if (phraseOk) CorpoRed else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.panic_confirm_continue), color = if (phraseOk) CorpoDanger else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 dismissButton = {
@@ -169,14 +169,14 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
             val codeOk = codeInput.trim() == verifyCode
             AlertDialog(
                 onDismissRequest = { armStep = 0 },
-                title = { Text(stringResource(R.string.panic_confirm_code_title), color = CorpoRed) },
+                title = { Text(stringResource(R.string.panic_confirm_code_title), color = CorpoDanger) },
                 text = {
                     Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
                         Text(stringResource(R.string.panic_confirm_code_body), style = MaterialTheme.typography.bodySmall)
                         Text(
                             verifyCode,
                             style = MaterialTheme.typography.titleLarge,
-                            color = CorpoYellow,
+                            color = CorpoAccent,
                             modifier = Modifier.padding(top = 12.dp),
                         )
                         OutlinedTextField(
@@ -199,7 +199,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             viewModel.confirmBackupAndArm()
                         },
                     ) {
-                        Text(stringResource(R.string.panic_arm), color = if (codeOk) CorpoRed else MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(stringResource(R.string.panic_arm), color = if (codeOk) CorpoDanger else MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 dismissButton = {
@@ -228,7 +228,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                 Text(
                     stringResource(R.string.panic_warning_title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = CorpoRed,
+                    color = CorpoDanger,
                 )
                 Text(
                     stringResource(R.string.panic_warning_body),
@@ -247,12 +247,12 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                         Text(
                             stringResource(R.string.panic_status_armed),
                             style = MaterialTheme.typography.titleMedium,
-                            color = CorpoRed,
+                            color = CorpoDanger,
                         )
                         val (daemonText, daemonColor) = when (daemonRunning) {
                             null -> R.string.panic_daemon_checking to MaterialTheme.colorScheme.onSurfaceVariant
-                            true -> R.string.panic_daemon_running to CorpoYellow
-                            false -> R.string.panic_daemon_not_running to CorpoRed
+                            true -> R.string.panic_daemon_running to CorpoAccent
+                            false -> R.string.panic_daemon_not_running to CorpoDanger
                         }
                         Text(
                             stringResource(daemonText),
@@ -265,7 +265,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             text = stringResource(if (isBusy) R.string.common_working else R.string.panic_disarm),
                             onClick = { viewModel.disarm() },
                             enabled = !isBusy,
-                            container = CorpoRed,
+                            container = CorpoDanger,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         )
                     }
@@ -283,7 +283,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             Text(
                                 stringResource(R.string.panic_shizuku_experimental_title),
                                 style = MaterialTheme.typography.titleSmall,
-                                color = CorpoAmber,
+                                color = CorpoWarn,
                             )
                             Text(
                                 stringResource(R.string.panic_shizuku_experimental_body),
@@ -373,7 +373,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             Text(
                                 stringResource(R.string.panic_next_password_title),
                                 style = MaterialTheme.typography.titleSmall,
-                                color = CorpoYellow,
+                                color = CorpoAccent,
                             )
                             SelectionContainer {
                                 Text(
@@ -419,7 +419,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                                 enabled = backupConfirmed &&
                                     (currentCredential.isNotEmpty() || hasStoredCredential) &&
                                     !isBusy,
-                                container = CorpoRed,
+                                container = CorpoDanger,
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             )
                             // Failures belong next to the button that caused them, not at the
@@ -443,18 +443,18 @@ private fun ArmFailureText(
 ) {
     when (armResult) {
         is PanicDaemonInstaller.ArmResult.CommandFailed ->
-            Text(armResult.message, color = CorpoRed, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+            Text(armResult.message, color = CorpoDanger, style = MaterialTheme.typography.bodySmall, modifier = modifier)
         PanicDaemonInstaller.ArmResult.NoPowerKeyDeviceFound ->
             Text(
                 stringResource(R.string.panic_no_power_device),
-                color = CorpoRed,
+                color = CorpoDanger,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = modifier,
             )
         PanicDaemonInstaller.ArmResult.CredentialRejected ->
             Text(
                 stringResource(R.string.panic_credential_rejected),
-                color = CorpoRed,
+                color = CorpoDanger,
                 style = MaterialTheme.typography.bodySmall,
                 modifier = modifier,
             )

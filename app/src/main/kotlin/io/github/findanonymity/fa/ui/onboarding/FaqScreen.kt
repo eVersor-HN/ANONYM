@@ -32,8 +32,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoCyan
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 
 private data class FaqEntry(val questionRes: Int, val answerRes: Int)
 
@@ -94,11 +94,11 @@ fun FaqScreen(onBack: () -> Unit) {
                 // Compact getting-started checklist: all six steps fit one portrait screen; the
                 // FAQ starts below the fold.
                 item {
-                    TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoCyan) {
+                    TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAccentMuted) {
                         Text(
                             stringResource(R.string.faq_tutorial_title),
                             style = MaterialTheme.typography.titleSmall,
-                            color = CorpoCyan,
+                            color = CorpoAccentMuted,
                             modifier = Modifier.padding(bottom = 8.dp),
                         )
                         TUTORIAL_STEPS.forEach { step ->
@@ -111,7 +111,7 @@ fun FaqScreen(onBack: () -> Unit) {
                     Text(
                         stringResource(R.string.faq_title),
                         style = MaterialTheme.typography.titleMedium,
-                        color = CorpoYellow,
+                        color = CorpoAccent,
                         modifier = Modifier.padding(top = 8.dp),
                     )
                 }
@@ -120,7 +120,7 @@ fun FaqScreen(onBack: () -> Unit) {
                         Text(
                             stringResource(entry.questionRes),
                             style = MaterialTheme.typography.titleSmall,
-                            color = CorpoYellow,
+                            color = CorpoAccent,
                         )
                         Text(
                             stringResource(entry.answerRes),
@@ -145,13 +145,13 @@ private fun TutorialRow(icon: Painter, titleRes: Int, bodyRes: Int) {
         Box(
             modifier = Modifier
                 .size(32.dp)
-                .background(CorpoCyan.copy(alpha = 0.15f), CircleShape),
+                .background(CorpoAccentMuted.copy(alpha = 0.15f), CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(icon, contentDescription = null, tint = CorpoCyan, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, tint = CorpoAccentMuted, modifier = Modifier.size(18.dp))
         }
         Column(modifier = Modifier.padding(start = 12.dp)) {
-            Text(stringResource(titleRes), style = MaterialTheme.typography.labelLarge, color = CorpoYellow)
+            Text(stringResource(titleRes), style = MaterialTheme.typography.labelLarge, color = CorpoAccent)
             Text(
                 stringResource(bodyRes),
                 style = MaterialTheme.typography.bodySmall,
