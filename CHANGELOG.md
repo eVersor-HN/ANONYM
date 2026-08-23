@@ -65,4 +65,12 @@ Built forward. Tracked clearly. Newest first.
 
 - Much smaller download.
 - Experimental panic-lock support without root, via Shizuku.
+
+## 0.1.1 — 2026-08-19
+
 - The panic-lock is restored automatically after a reboot, with its credentials kept encrypted while armed.
+
+## 0.1.0 — 2026-08-19
+
+- First release: schedule Wi-Fi, mobile data and airplane mode on and off, with timed reboots and an optional panic-lock.
+- Available in 15 languages.
