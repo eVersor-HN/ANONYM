@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -51,7 +53,13 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 .padding(24.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column {
+            // The body scrolls so the navigation buttons stay on screen at large font scales
+            // and in landscape, no matter how long a step's copy is.
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .verticalScroll(rememberScrollState()),
+            ) {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     ONBOARDING_STEPS.indices.forEach { index ->
                         Box(

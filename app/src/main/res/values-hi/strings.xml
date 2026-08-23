@@ -5,8 +5,6 @@
     <!-- सामान्य -->
     <string name="common_save">सहेजें</string>
     <string name="common_back">वापस</string>
-    <string name="common_cancel">रद्द करें</string>
-    <string name="common_confirm">पुष्टि करें</string>
 
     <!-- लक्ष्य -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">ऑटोमेशन</string>
     <string name="home_automation_running">चल रहा है</string>
     <string name="home_automation_stopped">रुका हुआ है</string>
-    <string name="home_no_backend_title">कोई विशेषाधिकृत एक्सेस नहीं</string>
-    <string name="home_no_backend_body">न तो root और न ही Shizuku उपलब्ध है — नियम नहीं चल सकते।</string>
-    <string name="home_no_backend_button">सेटअप करें</string>
     <string name="home_rules_title">नियम</string>
-    <string name="home_panic_title">पैनिक फ़ीचर</string>
+    <string name="home_panic_title">पैनिक-लॉक</string>
     <string name="home_panic_armed">सक्रिय</string>
     <string name="home_panic_disarmed">सक्रिय नहीं</string>
-    <string name="home_panic_configure">पैनिक फ़ीचर कॉन्फ़िगर करें</string>
     <string name="home_status_disabled">अक्षम</string>
     <string name="home_status_always_on">हमेशा चालू</string>
     <string name="home_status_always_off">हमेशा बंद</string>
@@ -60,9 +54,8 @@
     <!-- फ़ोरग्राउंड सेवा सूचना -->
     <string name="notification_initializing">आरंभ किया जा रहा है …</string>
     <string name="notification_unmanaged">%1$s: अप्रबंधित</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (अगला बदलाव %3$s में)</string>
-    <string name="notification_reboot_line">रीबूट: %1$s में</string>
+    <string name="notification_toggle_line">%1$s: %2$s · अगला बदलाव %3$s</string>
+    <string name="notification_reboot_line">रीबूट: %1$s</string>
     <string name="notification_channel_name">FA ऑटोमेशन स्थिति</string>
     <string name="notification_title">FA — ऑटोमेशन सक्रिय</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">बारे में</string>
     <string name="settings_version">संस्करण</string>
     <string name="settings_license">लाइसेंस</string>
-    <string name="settings_source">स्रोत कोड</string>
     <string name="settings_help_faq">सहायता और सामान्य प्रश्न</string>
     <string name="settings_onboarding_replay">परिचय फिर से दिखाएँ</string>
     <string name="settings_no_internet_note">FA कभी भी इंटरनेट एक्सेस का अनुरोध नहीं करता — सब कुछ पूरी तरह ऑफ़लाइन, डिवाइस पर ही चलता है।</string>
 
     <!-- परिचय -->
     <string name="onboarding_step1_title">FA क्या करता है</string>
-    <string name="onboarding_step1_body">FA आपके द्वारा तय किए गए शेड्यूल पर Wi-Fi, मोबाइल डेटा और एयरप्लेन मोड को चालू-बंद करता है — सेकंडों से लेकर वर्षों तक — और आपके डिवाइस को एक अंतराल पर रीबूट भी कर सकता है। सब कुछ स्थानीय रूप से चलता है; FA कभी इंटरनेट से नहीं जुड़ता।</string>
+    <string name="onboarding_step1_body">FA आपके द्वारा तय किए गए शेड्यूल पर Wi-Fi, मोबाइल डेटा, एयरप्लेन मोड, ब्लूटूथ और लोकेशन को चालू-बंद करता है — सेकंडों से लेकर वर्षों तक — और आपके डिवाइस को एक अंतराल पर रीबूट भी कर सकता है। सब कुछ स्थानीय रूप से चलता है; FA कभी इंटरनेट से नहीं जुड़ता।</string>
     <string name="onboarding_step2_title">विशेषाधिकृत एक्सेस की आवश्यकता क्यों है</string>
     <string name="onboarding_step2_body">Android 10 के बाद से, ऐप्स सीधे Wi-Fi या मोबाइल डेटा को टॉगल नहीं कर सकते, और रीबूट के लिए भी उच्च-स्तरीय एक्सेस चाहिए। इन सिस्टम कमांड को चलाने के लिए FA को या तो Shizuku (root की ज़रूरत नहीं, वायरलेस डिबगिंग के ज़रिए एक बार पेयर करना होता है) या root एक्सेस चाहिए।</string>
     <string name="onboarding_step3_title">Shizuku या Root सेटअप करना</string>
     <string name="onboarding_step3_body">होम स्क्रीन बैनर से सेटअप खोलें। Shizuku के लिए root की ज़रूरत नहीं — बस डेवलपर विकल्प ← वायरलेस डिबगिंग के ज़रिए एक बार पेयरिंग करनी होती है। अगर आपका डिवाइस रूटेड है, तो FA इसे अपने आप पहचानकर उपयोग करता है।</string>
     <string name="onboarding_step4_title">एक नियम बनाना</string>
-    <string name="onboarding_step4_body">इसे कॉन्फ़िगर करने के लिए होम स्क्रीन पर किसी भी नियम (Wi-Fi, मोबाइल डेटा, एयरप्लेन मोड, या रीबूट) पर टैप करें: एक मोड चुनें, यह सेट करें कि यह कितनी बार चक्र करे और कितनी देर चालू रहे, फिर शुरू करने के लिए मुख्य स्विच चालू करें।</string>
-    <string name="onboarding_step5_title">पैनिक फ़ीचर</string>
-    <string name="onboarding_step5_body">एक वैकल्पिक, केवल-root फ़ीचर: पावर बटन को 5 बार दबाने से आपके डिवाइस पर एक बिल्कुल नया, यादृच्छिक पासवर्ड सेट हो जाता है और वह तुरंत लॉक हो जाता है। यह जोखिम भरा है — इसे सक्रिय करने से पहले इसकी सेटअप स्क्रीन पर दी गई चेतावनियाँ ध्यान से पढ़ें।</string>
+    <string name="onboarding_step4_body">इसे कॉन्फ़िगर करने के लिए होम स्क्रीन पर किसी भी नियम (Wi-Fi, मोबाइल डेटा, एयरप्लेन मोड, ब्लूटूथ, लोकेशन, या रीबूट) पर टैप करें: एक मोड चुनें, यह सेट करें कि यह कितनी बार चक्र करे और कितनी देर चालू रहे, फिर शुरू करने के लिए मुख्य स्विच चालू करें।</string>
+    <string name="onboarding_step5_title">पैनिक-लॉक</string>
+    <string name="onboarding_step5_body">एक वैकल्पिक फ़ीचर (root अनुशंसित, Shizuku प्रयोगात्मक): पावर बटन को जल्दी-जल्दी कई बार दबाने से आपके डिवाइस पर एक बिल्कुल नया, यादृच्छिक पासवर्ड सेट हो जाता है और वह तुरंत लॉक हो जाता है। यह जोखिम भरा है — इसे सक्रिय करने से पहले इसकी सेटअप स्क्रीन पर दी गई चेतावनियाँ ध्यान से पढ़ें।</string>
     <string name="onboarding_next">अगला</string>
     <string name="onboarding_back">वापस</string>
     <string name="onboarding_done">शुरू करें</string>
@@ -126,7 +118,7 @@
     <!-- सामान्य प्रश्न -->
     <string name="faq_title">सहायता और सामान्य प्रश्न</string>
     <string name="faq_q1">FA असल में क्या करता है?</string>
-    <string name="faq_a1">यह आपके तय किए शेड्यूल पर Wi-Fi, मोबाइल डेटा और एयरप्लेन मोड को अपने आप चालू/बंद करता है, और आपके डिवाइस को समय-समय पर रीबूट कर सकता है। पूरी तरह ऑफ़लाइन, बिना किसी अकाउंट, बिना किसी ट्रैकिंग के।</string>
+    <string name="faq_a1">यह आपके तय किए शेड्यूल पर Wi-Fi, मोबाइल डेटा, एयरप्लेन मोड, ब्लूटूथ और लोकेशन को अपने आप चालू/बंद करता है, और आपके डिवाइस को समय-समय पर रीबूट कर सकता है। पूरी तरह ऑफ़लाइन, बिना किसी अकाउंट, बिना किसी ट्रैकिंग के।</string>
     <string name="faq_q2">इसे Root या Shizuku की ज़रूरत क्यों है?</string>
     <string name="faq_a2">Android 10 के बाद से Android ने सामान्य ऐप्स को Wi-Fi/मोबाइल डेटा टॉगल करने से रोक दिया है, और डिवाइस रीबूट के लिए हमेशा उच्च-स्तरीय एक्सेस चाहिए होता है। ये सिस्टम कमांड चलाने का एकमात्र तरीका Root या Shizuku (एक बिना-root, ADB-आधारित अनुमति ब्रिज) ही है।</string>
     <string name="faq_q3">Root और Shizuku में क्या फ़र्क़ है?</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">नहीं। FA के पास बिल्कुल भी इंटरनेट अनुमति नहीं है — सब कुछ आपके डिवाइस पर स्थानीय रूप से चलता है।</string>
     <string name="faq_q6">इकाई के रूप में महीने/वर्ष चुनने पर क्या होता है?</string>
     <string name="faq_a6">सरलता के लिए इन्हें एक निश्चित 30-दिन / 365-दिन की अवधि के रूप में अनुमानित किया जाता है, न कि सटीक कैलेंडर महीनों/वर्षों के रूप में।</string>
-    <string name="faq_q7">क्या पैनिक फ़ीचर सुरक्षित है?</string>
+    <string name="faq_q7">क्या पैनिक-लॉक सुरक्षित है?</string>
     <string name="faq_a7">अगर कुछ गलत हो जाए तो इसमें आपके डिवाइस से हमेशा के लिए लॉक हो जाने का वास्तविक जोखिम है। इसकी सेटअप स्क्रीन की चेतावनियाँ ध्यान से पढ़ें, और अपने रोज़मर्रा के फ़ोन पर इसे सक्रिय करने से पहले किसी अतिरिक्त डिवाइस पर इसका परीक्षण करें।</string>
     <string name="faq_q8">मेरा निर्माता बैकग्राउंड सर्विस को बार-बार बंद क्यों करता रहता है?</string>
     <string name="faq_a8">कुछ निर्माता (Xiaomi, Huawei, Oppo, आदि) Android के अपने बैटरी ऑप्टिमाइज़ेशन से आगे बढ़कर बैकग्राउंड ऐप्स को प्रतिबंधित करते हैं। \"Autostart\" या \"Manage app launch\" जैसी सेटिंग खोजें और वहाँ FA को अनुमति दें।</string>
@@ -147,22 +139,119 @@
     <string name="faq_a10">कोई टेलीमेट्री नहीं, कोई एनालिटिक्स नहीं, कोई अकाउंट नहीं — ऐप के पास बिल्कुल भी नेटवर्क अनुमति नहीं है।</string>
 
     <!-- पैनिक फ़ीचर -->
-    <string name="panic_setup_title">पैनिक फ़ीचर</string>
+    <string name="panic_setup_title">पैनिक-लॉक</string>
     <string name="panic_warning_title">⚠ स्थायी रूप से लॉक होने का वास्तविक जोखिम</string>
-    <string name="panic_warning_body">सक्रिय होने पर यह फ़ीचर आपके डिवाइस पर एक वास्तविक रूप से यादृच्छिक पासवर्ड सेट करता है। अगर यह विफल हो जाता है, या आप अगले पासवर्ड का अपना बाहरी बैकअप खो देते हैं, तो आप अपने डिवाइस से हमेशा के लिए लॉक हो सकते हैं — जिसमें डेटा खोने की संभावना भी शामिल है। केवल Root। इसे अपने रोज़मर्रा के फ़ोन पर सक्रिय करने से पहले किसी अतिरिक्त डिवाइस पर परीक्षण करें।</string>
+    <string name="panic_warning_body">सक्रिय होने पर यह फ़ीचर आपके डिवाइस पर एक वास्तविक रूप से यादृच्छिक पासवर्ड सेट करता है। अगर यह विफल हो जाता है, या आप अगले पासवर्ड का अपना बाहरी बैकअप खो देते हैं, तो आप अपने डिवाइस से हमेशा के लिए लॉक हो सकते हैं — जिसमें डेटा खोने की संभावना भी शामिल है। root अनुशंसित बैकएंड है; Shizuku प्रयोगात्मक है। इसे अपने रोज़मर्रा के फ़ोन पर सक्रिय करने से पहले किसी अतिरिक्त डिवाइस पर परीक्षण करें।</string>
     <string name="panic_password_length">पासवर्ड की लंबाई</string>
     <string name="panic_press_count">पावर बटन दबाने की संख्या</string>
     <string name="panic_window">समय विंडो (सेकंड में)</string>
     <string name="panic_next_password_title">अगला पासवर्ड (इसे अभी ऐप के बाहर सहेजें)</string>
     <string name="panic_generate_preview">नया अगला-पासवर्ड जनरेट करें</string>
     <string name="panic_backup_confirm_label">मैंने यह पासवर्ड ऐप के बाहर सुरक्षित रूप से सहेज लिया है</string>
-    <string name="panic_backup_confirm_hint">सक्रिय करने के लिए CONFIRM टाइप करें</string>
     <string name="panic_arm">पैनिक फ़ीचर सक्रिय करें</string>
     <string name="panic_disarm">निष्क्रिय करें</string>
     <string name="panic_current_credential_label">वर्तमान लॉक स्क्रीन पासवर्ड</string>
-    <string name="panic_current_credential_hint">डिवाइस पर एन्क्रिप्टेड रूप से संग्रहीत, पासवर्ड को विश्वसनीय रूप से बदलने के लिए स्थानीय रूप से आवश्यक</string>
+    <string name="panic_current_credential_hint">डिवाइस पर एन्क्रिप्टेड रूप से संग्रहीत, पासवर्ड को विश्वसनीय रूप से बदलने के लिए स्थानीय रूप से आवश्यक। PIN के लिए अंक दर्ज करें; पैटर्न के लिए बिंदुओं का क्रम अंकों (1–9) के रूप में दर्ज करें।</string>
     <string name="panic_status_armed">सक्रिय</string>
-    <string name="panic_status_disarmed">सक्रिय नहीं</string>
-    <string name="panic_root_required">पैनिक फ़ीचर के लिए root आवश्यक है — इस फ़ीचर के लिए Shizuku समर्थित नहीं है।</string>
     <string name="panic_no_power_device">पावर की इनपुट डिवाइस नहीं मिला — यह डिवाइस समर्थित नहीं हो सकता।</string>
+    <string name="countdown_with_days">%1$d दिन %2$s</string>
+    <string name="notification_no_timed_changes">कोई समयबद्ध बदलाव निर्धारित नहीं</string>
+    <string name="notification_channel_alerts">FA अलर्ट</string>
+    <string name="notification_panic_rearm_failed_title">पैनिक-लॉक फिर से सक्रिय नहीं हुआ</string>
+    <string name="notification_panic_rearm_failed_body">रीबूट के बाद पैनिक-लॉक फिर से शुरू नहीं हो सका और निष्क्रिय कर दिया गया है। इसे फिर से सक्रिय करने के लिए FA खोलें।</string>
+    <string name="panic_copy_password">पासवर्ड कॉपी करें</string>
+    <string name="panic_copied">क्लिपबोर्ड पर कॉपी किया गया</string>
+    <string name="panic_daemon_running">वॉचर डेमन चल रहा है</string>
+    <string name="panic_daemon_not_running">वॉचर डेमन नहीं चल रहा — निष्क्रिय करके फिर से सक्रिय करें</string>
+    <string name="panic_daemon_checking">वॉचर डेमन की जाँच हो रही है …</string>
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">काम चल रहा है …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">लोकेशन</string>
+    <string name="mode_scheduled">शेड्यूल</string>
+    <string name="weekday_mon">सोम</string>
+    <string name="weekday_tue">मंगल</string>
+    <string name="weekday_wed">बुध</string>
+    <string name="weekday_thu">गुरु</string>
+    <string name="weekday_fri">शुक्र</string>
+    <string name="weekday_sat">शनि</string>
+    <string name="weekday_sun">रवि</string>
+    <string name="schedule_days">दिन</string>
+    <string name="schedule_from">से</string>
+    <string name="schedule_to">तक</string>
+    <string name="schedule_on_during">विंडो के दौरान रेडियो चालू (बाहर बंद)</string>
+    <string name="schedule_off_during">विंडो के दौरान रेडियो बंद (बाहर चालू)</string>
+    <string name="schedule_validation_error">कम से कम एक दिन चुनें, और समाप्ति समय शुरुआत के समय से अलग रखें (22:00 → 06:00 जैसी रात भर की विंडो ठीक है)।</string>
+    <string name="home_backend_title">बैकएंड</string>
+    <string name="home_backend_root">Root जुड़ा है</string>
+    <string name="home_backend_shizuku_ok">Shizuku जुड़ा है</string>
+    <string name="home_backend_shizuku_perm">Shizuku मिला — कनेक्ट पर टैप करें</string>
+    <string name="home_backend_none">कोई बैकएंड नहीं (root या Shizuku)</string>
+    <string name="home_backend_missing_note">जब तक root या Shizuku सेटअप नहीं होता, नियम नहीं चल सकते।</string>
+    <string name="home_backend_connect">Shizuku कनेक्ट करें</string>
+    <string name="home_backend_setup">सेटअप / सहायता</string>
+    <string name="notification_stop">रोकें</string>
+    <string name="monitor_title">ट्रांसमिशन मॉनिटर</string>
+    <string name="monitor_open">ट्रांसमिशन मॉनिटर</string>
+    <string name="monitor_radios">रेडियो</string>
+    <string name="monitor_state_on">चालू</string>
+    <string name="monitor_state_off">बंद</string>
+    <string name="monitor_traffic">लाइव ट्रैफ़िक</string>
+    <string name="monitor_sent">भेजा गया</string>
+    <string name="monitor_received">प्राप्त</string>
+    <string name="monitor_total_session">इस स्क्रीन के खुलने के बाद से</string>
+    <string name="monitor_connections">आउटबाउंड कनेक्शन</string>
+    <string name="monitor_connections_count">%1$d स्थापित</string>
+    <string name="monitor_connections_none">अभी कोई स्थापित कनेक्शन नहीं है।</string>
+    <string name="monitor_connections_need_backend">लाइव कनेक्शन दिखाने के लिए root या Shizuku चाहिए।</string>
+    <string name="monitor_connections_failed">कनेक्शन नहीं पढ़े जा सके: %1$s</string>
+    <string name="monitor_quiet">शांत — अभी कुछ भी बाहर नहीं जा रहा।</string>
+    <string name="monitor_leak_title">⚠ रेडियो के शांत रहने के दौरान भी ट्रैफ़िक</string>
+    <string name="monitor_leak_body">Wi-Fi और मोबाइल डेटा दोनों बंद होने के बावजूद इस डिवाइस से डेटा अब भी बाहर जा रहा है। इसकी वजह कोई VPN/टेदरिंग इंटरफ़ेस, कोई कैप्टिव सिस्टम सेवा, या ऐसा रेडियो हो सकता है जो असल में बंद नहीं हुआ।</string>
+    <string name="monitor_bypass_title">⚠ एयरप्लेन मोड को बायपास किया जा रहा है</string>
+    <string name="monitor_bypass_body">एयरप्लेन मोड चालू है, लेकिन उसके ऊपर Wi-Fi और/या मोबाइल डेटा फिर से चालू कर दिए गए हैं — Android इसकी अनुमति देता है, इसलिए डिवाइस ट्रांसमिट करता रहता है। अगर आप चाहते हैं कि डिवाइस पूरी तरह शांत हो जाए, तो उन्हें भी बंद करें।</string>
+    <string name="monitor_hint_title">मोबाइल डेटा बंद करना रेडियो बंद करना नहीं है</string>
+    <string name="monitor_hint_body">मोबाइल डेटा बंद करने से ऐप्स का ट्रैफ़िक रुक जाता है, लेकिन मॉडेम आपके कैरियर के नेटवर्क पर रजिस्टर्ड बना रहता है — आपकी अनुमानित लोकेशन नेटवर्क को अब भी पता रहती है और डिवाइस को अब भी पेज किया जा सकता है। मॉडेम को असल में बंद केवल एयरप्लेन मोड (या SIM निकालना) ही करता है। जब आप चाहते हैं कि डिवाइस पूरी तरह शांत हो जाए तो एयरप्लेन मोड को मुख्य स्विच की तरह इस्तेमाल करें; ट्रैफ़िक घटाने और बैटरी बचाने के लिए अलग-अलग टॉगल इस्तेमाल करें।
+
+कोई भी ऐप शून्य उत्सर्जन की गारंटी नहीं दे सकता: यह सॉफ़्टवेयर से लागू होता है, किसी हार्डवेयर किल स्विच से नहीं। ज़्यादा जोखिम वाली स्थितियों में फैराडे बैग इस्तेमाल करें या SIM निकाल दें।</string>
+    <string name="home_bulk">सभी नियम एक साथ सेट करें</string>
+    <string name="rule_editor_bulk_title">सभी नियम</string>
+    <string name="rule_editor_bulk_note">यह एक ही सेटिंग Wi-Fi, मोबाइल डेटा, Bluetooth और लोकेशन पर एक साथ लागू करता है। एयरप्लेन मोड को अपने आप उलटी छवि मिलती है — ठीक तभी चालू (शांत) जब बाकी रेडियो बंद हों — ताकि पाँचों नियम आपस में मेल खाएँ।</string>
+    <string name="rule_editor_bulk_apply">सभी रेडियो पर लागू करें</string>
+    <string name="rule_editor_force_title">फ़ोर्स रीबूट</string>
+    <string name="rule_editor_force_note">यह एक अलग डेमन के रूप में चलता है जो तब भी चालू होता है जब FA को सूचना से रोक दिया जाए या बंद कर दिया जाए — ताकि कोई चोर सुरक्षात्मक रीबूट रद्द न कर सके। इसके लिए root या Shizuku चाहिए; root हर बूट के बाद इसे फिर से सक्रिय भी कर देता है।</string>
+    <string name="permissions_granted">✓ दी गई</string>
+    <string name="settings_permissions">अनुमतियाँ और सेटअप</string>
+    <string name="settings_updates_section">अपडेट</string>
+    <string name="settings_update_hint">FA में कोई बिल्ट-इन ऑटो-अपडेट नहीं है। F-Droid से अपडेट करें, या GitHub से नवीनतम साइन किया हुआ APK डाउनलोड करके इसी के ऊपर इंस्टॉल करें (सिग्नेचर एक ही है)।</string>
+    <string name="settings_check_updates">नवीनतम संस्करण पाएँ (GitHub)</string>
+    <string name="settings_about_author">Marco Aurelio Fattizzo (eVersor-HN) द्वारा बनाया गया</string>
+    <string name="settings_github">GitHub / स्रोत कोड</string>
+    <string name="settings_support">विकास में सहयोग करें (Ko-fi)</string>
+    <string name="faq_tutorial_title">शुरुआत करें</string>
+    <string name="faq_step1_title">1 · बैकएंड तैयार करें</string>
+    <string name="faq_step1_body">रूटेड फ़ोन चलेगा। root नहीं है? मुफ़्त Shizuku ऐप इंस्टॉल करें।</string>
+    <string name="faq_step2_title">2 · Shizuku शुरू करें</string>
+    <string name="faq_step2_body">Shizuku शुरू करें (Android 11+: वायरलेस डिबगिंग, वरना ADB)। उसकी स्थिति चालू (running) दिखनी चाहिए।</string>
+    <string name="faq_step3_title">3 · FA कनेक्ट करें</string>
+    <string name="faq_step3_body">FA में, बैकएंड कार्ड पर Shizuku कनेक्ट करें पर टैप करें और अनुमति दें।</string>
+    <string name="faq_step4_title">4 · एक नियम बनाएँ</string>
+    <string name="faq_step4_body">किसी नियम पर टैप करें → चक्र → चालू रहने का समय और चक्र की लंबाई सेट करें → सहेजें।</string>
+    <string name="faq_step5_title">5 · ऑटोमेशन चालू करें</string>
+    <string name="faq_step5_body">ऑटोमेशन स्विच चालू करें। एक सूचना काउंटडाउन दिखाती है।</string>
+    <string name="faq_step6_title">6 · वैकल्पिक: पैनिक-लॉक</string>
+    <string name="faq_step6_body">root अनुशंसित: पावर बटन जल्दी-जल्दी दबाने पर आपका लॉक स्क्रीन पासवर्ड बदल देता है।</string>
+    <string name="panic_backend_required">पैनिक-लॉक के लिए विशेषाधिकृत बैकएंड चाहिए: root (अनुशंसित) या Shizuku (प्रयोगात्मक)। अभी इनमें से कोई भी उपलब्ध नहीं है।</string>
+    <string name="panic_shizuku_experimental_title">⚠ Shizuku मोड प्रयोगात्मक है</string>
+    <string name="panic_shizuku_experimental_body">root के बिना पैनिक-लॉक Shizuku के ज़रिए चलता है, कमज़ोर गारंटियों के साथ: (1) Shizuku से लॉक स्क्रीन पासवर्ड बदलना हर Android/OEM संस्करण पर सुनिश्चित नहीं है — इस पर भरोसा करने से पहले किसी अतिरिक्त डिवाइस पर इसका परीक्षण करें; (2) सुरक्षा रीबूट पर ख़त्म हो जाती है और अपने आप फिर से सक्रिय नहीं होती, क्योंकि इतनी जल्दी Shizuku चल नहीं रहा होता। भरोसेमंद सुरक्षा के लिए root इस्तेमाल करें।</string>
+    <string name="panic_credential_rejected">सिस्टम ने मौजूदा लॉक स्क्रीन क्रेडेंशियल अस्वीकार कर दिया — उसे जाँचें और फिर कोशिश करें। कुछ भी सक्रिय नहीं किया गया।</string>
+    <string name="panic_credential_stored_hint">पिछली बार का क्रेडेंशियल संग्रहीत है और उसी का उपयोग होगा — उसे बदलना हो तभी यहाँ टाइप करें।</string>
+    <string name="panic_arm_dialog_title">⚠ पैनिक-लॉक सक्रिय करें?</string>
+    <string name="panic_arm_dialog_body">सक्रिय करने से पहले यह पढ़ें:\n\n• ट्रिगर होने पर, %1$d अक्षरों का पूरी तरह यादृच्छिक पासवर्ड आपका लॉक स्क्रीन पासवर्ड बन जाता है।\n• ट्रिगर = पावर बटन को %3$d सेकंड के भीतर %2$d बार दबाना।\n• वह पासवर्ड आपने इस फ़ोन के बाहर कहीं सहेजा होना ज़रूरी है। अगर वह खो गया, तो आप हमेशा के लिए लॉक हो सकते हैं — संभवतः डेटा खोने के साथ।\n• ट्रिगर के बाद, स्क्रीन केवल नए पासवर्ड से ही खुलेगी।\n• बैकएंड: root भरोसेमंद है; Shizuku प्रयोगात्मक है और हर डिवाइस पर काम नहीं भी कर सकता।\n\nतभी सक्रिय करें जब आप यह जोखिम समझते और स्वीकार करते हों।</string>
+    <string name="panic_dialog_cancel">रद्द करें</string>
+    <string name="panic_confirm_phrase">पैनिक लॉक चालू</string>
+    <string name="panic_confirm_phrase_instruction">यह जानबूझकर किया जा रहा है, इसे साबित करने के लिए नीचे दिए शब्द हूबहू टाइप करें:</string>
+    <string name="panic_confirm_continue">जारी रखें</string>
+    <string name="panic_confirm_code_title">⚠ अंतिम पुष्टि</string>
+    <string name="panic_confirm_code_body">आख़िरी चरण। इसके बाद पैनिक-लॉक सक्रिय हो जाएगा और पावर बटन जल्दी-जल्दी दबाने पर आपका लॉक स्क्रीन पासवर्ड बदल जाएगा। पुष्टि के लिए नीचे दिखाए गए छह अंक टाइप करें।</string>
 </resources>

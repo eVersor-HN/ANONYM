@@ -1,12 +1,16 @@
 package io.github.findanonymity.fa.ui.home
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,10 +18,12 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -32,6 +38,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -44,28 +51,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.github.findanonymity.fa.BuildConfig
 import io.github.findanonymity.fa.R
+import io.github.findanonymity.fa.core.CountdownFormat
 import io.github.findanonymity.fa.core.exec.BackendState
-import io.github.findanonymity.fa.data.model.AppConfig
 import io.github.findanonymity.fa.data.model.RebootRuleConfig
 import io.github.findanonymity.fa.data.model.ToggleRuleConfig
 import io.github.findanonymity.fa.data.model.ToggleTarget
 import io.github.findanonymity.fa.service.RuleScheduler
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
-import io.github.findanonymity.fa.ui.components.StatusRow
 import io.github.findanonymity.fa.ui.components.TerminalCard
 import io.github.findanonymity.fa.ui.theme.CorpoAmber
 import io.github.findanonymity.fa.ui.theme.CorpoCyan
 import io.github.findanonymity.fa.ui.theme.CorpoRed
 import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.MonoData
 import kotlinx.coroutines.delay
 
 private fun iconRes(target: ToggleTarget): Int = when (target) {
@@ -94,6 +102,23 @@ fun HomeScreen(
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffectTicker { now = System.currentTimeMillis() }
 
+    // The ongoing status notification only matters once automation actually runs, so the runtime
+    // permission is asked for at that moment instead of over the first-run onboarding.
+    val context = LocalContext.current
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { /* result not needed — the service runs either way, only the notification is affected */ }
+    val onMasterToggle: (Boolean) -> Unit = { enabled ->
+        if (enabled &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        viewModel.setMasterEnabled(enabled)
+    }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -101,7 +126,7 @@ fun HomeScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         if (config.masterAutomationEnabled) {
                             PulsingDot(CorpoCyan)
-                            Text(" ", style = MaterialTheme.typography.titleLarge)
+                            Spacer(modifier = Modifier.width(10.dp))
                         }
                         Text(stringResource(R.string.home_title), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
@@ -140,7 +165,12 @@ fun HomeScreen(
             modifier = Modifier.fillMaxSize(),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                MasterSwitchCard(config.masterAutomationEnabled, viewModel::setMasterEnabled, cardPad)
+                MasterSwitchCard(
+                    enabled = config.masterAutomationEnabled,
+                    backendMissing = backendState is BackendState.NoneAvailable,
+                    onToggle = onMasterToggle,
+                    contentPadding = cardPad,
+                )
             }
 
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -179,7 +209,8 @@ fun HomeScreen(
                 }
             }
 
-            item {
+            // One row tall: spanning the full width keeps wide screens from showing a void beside it.
+            item(span = { GridItemSpan(maxLineSpan) }) {
                 val panicAccent = if (config.panicLock.armed) CorpoRed else CorpoAmber
                 // Title lives in the row label itself — one line keeps the dashboard scroll-free.
                 TerminalCard(modifier = Modifier.fillMaxWidth(), accent = panicAccent, contentPadding = cardPad) {
@@ -228,22 +259,45 @@ private fun LaunchedEffectTicker(onTick: () -> Unit) {
 }
 
 @Composable
-private fun MasterSwitchCard(enabled: Boolean, onToggle: (Boolean) -> Unit, contentPadding: androidx.compose.ui.unit.Dp) {
-    TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (enabled) CorpoYellow else MaterialTheme.colorScheme.outline, contentPadding = contentPadding) {
+private fun MasterSwitchCard(
+    enabled: Boolean,
+    backendMissing: Boolean,
+    onToggle: (Boolean) -> Unit,
+    contentPadding: androidx.compose.ui.unit.Dp,
+) {
+    // Card accent doubles as the title colour, so the "off" accent is a readable muted tone
+    // rather than the hairline outline grey.
+    val accent = if (enabled) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant
+    TerminalCard(modifier = Modifier.fillMaxWidth(), accent = accent, contentPadding = contentPadding) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(stringResource(R.string.home_automation_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    stringResource(R.string.home_automation_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = accent,
+                )
                 Text(
                     text = stringResource(if (enabled) R.string.home_automation_running else R.string.home_automation_stopped),
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodySmall.merge(MonoData),
                     color = if (enabled) CorpoYellow else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
             Switch(checked = enabled, onCheckedChange = onToggle)
+        }
+        // Automation can be armed before a backend exists — say so instead of failing silently.
+        if (enabled && backendMissing) {
+            Text(
+                stringResource(R.string.home_backend_missing_note),
+                style = MaterialTheme.typography.bodySmall,
+                color = CorpoAmber,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 6.dp),
+            )
         }
     }
 }
@@ -253,38 +307,53 @@ private fun BackendStatusCard(state: BackendState, onConnectShizuku: () -> Unit,
     val connected = state is BackendState.RootAvailable || state is BackendState.ShizukuAvailable
     val statusText: String
     val accent: Color
-    val showConnect: Boolean
     when (state) {
-        is BackendState.RootAvailable -> { statusText = stringResource(R.string.home_backend_root); accent = CorpoCyan; showConnect = false }
-        is BackendState.ShizukuAvailable -> { statusText = stringResource(R.string.home_backend_shizuku_ok); accent = CorpoCyan; showConnect = false }
-        is BackendState.ShizukuNeedsPermission -> { statusText = stringResource(R.string.home_backend_shizuku_perm); accent = CorpoAmber; showConnect = true }
-        is BackendState.NoneAvailable -> { statusText = stringResource(R.string.home_backend_none); accent = CorpoAmber; showConnect = true }
+        is BackendState.RootAvailable -> { statusText = stringResource(R.string.home_backend_root); accent = CorpoCyan }
+        is BackendState.ShizukuAvailable -> { statusText = stringResource(R.string.home_backend_shizuku_ok); accent = CorpoCyan }
+        is BackendState.ShizukuNeedsPermission -> { statusText = stringResource(R.string.home_backend_shizuku_perm); accent = CorpoAmber }
+        is BackendState.NoneAvailable -> { statusText = stringResource(R.string.home_backend_none); accent = CorpoAmber }
     }
     // Connected → a quiet, single-line status. Needs action → an emphasised card with buttons.
     TerminalCard(modifier = Modifier.fillMaxWidth(), accent = accent, strip = !connected, contentPadding = contentPadding) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(R.drawable.ic_link), contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.width(8.dp))
             Text(
-                "  ${stringResource(R.string.home_backend_title)}: $statusText",
-                style = MaterialTheme.typography.bodyMedium,
+                stringResource(R.string.home_backend_title),
+                style = MaterialTheme.typography.titleSmall,
+                color = accent,
+                maxLines = 1,
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                statusText,
+                style = MaterialTheme.typography.bodyMedium.merge(MonoData),
                 color = if (connected) MaterialTheme.colorScheme.onSurface else accent,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (connected) {
-                Text(
-                    stringResource(R.string.home_backend_setup),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .padding(start = 8.dp)
-                        .clickable(onClick = onOpenSetup),
-                )
+                // Compact, but still a real button-sized touch target.
+                TextButton(
+                    onClick = onOpenSetup,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.home_backend_setup),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                    )
+                }
             }
         }
-        if (showConnect) {
-            Row(modifier = Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (state) {
+            // Shizuku is installed and reachable — connecting is the one thing left to do.
+            is BackendState.ShizukuNeedsPermission -> Row(
+                modifier = Modifier.padding(top = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 CorpoButton(
                     text = stringResource(R.string.home_backend_connect),
                     onClick = onConnectShizuku,
@@ -297,28 +366,20 @@ private fun BackendStatusCard(state: BackendState, onConnectShizuku: () -> Unit,
                     modifier = Modifier.weight(1f),
                 )
             }
+            // Nothing to connect to yet: "Connect Shizuku" would dead-end, so setup leads.
+            is BackendState.NoneAvailable -> CorpoButton(
+                text = stringResource(R.string.home_backend_setup),
+                onClick = onOpenSetup,
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+            )
+            else -> Unit
         }
     }
 }
 
 @Composable
-private fun FooterLine(state: BackendState) {
-    val backend = when (state) {
-        is BackendState.RootAvailable -> "root"
-        is BackendState.ShizukuAvailable -> "shizuku"
-        is BackendState.ShizukuNeedsPermission -> "shizuku?"
-        is BackendState.NoneAvailable -> "none"
-    }
-    Text(
-        "backend: $backend · v${BuildConfig.VERSION_NAME}",
-        style = MaterialTheme.typography.labelSmall,
-        color = MaterialTheme.colorScheme.outline,
-        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
-    )
-}
-
-@Composable
 private fun ToggleRuleRow(target: ToggleTarget, rule: ToggleRuleConfig, now: Long, verticalPadding: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    val context = LocalContext.current
     val phase = RuleScheduler.computeTogglePhase(rule, now)
     val statusText = when {
         !rule.enabled -> stringResource(R.string.home_status_disabled)
@@ -328,7 +389,7 @@ private fun ToggleRuleRow(target: ToggleTarget, rule: ToggleRuleConfig, now: Lon
         else -> stringResource(
             R.string.home_status_next_change,
             stringResource(if (phase.shouldBeOn) R.string.home_state_on else R.string.home_state_off),
-            formatCountdown(phase.millisUntilNextTransition),
+            CountdownFormat.format(context, phase.millisUntilNextTransition),
         )
     }
     val color = when {
@@ -341,10 +402,14 @@ private fun ToggleRuleRow(target: ToggleTarget, rule: ToggleRuleConfig, now: Lon
 
 @Composable
 private fun RebootRuleRow(rule: RebootRuleConfig, now: Long, verticalPadding: androidx.compose.ui.unit.Dp, onClick: () -> Unit) {
+    val context = LocalContext.current
     val statusText = if (!rule.enabled) {
         stringResource(R.string.home_reboot_disabled)
     } else {
-        stringResource(R.string.home_reboot_next, formatCountdown(RuleScheduler.millisUntilReboot(rule, now)))
+        stringResource(
+            R.string.home_reboot_next,
+            CountdownFormat.format(context, RuleScheduler.millisUntilReboot(rule, now)),
+        )
     }
     RuleRowSurface(
         painterResource(R.drawable.ic_reboot),
@@ -389,7 +454,8 @@ private fun RuleRowSurface(
             )
             Text(
                 statusText,
-                style = MaterialTheme.typography.bodySmall,
+                // Countdowns are monospace so the digits stop dancing as they tick.
+                style = MaterialTheme.typography.bodySmall.merge(MonoData),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -404,13 +470,4 @@ private fun RuleRowSurface(
             )
         }
     }
-}
-
-private fun formatCountdown(millis: Long): String {
-    if (millis == Long.MAX_VALUE) return "-"
-    val totalSeconds = millis / 1000
-    val h = totalSeconds / 3600
-    val m = (totalSeconds % 3600) / 60
-    val s = totalSeconds % 60
-    return "%02d:%02d:%02d".format(h, m, s)
 }

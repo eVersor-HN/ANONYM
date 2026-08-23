@@ -17,8 +17,4 @@ enum class CycleTimeUnit(val millisPerUnit: Long, @StringRes val labelRes: Int) 
 @Serializable
 data class Duration2(val value: Long, val unit: CycleTimeUnit) {
     fun toMillis(): Long = value * unit.millisPerUnit
-
-    companion object {
-        val ZERO = Duration2(0, CycleTimeUnit.SECONDS)
-    }
 }

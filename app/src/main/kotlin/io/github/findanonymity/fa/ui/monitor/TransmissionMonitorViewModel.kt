@@ -58,25 +58,43 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
 
     private var pollJob: Job? = null
 
+    // Session baseline and history live in the ViewModel, not in the polling coroutine: a rotation
+    // disposes the screen (and the ticker) but must not restart the session totals or wipe the graph.
+    private var baseTx = -1L
+    private var baseRx = -1L
+    private var lastTx = 0L
+    private var lastRx = 0L
+    private val history = ArrayDeque<Long>()
+    private var tick = 0
+
+    /** Consecutive seconds of traffic-while-silent, and the remaining "keep showing it" seconds. */
+    private var leakStreak = 0
+    private var leakHoldSeconds = 0
+
+    /** Starts (or resumes) the 1 Hz ticker. Safe to call again after [stop]. */
     fun start() {
         if (pollJob?.isActive == true) return
-        pollJob = viewModelScope.launch {
-            var lastTx = TrafficStats.getTotalTxBytes()
-            var lastRx = TrafficStats.getTotalRxBytes()
-            val baseTx = lastTx
-            val baseRx = lastRx
-            val history = ArrayDeque<Long>()
-            var tick = 0
+        val tx = TrafficStats.getTotalTxBytes()
+        val rx = TrafficStats.getTotalRxBytes()
+        if (baseTx < 0) {
+            // First open of this screen in this ViewModel's lifetime — anchor the session totals.
+            baseTx = tx
+            baseRx = rx
+        }
+        // Rate is always measured over the next second, never over the time the ticker was paused.
+        lastTx = tx
+        lastRx = rx
 
+        pollJob = viewModelScope.launch {
             while (true) {
                 delay(1_000L)
-                val tx = TrafficStats.getTotalTxBytes()
-                val rx = TrafficStats.getTotalRxBytes()
+                val nowTx = TrafficStats.getTotalTxBytes()
+                val nowRx = TrafficStats.getTotalRxBytes()
                 // UNSUPPORTED (-1) on odd devices: clamp so the UI shows 0 rather than nonsense.
-                val txRate = (tx - lastTx).coerceAtLeast(0)
-                val rxRate = (rx - lastRx).coerceAtLeast(0)
-                lastTx = tx
-                lastRx = rx
+                val txRate = (nowTx - lastTx).coerceAtLeast(0)
+                val rxRate = (nowRx - lastRx).coerceAtLeast(0)
+                lastTx = nowTx
+                lastRx = nowRx
 
                 history.addLast(txRate)
                 while (history.size > HISTORY_SECONDS) history.removeFirst()
@@ -84,18 +102,27 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
                 val radios = readRadios()
                 val silent = !radios.wifiOn && !radios.dataOn
 
+                // A single second of traffic is usually a socket closing down, not a leak: require a
+                // few consecutive seconds before shouting, then hold the banner so it cannot flicker.
+                if (silent && txRate > 0) leakStreak++ else leakStreak = 0
+                if (leakStreak >= LEAK_CONFIRM_SECONDS) {
+                    leakHoldSeconds = LEAK_HOLD_SECONDS
+                } else if (leakHoldSeconds > 0) {
+                    leakHoldSeconds--
+                }
+
                 _state.value = _state.value.copy(
                     txRate = txRate,
                     rxRate = rxRate,
-                    txSession = (tx - baseTx).coerceAtLeast(0),
-                    rxSession = (rx - baseRx).coerceAtLeast(0),
+                    txSession = (nowTx - baseTx).coerceAtLeast(0),
+                    rxSession = (nowRx - baseRx).coerceAtLeast(0),
                     history = history.toList(),
                     wifiOn = radios.wifiOn,
                     dataOn = radios.dataOn,
                     airplaneOn = radios.airplaneOn,
                     bluetoothOn = radios.bluetoothOn,
                     locationOn = radios.locationOn,
-                    leak = silent && txRate > 0,
+                    leak = leakHoldSeconds > 0,
                 )
 
                 // Socket list is a privileged shell call — poll it far less often than the counters.
@@ -105,6 +132,7 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
         }
     }
 
+    /** Pauses the ticker (screen gone); the session baseline and history are kept. */
     fun stop() {
         pollJob?.cancel()
         pollJob = null
@@ -165,6 +193,8 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
     companion object {
         private const val HISTORY_SECONDS = 60
         private const val CONNECTION_POLL_SECONDS = 5
+        private const val LEAK_CONFIRM_SECONDS = 3
+        private const val LEAK_HOLD_SECONDS = 5
 
         /** Parses `ss -tun state established` output into protocol + peer pairs. */
         fun parseConnections(lines: List<String>): List<Connection> = lines.mapNotNull { line ->

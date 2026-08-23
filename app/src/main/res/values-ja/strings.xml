@@ -5,8 +5,6 @@
     <!-- 共通 -->
     <string name="common_save">保存</string>
     <string name="common_back">戻る</string>
-    <string name="common_cancel">キャンセル</string>
-    <string name="common_confirm">確認</string>
 
     <!-- 対象 -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">自動化</string>
     <string name="home_automation_running">実行中</string>
     <string name="home_automation_stopped">停止中</string>
-    <string name="home_no_backend_title">特権アクセスなし</string>
-    <string name="home_no_backend_body">RootもShizukuも利用できません — ルールを実行できません。</string>
-    <string name="home_no_backend_button">設定へ</string>
     <string name="home_rules_title">ルール</string>
-    <string name="home_panic_title">パニック機能</string>
+    <string name="home_panic_title">パニックロック</string>
     <string name="home_panic_armed">作動中</string>
     <string name="home_panic_disarmed">未作動</string>
-    <string name="home_panic_configure">パニック機能を設定</string>
     <string name="home_status_disabled">無効</string>
     <string name="home_status_always_on">常にON</string>
     <string name="home_status_always_off">常にOFF</string>
@@ -60,9 +54,8 @@
     <!-- フォアグラウンドサービス通知 -->
     <string name="notification_initializing">初期化中…</string>
     <string name="notification_unmanaged">%1$s: 管理しない</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s（次の変更まで %3$s）</string>
-    <string name="notification_reboot_line">再起動: %1$s後</string>
+    <string name="notification_toggle_line">%1$s: %2$s · 次の変更 %3$s</string>
+    <string name="notification_reboot_line">再起動: %1$s</string>
     <string name="notification_channel_name">FA 自動化ステータス</string>
     <string name="notification_title">FA — 自動化が有効です</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">このアプリについて</string>
     <string name="settings_version">バージョン</string>
     <string name="settings_license">ライセンス</string>
-    <string name="settings_source">ソースコード</string>
     <string name="settings_help_faq">ヘルプ＆FAQ</string>
     <string name="settings_onboarding_replay">オンボーディングを再表示</string>
     <string name="settings_no_internet_note">FAはインターネットアクセスを一切要求しません — すべての処理は完全にオフラインで、端末上のみで実行されます。</string>
 
     <!-- オンボーディング -->
     <string name="onboarding_step1_title">FAの機能</string>
-    <string name="onboarding_step1_body">FAは、あなたが設定したスケジュールに従ってWi-Fi・モバイルデータ・機内モードをON/OFFします — 数秒から数年まで自由に設定可能です — また、一定間隔で端末を再起動することもできます。すべてローカルで動作し、FAがインターネットに接続することはありません。</string>
+    <string name="onboarding_step1_body">FAは、あなたが設定したスケジュールに従ってWi-Fi・モバイルデータ・機内モード・Bluetooth・位置情報をON/OFFします — 数秒から数年まで自由に設定可能です — また、一定間隔で端末を再起動することもできます。すべてローカルで動作し、FAがインターネットに接続することはありません。</string>
     <string name="onboarding_step2_title">特権アクセスが必要な理由</string>
     <string name="onboarding_step2_body">Android 10以降、アプリが直接Wi-Fiやモバイルデータを切り替えることはできなくなり、再起動にも昇格した権限が必要です。FAがこれらのシステムコマンドを実行するには、Shizuku（Rootなしで、ワイヤレスデバッグ経由で一度だけペアリング）またはRoot権限のいずれかが必要です。</string>
     <string name="onboarding_step3_title">ShizukuまたはRootのセットアップ</string>
     <string name="onboarding_step3_body">ホーム画面のバナーからセットアップを開いてください。Shizukuは Root不要 — 開発者向けオプション → ワイヤレスデバッグから一度だけペアリングするだけです。端末がRoot化されている場合、FAは自動的に検出して使用します。</string>
     <string name="onboarding_step4_title">ルールの作成</string>
-    <string name="onboarding_step4_body">ホーム画面の任意のルール（Wi-Fi、モバイルデータ、機内モード、再起動）をタップして設定します。モードを選び、どのくらいの周期でON状態をどれだけ維持するかを設定したら、マスタースイッチをONにして開始してください。</string>
-    <string name="onboarding_step5_title">パニック機能</string>
-    <string name="onboarding_step5_body">Root専用のオプション機能です。電源ボタンを5回押すと、端末に全く新しいランダムなパスワードが即座に設定され、ロックされます。これはリスクを伴う機能です — 有効化する前に、セットアップ画面の警告をよく読んでください。</string>
+    <string name="onboarding_step4_body">ホーム画面の任意のルール（Wi-Fi、モバイルデータ、機内モード、Bluetooth、位置情報、再起動）をタップして設定します。モードを選び、どのくらいの周期でON状態をどれだけ維持するかを設定したら、マスタースイッチをONにして開始してください。</string>
+    <string name="onboarding_step5_title">パニックロック</string>
+    <string name="onboarding_step5_body">オプション機能です（root推奨、Shizukuは実験的）。電源ボタンを素早く数回押すと、端末に全く新しいランダムなパスワードが即座に設定され、ロックされます。これはリスクを伴う機能です — 有効化する前に、セットアップ画面の警告をよく読んでください。</string>
     <string name="onboarding_next">次へ</string>
     <string name="onboarding_back">戻る</string>
     <string name="onboarding_done">始める</string>
@@ -126,7 +118,7 @@
     <!-- FAQ -->
     <string name="faq_title">ヘルプ＆FAQ</string>
     <string name="faq_q1">FAは実際に何をするのですか？</string>
-    <string name="faq_a1">設定したスケジュールに従ってWi-Fi・モバイルデータ・機内モードを自動でON/OFFし、端末を定期的に再起動することもできます。完全にオフラインで、アカウントも追跡も不要です。</string>
+    <string name="faq_a1">設定したスケジュールに従ってWi-Fi・モバイルデータ・機内モード・Bluetooth・位置情報を自動でON/OFFし、端末を定期的に再起動することもできます。完全にオフラインで、アカウントも追跡も不要です。</string>
     <string name="faq_q2">なぜRootまたはShizukuが必要なのですか？</string>
     <string name="faq_a2">Android 10以降、一般アプリによるWi-Fi/モバイルデータの切り替えはブロックされており、端末の再起動にも常に昇格した権限が必要です。RootまたはShizuku（Root不要でADBベースの権限ブリッジ）は、これらのシステムコマンドを実行できる唯一の方法です。</string>
     <string name="faq_q3">RootとShizukuの違いは何ですか？</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">いいえ。FAにはインターネット権限が一切ありません — すべては端末のローカルで動作します。</string>
     <string name="faq_q6">単位に「ヶ月」/「年」を使うとどうなりますか？</string>
     <string name="faq_a6">簡略化のため、それぞれ固定の30日 / 365日として概算されます。実際の暦上の月/年とは一致しません。</string>
-    <string name="faq_q7">パニック機能は安全ですか？</string>
+    <string name="faq_q7">パニックロックは安全ですか？</string>
     <string name="faq_a7">何か問題が起きた場合、端末に永久にアクセスできなくなる現実的なリスクがあります。有効化する前にセットアップ画面の警告をよく読み、日常使用の端末で作動させる前に、必ず予備の端末でテストしてください。</string>
     <string name="faq_q8">なぜメーカーがバックグラウンドサービスを強制終了するのですか？</string>
     <string name="faq_a8">一部のメーカー（Xiaomi、Huawei、Oppoなど）は、Android標準のバッテリー最適化に加えて、独自にバックグラウンドアプリを制限しています。「自動起動」または「アプリの起動管理」といった設定項目を探し、FAを許可してください。</string>
@@ -147,22 +139,119 @@
     <string name="faq_a10">いいえ。テレメトリ、解析、アカウントのいずれもありません — このアプリにはネットワーク権限が一切ありません。</string>
 
     <!-- パニック機能 -->
-    <string name="panic_setup_title">パニック機能</string>
+    <string name="panic_setup_title">パニックロック</string>
     <string name="panic_warning_title">⚠ 端末が永久にロックされる現実的なリスクがあります</string>
-    <string name="panic_warning_body">この機能は、発動時に端末へ完全にランダムなパスワードを設定します。失敗した場合、または次のパスワードの外部バックアップを紛失した場合、端末に永久にアクセスできなくなる可能性があります — データ消失を伴う場合もあります。Root専用です。日常使用の端末で作動させる前に、必ず予備の端末でテストしてください。</string>
+    <string name="panic_warning_body">この機能は、発動時に端末へ完全にランダムなパスワードを設定します。失敗した場合、または次のパスワードの外部バックアップを紛失した場合、端末に永久にアクセスできなくなる可能性があります — データ消失を伴う場合もあります。rootが推奨バックエンドで、Shizukuは実験的です。日常使用の端末で作動させる前に、必ず予備の端末でテストしてください。</string>
     <string name="panic_password_length">パスワードの長さ</string>
     <string name="panic_press_count">電源ボタンの押下回数</string>
     <string name="panic_window">時間ウィンドウ（秒）</string>
     <string name="panic_next_password_title">次のパスワード（今すぐアプリ外に保存してください）</string>
     <string name="panic_generate_preview">新しい次のパスワードを生成</string>
     <string name="panic_backup_confirm_label">このパスワードをアプリ外に安全に保存しました</string>
-    <string name="panic_backup_confirm_hint">作動させるには CONFIRM と入力してください</string>
     <string name="panic_arm">パニック機能を作動させる</string>
     <string name="panic_disarm">解除</string>
     <string name="panic_current_credential_label">現在のロック画面パスワード</string>
-    <string name="panic_current_credential_hint">端末内に暗号化して保存され、パスワードを確実に変更するためローカルで使用されます</string>
+    <string name="panic_current_credential_hint">端末内に暗号化して保存され、パスワードを確実に変更するためローカルで使用されます。PINの場合は数字を、パターンの場合は点の順序を数字（1〜9）で入力してください。</string>
     <string name="panic_status_armed">作動中</string>
-    <string name="panic_status_disarmed">未作動</string>
-    <string name="panic_root_required">パニック機能にはRootが必要です — この機能はShizukuに対応していません。</string>
     <string name="panic_no_power_device">電源キーの入力デバイスが見つかりません — この端末はサポートされていない可能性があります。</string>
+    <string name="countdown_with_days">%1$d日 %2$s</string>
+    <string name="notification_no_timed_changes">予定されている変更はありません</string>
+    <string name="notification_channel_alerts">FAアラート</string>
+    <string name="notification_panic_rearm_failed_title">パニックロックが再有効化されていません</string>
+    <string name="notification_panic_rearm_failed_body">再起動後にパニックロックを再開できなかったため、解除されました。FAを開いて再度有効化してください。</string>
+    <string name="panic_copy_password">パスワードをコピー</string>
+    <string name="panic_copied">クリップボードにコピーしました</string>
+    <string name="panic_daemon_running">監視デーモン稼働中</string>
+    <string name="panic_daemon_not_running">監視デーモンが停止しています — 解除してから再度有効化してください</string>
+    <string name="panic_daemon_checking">監視デーモンを確認中 …</string>
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">処理中 …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">位置情報</string>
+    <string name="mode_scheduled">スケジュール</string>
+    <string name="weekday_mon">月</string>
+    <string name="weekday_tue">火</string>
+    <string name="weekday_wed">水</string>
+    <string name="weekday_thu">木</string>
+    <string name="weekday_fri">金</string>
+    <string name="weekday_sat">土</string>
+    <string name="weekday_sun">日</string>
+    <string name="schedule_days">曜日</string>
+    <string name="schedule_from">開始</string>
+    <string name="schedule_to">終了</string>
+    <string name="schedule_on_during">時間帯の間は無線ON（時間帯外はOFF）</string>
+    <string name="schedule_off_during">時間帯の間は無線OFF（時間帯外はON）</string>
+    <string name="schedule_validation_error">少なくとも1つの曜日を選び、開始時刻とは異なる終了時刻を設定してください（22:00 → 06:00 のように日をまたぐ時間帯も設定できます）。</string>
+    <string name="home_backend_title">バックエンド</string>
+    <string name="home_backend_root">Root接続済み</string>
+    <string name="home_backend_shizuku_ok">Shizuku接続済み</string>
+    <string name="home_backend_shizuku_perm">Shizukuを検出 — 「接続」をタップ</string>
+    <string name="home_backend_none">バックエンドなし（RootまたはShizuku）</string>
+    <string name="home_backend_missing_note">RootまたはShizukuをセットアップするまで、ルールは実行できません。</string>
+    <string name="home_backend_connect">Shizukuに接続</string>
+    <string name="home_backend_setup">セットアップ / ヘルプ</string>
+    <string name="notification_stop">停止</string>
+    <string name="monitor_title">送信モニター</string>
+    <string name="monitor_open">送信モニター</string>
+    <string name="monitor_radios">無線</string>
+    <string name="monitor_state_on">ON</string>
+    <string name="monitor_state_off">OFF</string>
+    <string name="monitor_traffic">リアルタイムのトラフィック</string>
+    <string name="monitor_sent">送信</string>
+    <string name="monitor_received">受信</string>
+    <string name="monitor_total_session">この画面を開いてから</string>
+    <string name="monitor_connections">外向き接続</string>
+    <string name="monitor_connections_count">%1$d 件確立</string>
+    <string name="monitor_connections_none">現在、確立された接続はありません。</string>
+    <string name="monitor_connections_need_backend">現在の接続を一覧表示するにはRootまたはShizukuが必要です。</string>
+    <string name="monitor_connections_failed">接続を読み取れませんでした: %1$s</string>
+    <string name="monitor_quiet">静穏 — 現在、外部へ出ていくデータはありません。</string>
+    <string name="monitor_leak_title">⚠ 無線が沈黙しているはずなのにトラフィックがあります</string>
+    <string name="monitor_leak_body">Wi-Fiとモバイルデータが両方ともOFFであるにもかかわらず、この端末からデータが送信されています。VPN/テザリングのインターフェース、制御下にないシステムサービス、または実際には電源が切れていない無線が原因の可能性があります。</string>
+    <string name="monitor_bypass_title">⚠ 機内モードがバイパスされています</string>
+    <string name="monitor_bypass_body">機内モードはONですが、その上でWi-Fiやモバイルデータが再びONにされています — Androidはこれを許可しているため、端末は送信を続けます。完全に沈黙させたい場合は、それらもOFFにしてください。</string>
+    <string name="monitor_hint_title">モバイルデータOFFは無線OFFではありません</string>
+    <string name="monitor_hint_body">モバイルデータをOFFにするとアプリの通信は止まりますが、モデムはキャリアに登録されたままです — おおよその位置はネットワークに把握され続け、端末は引き続き呼び出し（ページング）を受けられます。モデムの電源を実際に切れるのは機内モード（またはSIMの取り外し）だけです。端末を完全に沈黙させたいときはメインスイッチとして機内モードを使い、通信量を減らしバッテリーを節約したいときは個別のトグルを使ってください。
+
+放射ゼロを保証できるアプリはありません: これはハードウェアのキルスイッチではなく、ソフトウェアで実現されています。高リスクの状況では、ファラデーバッグを使うかSIMを取り外してください。</string>
+    <string name="home_bulk">すべてのルールを一括設定</string>
+    <string name="rule_editor_bulk_title">すべてのルール</string>
+    <string name="rule_editor_bulk_note">Wi-Fi・モバイルデータ・Bluetooth・位置情報に同じ設定を一度に適用します。機内モードには自動的にその鏡像が設定されます — 他の無線がOFFの間だけON（沈黙） — これにより5つのルールすべてが整合します。</string>
+    <string name="rule_editor_bulk_apply">すべての無線に適用</string>
+    <string name="rule_editor_force_title">強制再起動</string>
+    <string name="rule_editor_force_note">独立したデーモンとして動作し、通知からFAを停止したり強制終了したりしても実行されます — そのため、窃盗犯は保護のための再起動をキャンセルできません。RootまたはShizukuが必要です。Rootの場合は起動のたびに自動で再設定されます。</string>
+    <string name="permissions_granted">✓ 付与済み</string>
+    <string name="settings_permissions">権限＆セットアップ</string>
+    <string name="settings_updates_section">アップデート</string>
+    <string name="settings_update_hint">FAに自動アップデート機能はありません。F-Droid経由で更新するか、GitHubから最新の署名付きAPKをダウンロードして現在のアプリに上書きインストールしてください（同じ署名）。</string>
+    <string name="settings_check_updates">最新バージョンを入手（GitHub）</string>
+    <string name="settings_about_author">作者: Marco Aurelio Fattizzo（eVersor-HN）</string>
+    <string name="settings_github">GitHub / ソースコード</string>
+    <string name="settings_support">開発を支援（Ko-fi）</string>
+    <string name="faq_tutorial_title">はじめに</string>
+    <string name="faq_step1_title">1 · バックエンドを用意する</string>
+    <string name="faq_step1_body">Root化済みの端末なら使えます。Rootがない場合は、無料のShizukuアプリをインストールしてください。</string>
+    <string name="faq_step2_title">2 · Shizukuを起動する</string>
+    <string name="faq_step2_body">Shizukuを起動します（Android 11以降: ワイヤレスデバッグ、それ以外はADB）。「実行中」と表示される必要があります。</string>
+    <string name="faq_step3_title">3 · FAを接続する</string>
+    <string name="faq_step3_body">FAのバックエンドカードで「Shizukuに接続」をタップし、許可してください。</string>
+    <string name="faq_step4_title">4 · ルールを作成する</string>
+    <string name="faq_step4_body">ルールをタップ → 周期 → ON時間と周期の長さを設定 → 保存。</string>
+    <string name="faq_step5_title">5 · 自動化をONにする</string>
+    <string name="faq_step5_body">自動化スイッチをONにします。通知にカウントダウンが表示されます。</string>
+    <string name="faq_step6_title">6 · オプション: パニックロック</string>
+    <string name="faq_step6_body">Root推奨: 電源ボタンを素早く押すと、ロック画面のパスワードを切り替えます。</string>
+    <string name="panic_backend_required">パニックロックには特権バックエンドが必要です: root（推奨）またはShizuku（実験的）。現在どちらも利用できません。</string>
+    <string name="panic_shizuku_experimental_title">⚠ Shizukuモードは実験的です</string>
+    <string name="panic_shizuku_experimental_body">rootがない場合、パニックロックはShizuku経由で動作しますが、保証は弱くなります: （1）Shizukuからのロック画面パスワード変更は、すべてのAndroid/メーカーのバージョンで保証されているわけではありません — 頼る前に予備の端末でテストしてください。（2）Shizukuは起動の早い段階では動作していないため、保護は再起動時に終了し、自動では再有効化されません。確実な保護にはrootを使用してください。</string>
+    <string name="panic_credential_rejected">現在のロック画面の認証情報がシステムに拒否されました — 確認してやり直してください。何も作動していません。</string>
+    <string name="panic_credential_stored_hint">前回の認証情報が保存されており、それが使用されます — 置き換える場合のみここに入力してください。</string>
+    <string name="panic_arm_dialog_title">⚠ パニックロックを作動させますか？</string>
+    <string name="panic_arm_dialog_body">作動させる前にお読みください:\n\n• 発動すると、%1$d文字の完全にランダムなパスワードがロック画面のパスワードになります。\n• 発動条件 = %3$d秒以内に電源ボタンを%2$d回押すこと。\n• そのパスワードを必ずこの端末の外に保存しておいてください。紛失すると永久にロックアウトされる可能性があります — データ消失を伴うこともあります。\n• 発動後、画面は新しいパスワードでのみロック解除できます。\n• バックエンド: rootは信頼できます。Shizukuは実験的で、すべての端末で動作するとは限りません。\n\nこのリスクを理解し受け入れる場合にのみ作動させてください。</string>
+    <string name="panic_dialog_cancel">キャンセル</string>
+    <string name="panic_confirm_phrase">パニックロック作動</string>
+    <string name="panic_confirm_phrase_instruction">意図的な操作であることを確認するため、次の語句を正確に入力してください:</string>
+    <string name="panic_confirm_continue">続行</string>
+    <string name="panic_confirm_code_title">⚠ 最終確認</string>
+    <string name="panic_confirm_code_body">最後のステップです。この後、パニックロックが作動し、電源ボタンを素早く押すとロック画面のパスワードが変更されるようになります。確認のため、下に表示された6桁の数字を入力してください。</string>
 </resources>

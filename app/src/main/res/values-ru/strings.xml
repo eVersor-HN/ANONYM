@@ -5,8 +5,6 @@
     <!-- Common -->
     <string name="common_save">Сохранить</string>
     <string name="common_back">Назад</string>
-    <string name="common_cancel">Отмена</string>
-    <string name="common_confirm">Подтвердить</string>
 
     <!-- Targets -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">Автоматизация</string>
     <string name="home_automation_running">работает</string>
     <string name="home_automation_stopped">остановлена</string>
-    <string name="home_no_backend_title">Нет привилегированного доступа</string>
-    <string name="home_no_backend_body">Недоступны ни root, ни Shizuku — правила не могут выполняться.</string>
-    <string name="home_no_backend_button">Настроить</string>
     <string name="home_rules_title">Правила</string>
-    <string name="home_panic_title">Функция паники</string>
+    <string name="home_panic_title">Экстренная блокировка</string>
     <string name="home_panic_armed">АКТИВИРОВАНА</string>
     <string name="home_panic_disarmed">не активирована</string>
-    <string name="home_panic_configure">Настроить функцию паники</string>
     <string name="home_status_disabled">отключено</string>
     <string name="home_status_always_on">всегда включено</string>
     <string name="home_status_always_off">всегда выключено</string>
@@ -60,9 +54,8 @@
     <!-- Foreground service notification -->
     <string name="notification_initializing">Инициализация…</string>
     <string name="notification_unmanaged">%1$s: не управляется</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (следующее изменение через %3$s)</string>
-    <string name="notification_reboot_line">Перезагрузка: через %1$s</string>
+    <string name="notification_toggle_line">%1$s: %2$s · следующее изменение %3$s</string>
+    <string name="notification_reboot_line">Перезагрузка: %1$s</string>
     <string name="notification_channel_name">Статус автоматизации FA</string>
     <string name="notification_title">FA — автоматизация активна</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">О приложении</string>
     <string name="settings_version">Версия</string>
     <string name="settings_license">Лицензия</string>
-    <string name="settings_source">Исходный код</string>
     <string name="settings_help_faq">Справка и FAQ</string>
     <string name="settings_onboarding_replay">Показать вступление снова</string>
     <string name="settings_no_internet_note">FA никогда не запрашивает доступ к интернету — всё работает полностью автономно, на устройстве.</string>
 
     <!-- Onboarding -->
     <string name="onboarding_step1_title">Что делает FA</string>
-    <string name="onboarding_step1_body">FA включает и выключает Wi-Fi, мобильные данные и режим полёта по заданному вами расписанию — от секунд до лет — и может перезагружать устройство с определённым интервалом. Всё выполняется локально; FA никогда не подключается к интернету.</string>
+    <string name="onboarding_step1_body">FA включает и выключает Wi-Fi, мобильные данные, режим полёта, Bluetooth и геолокацию по заданному вами расписанию — от секунд до лет — и может перезагружать устройство с определённым интервалом. Всё выполняется локально; FA никогда не подключается к интернету.</string>
     <string name="onboarding_step2_title">Зачем нужен привилегированный доступ</string>
     <string name="onboarding_step2_body">Начиная с Android 10 приложения больше не могут напрямую переключать Wi-Fi или мобильные данные, а для перезагрузки также требуется повышенный доступ. FA нужен либо Shizuku (без root, сопряжение выполняется один раз через отладку по Wi-Fi), либо root-доступ для выполнения этих системных команд.</string>
     <string name="onboarding_step3_title">Настройка Shizuku или Root</string>
     <string name="onboarding_step3_body">Откройте «Настройку» через баннер на главном экране. Shizuku не требует root — нужно лишь один раз выполнить сопряжение через Параметры разработчика → Отладка по Wi-Fi. Если устройство рутировано, FA обнаружит и будет использовать root автоматически.</string>
     <string name="onboarding_step4_title">Создание правила</string>
-    <string name="onboarding_step4_body">Нажмите на любое правило на главном экране (Wi-Fi, мобильные данные, режим полёта или перезагрузка), чтобы настроить его: выберите режим, задайте частоту цикла и длительность включённого состояния, затем включите главный переключатель, чтобы запустить.</string>
-    <string name="onboarding_step5_title">Функция паники</string>
-    <string name="onboarding_step5_body">Дополнительная функция, доступная только с root: пятикратное нажатие кнопки питания устанавливает совершенно новый случайный пароль на устройстве и немедленно блокирует его. Это рискованно — перед активацией внимательно прочитайте предупреждения на экране настройки.</string>
+    <string name="onboarding_step4_body">Нажмите на любое правило на главном экране (Wi-Fi, мобильные данные, режим полёта, Bluetooth, геолокация или перезагрузка), чтобы настроить его: выберите режим, задайте частоту цикла и длительность включённого состояния, затем включите главный переключатель, чтобы запустить.</string>
+    <string name="onboarding_step5_title">Экстренная блокировка</string>
+    <string name="onboarding_step5_body">Дополнительная функция (рекомендуется root, Shizuku — экспериментально): несколько быстрых нажатий кнопки питания устанавливают совершенно новый случайный пароль на устройстве и немедленно блокируют его. Это рискованно — перед активацией внимательно прочитайте предупреждения на экране настройки.</string>
     <string name="onboarding_next">Далее</string>
     <string name="onboarding_back">Назад</string>
     <string name="onboarding_done">Начать</string>
@@ -126,7 +118,7 @@
     <!-- FAQ -->
     <string name="faq_title">Справка и FAQ</string>
     <string name="faq_q1">Что именно делает FA?</string>
-    <string name="faq_a1">Приложение автоматически включает и выключает Wi-Fi, мобильные данные и режим полёта по заданному вами расписанию, а также может периодически перезагружать устройство. Полностью автономно, без аккаунта, без слежки.</string>
+    <string name="faq_a1">Приложение автоматически включает и выключает Wi-Fi, мобильные данные, режим полёта, Bluetooth и геолокацию по заданному вами расписанию, а также может периодически перезагружать устройство. Полностью автономно, без аккаунта, без слежки.</string>
     <string name="faq_q2">Зачем нужен Root или Shizuku?</string>
     <string name="faq_a2">Начиная с Android 10 система блокирует обычным приложениям переключение Wi-Fi/мобильных данных, а перезагрузка устройства всегда требует повышенного доступа. Root или Shizuku (мост разрешений на базе ADB, не требующий root) — единственные способы выполнять эти системные команды.</string>
     <string name="faq_q3">В чём разница между Root и Shizuku?</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">Нет. У FA вообще нет разрешения на доступ к интернету — всё выполняется локально на вашем устройстве.</string>
     <string name="faq_q6">Что происходит при выборе единицы «Месяцы/Годы»?</string>
     <string name="faq_a6">Для простоты они приблизительно считаются как фиксированный период 30 или 365 дней, а не как точные календарные месяцы/годы.</string>
-    <string name="faq_q7">Безопасна ли функция паники?</string>
+    <string name="faq_q7">Безопасна ли экстренная блокировка?</string>
     <string name="faq_a7">Она несёт реальный риск навсегда заблокировать доступ к вашему устройству в случае сбоя. Внимательно прочитайте предупреждения на экране настройки и протестируйте её на запасном устройстве, прежде чем активировать на основном телефоне.</string>
     <string name="faq_q8">Почему производитель постоянно останавливает фоновую службу?</string>
     <string name="faq_a8">Некоторые производители (Xiaomi, Huawei, Oppo и др.) ограничивают работу фоновых приложений сверх стандартной оптимизации батареи Android. Найдите пункт \"Автозапуск\" или \"Управление запуском приложений\" и разрешите там работу FA.</string>
@@ -147,22 +139,120 @@
     <string name="faq_a10">Нет телеметрии, нет аналитики, нет аккаунтов — у приложения вообще нет разрешения на доступ к сети.</string>
 
     <!-- Panic feature -->
-    <string name="panic_setup_title">Функция паники</string>
+    <string name="panic_setup_title">Экстренная блокировка</string>
     <string name="panic_warning_title">⚠ Реальный риск полной блокировки устройства</string>
-    <string name="panic_warning_body">При срабатывании эта функция устанавливает по-настоящему случайный пароль на вашем устройстве. Если что-то пойдёт не так, или вы потеряете внешнюю резервную копию следующего пароля, вы можете быть навсегда заблокированы на своём устройстве — вплоть до потери данных. Только для root. Протестируйте на запасном устройстве, прежде чем активировать эту функцию на основном телефоне.</string>
+    <string name="panic_warning_body">При срабатывании эта функция устанавливает по-настоящему случайный пароль на вашем устройстве. Если что-то пойдёт не так, или вы потеряете внешнюю резервную копию следующего пароля, вы можете быть навсегда заблокированы на своём устройстве — вплоть до потери данных. Root — рекомендуемый backend; Shizuku — экспериментальный. Протестируйте на запасном устройстве, прежде чем активировать эту функцию на основном телефоне.</string>
     <string name="panic_password_length">Длина пароля</string>
     <string name="panic_press_count">Количество нажатий кнопки питания</string>
     <string name="panic_window">Временное окно (секунды)</string>
     <string name="panic_next_password_title">Следующий пароль (сохраните его вне приложения прямо сейчас)</string>
     <string name="panic_generate_preview">Сгенерировать новый следующий пароль</string>
     <string name="panic_backup_confirm_label">Я сохранил(а) этот пароль в надёжном месте вне приложения</string>
-    <string name="panic_backup_confirm_hint">Введите CONFIRM для активации</string>
     <string name="panic_arm">Активировать функцию паники</string>
     <string name="panic_disarm">Деактивировать</string>
     <string name="panic_current_credential_label">Текущий пароль экрана блокировки</string>
-    <string name="panic_current_credential_hint">Хранится в зашифрованном виде на устройстве, необходим локально для надёжной смены пароля</string>
+    <string name="panic_current_credential_hint">Хранится в зашифрованном виде на устройстве, необходим локально для надёжной смены пароля. Для PIN-кода введите цифры; для графического ключа — последовательность точек цифрами (1–9).</string>
     <string name="panic_status_armed">АКТИВИРОВАНА</string>
-    <string name="panic_status_disarmed">не активирована</string>
-    <string name="panic_root_required">Функция паники требует root — Shizuku для этой функции не поддерживается.</string>
     <string name="panic_no_power_device">Устройство ввода кнопки питания не найдено — это устройство может не поддерживаться.</string>
+    <string name="countdown_with_days">%1$dд %2$s</string>
+    <string name="notification_no_timed_changes">Нет запланированных изменений</string>
+    <string name="notification_channel_alerts">Оповещения FA</string>
+    <string name="notification_panic_rearm_failed_title">Экстренная блокировка НЕ восстановлена</string>
+    <string name="notification_panic_rearm_failed_body">Экстренную блокировку не удалось перезапустить после перезагрузки, и она была отключена. Откройте FA, чтобы активировать её снова.</string>
+    <string name="panic_copy_password">Скопировать пароль</string>
+    <string name="panic_copied">Скопировано в буфер обмена</string>
+    <string name="panic_daemon_running">Демон-наблюдатель работает</string>
+    <string name="panic_daemon_not_running">Демон-наблюдатель НЕ работает — отключите и активируйте снова</string>
+    <string name="panic_daemon_checking">Проверка демона-наблюдателя …</string>
+
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">Выполняется …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">Геолокация</string>
+    <string name="mode_scheduled">Расписание</string>
+    <string name="weekday_mon">Пн</string>
+    <string name="weekday_tue">Вт</string>
+    <string name="weekday_wed">Ср</string>
+    <string name="weekday_thu">Чт</string>
+    <string name="weekday_fri">Пт</string>
+    <string name="weekday_sat">Сб</string>
+    <string name="weekday_sun">Вс</string>
+    <string name="schedule_days">Дни</string>
+    <string name="schedule_from">С</string>
+    <string name="schedule_to">До</string>
+    <string name="schedule_on_during">Радиомодуль ВКЛ в течение интервала (вне его — выключен)</string>
+    <string name="schedule_off_during">Радиомодуль ВЫКЛ в течение интервала (вне его — включён)</string>
+    <string name="schedule_validation_error">Выберите хотя бы один день и время окончания, отличное от времени начала (интервалы через полночь, например 22:00 → 06:00, допустимы).</string>
+    <string name="home_backend_title">Бэкенд</string>
+    <string name="home_backend_root">Root подключён</string>
+    <string name="home_backend_shizuku_ok">Shizuku подключён</string>
+    <string name="home_backend_shizuku_perm">Shizuku найден — нажмите «Подключить»</string>
+    <string name="home_backend_none">Нет бэкенда (root или Shizuku)</string>
+    <string name="home_backend_missing_note">Правила не смогут работать, пока не настроен root или Shizuku.</string>
+    <string name="home_backend_connect">Подключить Shizuku</string>
+    <string name="home_backend_setup">Настройка / справка</string>
+    <string name="notification_stop">Стоп</string>
+    <string name="monitor_title">Монитор передачи</string>
+    <string name="monitor_open">Монитор передачи</string>
+    <string name="monitor_radios">Радиомодули</string>
+    <string name="monitor_state_on">ВКЛ</string>
+    <string name="monitor_state_off">ВЫКЛ</string>
+    <string name="monitor_traffic">Трафик в реальном времени</string>
+    <string name="monitor_sent">Отправлено</string>
+    <string name="monitor_received">Получено</string>
+    <string name="monitor_total_session">с момента открытия этого экрана</string>
+    <string name="monitor_connections">Исходящие соединения</string>
+    <string name="monitor_connections_count">установлено: %1$d</string>
+    <string name="monitor_connections_none">Сейчас установленных соединений нет.</string>
+    <string name="monitor_connections_need_backend">Для просмотра активных соединений нужен root или Shizuku.</string>
+    <string name="monitor_connections_failed">Не удалось прочитать соединения: %1$s</string>
+    <string name="monitor_quiet">Тишина — сейчас наружу ничего не уходит.</string>
+    <string name="monitor_leak_title">⚠ Трафик есть, хотя радиомодули должны молчать</string>
+    <string name="monitor_leak_body">Данные всё ещё покидают это устройство, хотя Wi-Fi и мобильные данные отключены. Это может быть интерфейс VPN или режима модема, навязчивая системная служба либо радиомодуль, который на самом деле не отключился.</string>
+    <string name="monitor_bypass_title">⚠ Режим полёта обходится</string>
+    <string name="monitor_bypass_body">Режим полёта включён, но поверх него снова включены Wi-Fi и/или мобильные данные — Android это допускает, поэтому устройство продолжает передавать. Отключите их тоже, если хотите, чтобы устройство полностью замолчало.</string>
+    <string name="monitor_hint_title">Отключённые мобильные данные — это не отключённый радиомодуль</string>
+    <string name="monitor_hint_body">Отключение мобильных данных прекращает трафик приложений, но модем остаётся зарегистрированным в сети оператора — сеть по-прежнему знает ваше примерное местоположение и может вызывать устройство. По-настоящему выключает модем только режим полёта (или извлечение SIM-карты). Используйте режим полёта как главный выключатель, когда нужно, чтобы устройство замолчало; отдельные переключатели — чтобы снизить трафик и сэкономить заряд.
+
+Ни одно приложение не может гарантировать нулевое излучение: это реализовано программно, а не аппаратным выключателем. В ситуациях повышенного риска используйте экранирующий чехол (клетку Фарадея) или извлеките SIM-карту.</string>
+    <string name="home_bulk">Настроить все правила сразу</string>
+    <string name="rule_editor_bulk_title">Все правила</string>
+    <string name="rule_editor_bulk_note">Одна настройка применяется сразу к Wi-Fi, мобильным данным, Bluetooth и геолокации. Режим полёта автоматически получает зеркальное значение — ВКЛ (тишина) ровно тогда, когда остальные радиомодули ВЫКЛ, — так что все пять правил согласованы.</string>
+    <string name="rule_editor_bulk_apply">Применить ко всем радиомодулям</string>
+    <string name="rule_editor_force_title">Принудительная перезагрузка</string>
+    <string name="rule_editor_force_note">Работает как отдельный демон, который срабатывает, даже если FA остановлена из уведомления или закрыта, — поэтому вор не сможет отменить защитную перезагрузку. Требуется root или Shizuku; с root она также восстанавливается после каждой загрузки.</string>
+    <string name="permissions_granted">✓ Предоставлено</string>
+    <string name="settings_permissions">Разрешения и настройка</string>
+    <string name="settings_updates_section">Обновления</string>
+    <string name="settings_update_hint">В FA нет встроенного автообновления. Обновляйте через F-Droid или скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
+    <string name="settings_check_updates">Получить последнюю версию (GitHub)</string>
+    <string name="settings_about_author">Автор: Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_github">GitHub / исходный код</string>
+    <string name="settings_support">Поддержать разработку (Ko-fi)</string>
+    <string name="faq_tutorial_title">С чего начать</string>
+    <string name="faq_step1_title">1 · Получите бэкенд</string>
+    <string name="faq_step1_body">Подойдёт телефон с root. Нет root? Установите бесплатное приложение Shizuku.</string>
+    <string name="faq_step2_title">2 · Запустите Shizuku</string>
+    <string name="faq_step2_body">Запустите Shizuku (Android 11+: отладка по Wi-Fi, иначе ADB). Он должен показывать, что работает.</string>
+    <string name="faq_step3_title">3 · Подключите FA</string>
+    <string name="faq_step3_body">В FA нажмите «Подключить Shizuku» на карточке «Бэкенд» и разрешите доступ.</string>
+    <string name="faq_step4_title">4 · Создайте правило</string>
+    <string name="faq_step4_body">Нажмите на правило → Цикл → задайте время включения и длину цикла → Сохранить.</string>
+    <string name="faq_step5_title">5 · Включите автоматизацию</string>
+    <string name="faq_step5_body">Включите переключатель «Автоматизация». В уведомлении появится обратный отсчёт.</string>
+    <string name="faq_step6_title">6 · Дополнительно: экстренная блокировка</string>
+    <string name="faq_step6_body">Рекомендуется root: меняет пароль экрана блокировки при быстрых нажатиях кнопки питания.</string>
+    <string name="panic_backend_required">Экстренной блокировке нужен привилегированный бэкенд: root (рекомендуется) или Shizuku (экспериментально). Сейчас недоступно ни то, ни другое.</string>
+    <string name="panic_shizuku_experimental_title">⚠ Режим Shizuku экспериментальный</string>
+    <string name="panic_shizuku_experimental_body">Без root экстренная блокировка работает через Shizuku, с более слабыми гарантиями: (1) смена пароля экрана блокировки через Shizuku работает не на всех версиях Android и не у всех производителей — проверьте её на запасном устройстве, прежде чем полагаться на неё; (2) защита ПРЕКРАЩАЕТСЯ при перезагрузке и не возобновляется автоматически, потому что Shizuku на таком раннем этапе ещё не запущен. Для надёжной защиты используйте root.</string>
+    <string name="panic_credential_rejected">Система отклонила текущий код экрана блокировки — проверьте его и попробуйте снова. Ничего не активировано.</string>
+    <string name="panic_credential_stored_hint">Сохранён код с прошлого раза, он и будет использован — вводите здесь что-либо только для замены.</string>
+    <string name="panic_arm_dialog_title">⚠ Активировать экстренную блокировку?</string>
+    <string name="panic_arm_dialog_body">Прочитайте это перед активацией:\n\n• При срабатывании паролем экрана блокировки станет полностью случайный пароль из %1$d символов.\n• Срабатывание = %2$d нажатий кнопки питания в течение %3$d секунд.\n• Вы ОБЯЗАНЫ сохранить этот пароль где-то вне этого телефона. Если вы его потеряете, доступ к устройству может быть потерян навсегда — возможно, вместе с данными.\n• После срабатывания экран разблокируется только новым паролем.\n• Бэкенд: root надёжен; Shizuku экспериментален и может работать не на каждом устройстве.\n\nАктивируйте, только если понимаете и принимаете этот риск.</string>
+    <string name="panic_dialog_cancel">Отмена</string>
+    <string name="panic_confirm_phrase">АКТИВИРОВАТЬ ЭКСТРЕННУЮ БЛОКИРОВКУ</string>
+    <string name="panic_confirm_phrase_instruction">Чтобы подтвердить, что это осознанное действие, введите следующие слова в точности:</string>
+    <string name="panic_confirm_continue">Продолжить</string>
+    <string name="panic_confirm_code_title">⚠ Финальное подтверждение</string>
+    <string name="panic_confirm_code_body">Последний шаг. После него экстренная блокировка будет активирована, и быстрые нажатия кнопки питания изменят пароль экрана блокировки. Введите шесть цифр, показанных ниже, чтобы подтвердить.</string>
 </resources>

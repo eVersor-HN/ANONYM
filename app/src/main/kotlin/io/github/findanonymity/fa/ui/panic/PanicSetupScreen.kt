@@ -1,8 +1,13 @@
 package io.github.findanonymity.fa.ui.panic
 
-import androidx.compose.foundation.layout.Arrangement
+import android.content.ClipData
+import android.content.ClipDescription
+import android.content.ClipboardManager
+import android.os.Build
+import android.os.PersistableBundle
+import android.widget.Toast
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
@@ -12,6 +17,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -22,11 +28,13 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -39,12 +47,18 @@ import io.github.findanonymity.fa.FaApp
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.core.exec.BackendState
 import io.github.findanonymity.fa.panic.PanicDaemonInstaller
-import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.CorpoButton
+import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
 import io.github.findanonymity.fa.ui.theme.CorpoAmber
-import io.github.findanonymity.fa.ui.theme.CorpoYellow
 import io.github.findanonymity.fa.ui.theme.CorpoRed
+import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.MonoData
+
+/** Minimums the generator/daemon enforce anyway — surfaced here so the fields never lie. */
+private const val MIN_PASSWORD_LENGTH = 4
+private const val MIN_PRESS_COUNT = 2
+private const val MIN_WINDOW_SECONDS = 1L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -59,14 +73,32 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
     val config by viewModel.configFlow.collectAsStateWithLifecycle()
     val pendingPassword by viewModel.pendingPassword.collectAsStateWithLifecycle()
     val armResult by viewModel.armResult.collectAsStateWithLifecycle()
-    val loadedConfig = config ?: return
-    val panic = loadedConfig.panicLock
+    val daemonRunning by viewModel.daemonRunning.collectAsStateWithLifecycle()
+    val isBusy by viewModel.isBusy.collectAsStateWithLifecycle()
+    val hasStoredCredential by viewModel.hasStoredCredential.collectAsStateWithLifecycle()
+    val panic = config?.panicLock
+
+    // Check whether the detached watcher is actually alive whenever the screen shows ARMED.
+    LaunchedEffect(panic?.armed, backendState) {
+        if (panic?.armed == true) viewModel.refreshDaemonStatus()
+    }
 
     var currentCredential by remember { mutableStateOf("") }
-    var passwordLength by remember { mutableStateOf(panic.passwordLength.toString()) }
-    var pressCount by remember { mutableStateOf(panic.pressCount.toString()) }
-    var windowSeconds by remember { mutableStateOf((panic.windowMillis / 1000).toString()) }
-    var confirmText by remember { mutableStateOf("") }
+    // Seeded once, when the config first arrives — re-seeding on every emission would fight typing.
+    var seeded by remember { mutableStateOf(false) }
+    var passwordLength by remember { mutableStateOf("") }
+    var pressCount by remember { mutableStateOf("") }
+    var windowSeconds by remember { mutableStateOf("") }
+    LaunchedEffect(panic) {
+        val loaded = panic ?: return@LaunchedEffect
+        if (!seeded) {
+            passwordLength = loaded.passwordLength.toString()
+            pressCount = loaded.pressCount.toString()
+            windowSeconds = (loaded.windowMillis / 1000).toString()
+            seeded = true
+        }
+    }
+    var backupConfirmed by remember { mutableStateOf(false) }
     // Two staged confirmations before arming: type a fixed three-word phrase, then a freshly
     // generated six-digit code. Typing exact text cannot happen by accident in a pocket.
     var armStep by remember { mutableIntStateOf(0) }
@@ -74,7 +106,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
     var codeInput by remember { mutableStateOf("") }
     var verifyCode by remember { mutableStateOf("") }
 
-    if (armStep > 0) {
+    if (panic != null && armStep > 0) {
         val phrase = stringResource(R.string.panic_confirm_phrase)
         val phraseOk = phraseInput.trim().replace(Regex("""\s+"""), " ").equals(phrase, ignoreCase = true)
 
@@ -102,7 +134,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             phrase,
                             style = MaterialTheme.typography.titleMedium,
                             color = CorpoYellow,
-                            modifier = Modifier.padding(top = 6.dp),
+                            modifier = Modifier.padding(top = 8.dp),
                         )
                         OutlinedTextField(
                             value = phraseInput,
@@ -145,7 +177,7 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             verifyCode,
                             style = MaterialTheme.typography.titleLarge,
                             color = CorpoYellow,
-                            modifier = Modifier.padding(top = 10.dp),
+                            modifier = Modifier.padding(top = 12.dp),
                         )
                         OutlinedTextField(
                             value = codeInput,
@@ -205,7 +237,11 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                 )
             }
 
+            // Everything below needs the persisted panic config; the bar and the warning above
+            // render immediately so the screen is never a bare black frame while it loads.
             when {
+                panic == null -> Unit
+
                 panic.armed -> {
                     TerminalCard(modifier = Modifier.fillMaxWidth()) {
                         Text(
@@ -213,9 +249,22 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             style = MaterialTheme.typography.titleMedium,
                             color = CorpoRed,
                         )
+                        val (daemonText, daemonColor) = when (daemonRunning) {
+                            null -> R.string.panic_daemon_checking to MaterialTheme.colorScheme.onSurfaceVariant
+                            true -> R.string.panic_daemon_running to CorpoYellow
+                            false -> R.string.panic_daemon_not_running to CorpoRed
+                        }
+                        Text(
+                            stringResource(daemonText),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = daemonColor,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
+                        // Disarming is the safe direction, so it stays a single tap — no dialog.
                         CorpoButton(
-                            text = stringResource(R.string.panic_disarm),
+                            text = stringResource(if (isBusy) R.string.common_working else R.string.panic_disarm),
                             onClick = { viewModel.disarm() },
+                            enabled = !isBusy,
                             container = CorpoRed,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         )
@@ -245,6 +294,9 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                     }
 
                     TerminalCard(modifier = Modifier.fillMaxWidth()) {
+                        // A credential kept from a previous visit still counts: the field starts
+                        // empty on re-entry, and typing here replaces what is stored.
+                        val usingStored = hasStoredCredential && currentCredential.isEmpty()
                         OutlinedTextField(
                             value = currentCredential,
                             onValueChange = {
@@ -254,6 +306,11 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             label = { Text(stringResource(R.string.panic_current_credential_label)) },
                             visualTransformation = PasswordVisualTransformation(),
                             singleLine = true,
+                            supportingText = if (usingStored) {
+                                { Text(stringResource(R.string.panic_credential_stored_hint)) }
+                            } else {
+                                null
+                            },
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Text(
@@ -295,12 +352,18 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                         CorpoButton(
                             text = stringResource(R.string.panic_generate_preview),
                             onClick = {
-                                val length = passwordLength.toIntOrNull()?.coerceAtLeast(4) ?: 100
-                                val presses = pressCount.toIntOrNull()?.coerceAtLeast(2) ?: 5
-                                val window = (windowSeconds.toLongOrNull()?.coerceAtLeast(1) ?: 3) * 1000
-                                viewModel.updateTuning(presses, window)
+                                val length = (passwordLength.toIntOrNull() ?: 100).coerceAtLeast(MIN_PASSWORD_LENGTH)
+                                val presses = (pressCount.toIntOrNull() ?: 5).coerceAtLeast(MIN_PRESS_COUNT)
+                                val window = (windowSeconds.toLongOrNull() ?: 3L).coerceAtLeast(MIN_WINDOW_SECONDS)
+                                // Write the coerced values back so the fields show what was
+                                // actually used instead of the rejected input.
+                                passwordLength = length.toString()
+                                pressCount = presses.toString()
+                                windowSeconds = window.toString()
+                                viewModel.updateTuning(presses, window * 1000)
                                 viewModel.generateNextPassword(length)
                             },
+                            enabled = !isBusy,
                             modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         )
                     }
@@ -315,51 +378,86 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                             SelectionContainer {
                                 Text(
                                     pendingPassword.orEmpty(),
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    style = MaterialTheme.typography.bodyMedium.merge(MonoData),
                                     modifier = Modifier.padding(top = 8.dp),
                                 )
                             }
-                        }
-
-                        TerminalCard(modifier = Modifier.fillMaxWidth()) {
-                            Text(
-                                stringResource(R.string.panic_backup_confirm_label),
-                                style = MaterialTheme.typography.bodyMedium,
-                            )
-                            OutlinedTextField(
-                                value = confirmText,
-                                onValueChange = { confirmText = it },
-                                label = { Text(stringResource(R.string.panic_backup_confirm_hint)) },
-                                singleLine = true,
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(top = 8.dp),
-                            )
+                            val copiedMessage = stringResource(R.string.panic_copied)
                             CorpoButton(
-                                text = stringResource(R.string.panic_arm),
-                                onClick = { phraseInput = ""; armStep = 1 },
-                                enabled = confirmText == "CONFIRM" && currentCredential.isNotEmpty(),
-                                container = CorpoRed,
+                                text = stringResource(R.string.panic_copy_password),
+                                onClick = {
+                                    val clipboard = context.getSystemService(ClipboardManager::class.java)
+                                    val clip = ClipData.newPlainText("FA", pendingPassword.orEmpty()).apply {
+                                        description.extras = PersistableBundle().apply {
+                                            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+                                        }
+                                    }
+                                    clipboard.setPrimaryClip(clip)
+                                    // Android 13+ shows its own clipboard confirmation overlay.
+                                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                                        Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
+                                    }
+                                },
                                 modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             )
                         }
-                    }
 
-                    when (val result = armResult) {
-                        is PanicDaemonInstaller.ArmResult.CommandFailed -> {
-                            Text(result.message, color = CorpoRed, style = MaterialTheme.typography.bodySmall)
-                        }
-                        PanicDaemonInstaller.ArmResult.NoPowerKeyDeviceFound -> {
-                            Text(
-                                stringResource(R.string.panic_no_power_device),
-                                color = CorpoRed,
-                                style = MaterialTheme.typography.bodySmall,
+                        TerminalCard(modifier = Modifier.fillMaxWidth()) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Checkbox(
+                                    checked = backupConfirmed,
+                                    onCheckedChange = { backupConfirmed = it },
+                                )
+                                Text(
+                                    stringResource(R.string.panic_backup_confirm_label),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            }
+                            CorpoButton(
+                                text = stringResource(if (isBusy) R.string.common_working else R.string.panic_arm),
+                                onClick = { phraseInput = ""; armStep = 1 },
+                                enabled = backupConfirmed &&
+                                    (currentCredential.isNotEmpty() || hasStoredCredential) &&
+                                    !isBusy,
+                                container = CorpoRed,
+                                modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                             )
+                            // Failures belong next to the button that caused them, not at the
+                            // bottom of a long scroll.
+                            ArmFailureText(armResult, Modifier.padding(top = 8.dp))
                         }
-                        else -> {}
+                    } else {
+                        ArmFailureText(armResult, Modifier)
                     }
                 }
             }
         }
+    }
+}
+
+/** Renders the failure branches of [PanicDaemonInstaller.ArmResult]; nothing for success/idle. */
+@Composable
+private fun ArmFailureText(
+    armResult: PanicDaemonInstaller.ArmResult?,
+    modifier: Modifier = Modifier,
+) {
+    when (armResult) {
+        is PanicDaemonInstaller.ArmResult.CommandFailed ->
+            Text(armResult.message, color = CorpoRed, style = MaterialTheme.typography.bodySmall, modifier = modifier)
+        PanicDaemonInstaller.ArmResult.NoPowerKeyDeviceFound ->
+            Text(
+                stringResource(R.string.panic_no_power_device),
+                color = CorpoRed,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = modifier,
+            )
+        PanicDaemonInstaller.ArmResult.CredentialRejected ->
+            Text(
+                stringResource(R.string.panic_credential_rejected),
+                color = CorpoRed,
+                style = MaterialTheme.typography.bodySmall,
+                modifier = modifier,
+            )
+        else -> Unit
     }
 }

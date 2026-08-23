@@ -5,8 +5,6 @@
     <!-- 通用 -->
     <string name="common_save">保存</string>
     <string name="common_back">返回</string>
-    <string name="common_cancel">取消</string>
-    <string name="common_confirm">确认</string>
 
     <!-- 管理目标 -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">自动化</string>
     <string name="home_automation_running">运行中</string>
     <string name="home_automation_stopped">已停止</string>
-    <string name="home_no_backend_title">无特权访问</string>
-    <string name="home_no_backend_body">Root 和 Shizuku 均不可用 — 规则无法运行。</string>
-    <string name="home_no_backend_button">前往设置</string>
     <string name="home_rules_title">规则</string>
-    <string name="home_panic_title">紧急功能</string>
+    <string name="home_panic_title">紧急锁定</string>
     <string name="home_panic_armed">已启用</string>
     <string name="home_panic_disarmed">未启用</string>
-    <string name="home_panic_configure">配置紧急功能</string>
     <string name="home_status_disabled">已禁用</string>
     <string name="home_status_always_on">始终开启</string>
     <string name="home_status_always_off">始终关闭</string>
@@ -60,9 +54,8 @@
     <!-- 前台服务通知 -->
     <string name="notification_initializing">正在初始化…</string>
     <string name="notification_unmanaged">%1$s：不管理</string>
-    <string name="notification_disabled">%1$s：-</string>
-    <string name="notification_toggle_line">%1$s：%2$s（%3$s 后变化）</string>
-    <string name="notification_reboot_line">重启：%1$s 后</string>
+    <string name="notification_toggle_line">%1$s：%2$s · 下次变化 %3$s</string>
+    <string name="notification_reboot_line">重启：%1$s</string>
     <string name="notification_channel_name">FA 自动化状态</string>
     <string name="notification_title">FA — 自动化运行中</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">关于</string>
     <string name="settings_version">版本</string>
     <string name="settings_license">许可证</string>
-    <string name="settings_source">源代码</string>
     <string name="settings_help_faq">帮助与常见问题</string>
     <string name="settings_onboarding_replay">再次显示引导</string>
     <string name="settings_no_internet_note">FA 从不请求联网权限 — 一切均完全离线、在本机运行。</string>
 
     <!-- 引导 -->
     <string name="onboarding_step1_title">FA 的功能</string>
-    <string name="onboarding_step1_body">FA 按照你设定的计划开关 Wi-Fi、移动数据和飞行模式 — 从几秒到几年皆可 — 还能按固定间隔重启设备。一切均在本地运行；FA 从不联网。</string>
+    <string name="onboarding_step1_body">FA 按照你设定的计划开关 Wi-Fi、移动数据、飞行模式、蓝牙和位置信息 — 从几秒到几年皆可 — 还能按固定间隔重启设备。一切均在本地运行；FA 从不联网。</string>
     <string name="onboarding_step2_title">为什么需要特权访问</string>
     <string name="onboarding_step2_body">自 Android 10 起，应用已无法直接切换 Wi-Fi 或移动数据，重启也需要提升权限。FA 需要 Shizuku（无需 Root，通过无线调试配对一次即可）或 Root 权限来执行这些系统命令。</string>
     <string name="onboarding_step3_title">设置 Shizuku 或 Root</string>
     <string name="onboarding_step3_body">从主屏幕横幅进入设置。Shizuku 无需 Root — 只需通过开发者选项 → 无线调试完成一次性配对。如果你的设备已 Root，FA 会自动检测并使用。</string>
     <string name="onboarding_step4_title">创建规则</string>
-    <string name="onboarding_step4_body">点击主屏幕上的任意规则（Wi-Fi、移动数据、飞行模式或重启）进行配置：选择模式，设置循环周期及开启时长，然后打开主开关即可启动。</string>
-    <string name="onboarding_step5_title">紧急功能</string>
-    <string name="onboarding_step5_body">一项可选的、仅限 Root 的功能：连按电源键 5 次会立即为设备设置一个全新的随机密码并锁定设备。此功能存在风险 — 启用前请仔细阅读其设置界面中的警告。</string>
+    <string name="onboarding_step4_body">点击主屏幕上的任意规则（Wi-Fi、移动数据、飞行模式、蓝牙、位置信息或重启）进行配置：选择模式，设置循环周期及开启时长，然后打开主开关即可启动。</string>
+    <string name="onboarding_step5_title">紧急锁定</string>
+    <string name="onboarding_step5_body">一项可选功能（推荐 Root，Shizuku 为实验性）：快速连按电源键数次会立即为设备设置一个全新的随机密码并锁定设备。此功能存在风险 — 启用前请仔细阅读其设置界面中的警告。</string>
     <string name="onboarding_next">下一步</string>
     <string name="onboarding_back">返回</string>
     <string name="onboarding_done">开始使用</string>
@@ -126,7 +118,7 @@
     <!-- 常见问题 -->
     <string name="faq_title">帮助与常见问题</string>
     <string name="faq_q1">FA 到底是做什么的？</string>
-    <string name="faq_a1">它会按照你设定的计划自动开关 Wi-Fi、移动数据和飞行模式，并可定期重启设备。完全离线，无需账号，无追踪。</string>
+    <string name="faq_a1">它会按照你设定的计划自动开关 Wi-Fi、移动数据、飞行模式、蓝牙和位置信息，并可定期重启设备。完全离线，无需账号，无追踪。</string>
     <string name="faq_q2">为什么需要 Root 或 Shizuku？</string>
     <string name="faq_a2">自 Android 10 起，普通应用已被禁止切换 Wi-Fi/移动数据，设备重启也始终需要提升权限。Root 或 Shizuku（一种无需 Root、基于 ADB 的权限桥接工具）是执行这些系统命令的唯一方式。</string>
     <string name="faq_q3">Root 和 Shizuku 有什么区别？</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">不会。FA 完全没有联网权限 — 一切都在你的设备本地运行。</string>
     <string name="faq_q6">以“月”/“年”为单位时是如何计算的？</string>
     <string name="faq_a6">为简化处理，它们分别按固定的 30 天 / 365 天估算，而非精确的日历月份/年份。</string>
-    <string name="faq_q7">紧急功能安全吗？</string>
+    <string name="faq_q7">紧急锁定安全吗？</string>
     <string name="faq_a7">如果出现意外，它确实存在使你永久无法访问设备的真实风险。启用前请仔细阅读其设置界面中的警告，并在正式用于日常手机之前，先在备用设备上测试。</string>
     <string name="faq_q8">为什么厂商总是杀掉后台服务？</string>
     <string name="faq_a8">部分厂商（小米、华为、Oppo 等）在 Android 自带的电池优化之外，还会额外限制后台应用。请查找“自启动”或“应用启动管理”设置项，并允许 FA 在其中运行。</string>
@@ -147,22 +139,119 @@
     <string name="faq_a10">不会。没有遥测，没有分析，没有账号 — 该应用完全没有网络权限。</string>
 
     <!-- 紧急功能 -->
-    <string name="panic_setup_title">紧急功能</string>
+    <string name="panic_setup_title">紧急锁定</string>
     <string name="panic_warning_title">⚠ 存在永久锁定的真实风险</string>
-    <string name="panic_warning_body">此功能在触发时会为你的设备设置一个真正随机的密码。如果失败，或你丢失了下一个密码的外部备份，你可能会被永久锁定在设备之外 — 包括可能的数据丢失。仅限 Root。在正式用于日常手机之前，请先在备用设备上测试。</string>
+    <string name="panic_warning_body">此功能在触发时会为你的设备设置一个真正随机的密码。如果失败，或你丢失了下一个密码的外部备份，你可能会被永久锁定在设备之外 — 包括可能的数据丢失。推荐使用 Root 作为后端；Shizuku 为实验性。在正式用于日常手机之前，请先在备用设备上测试。</string>
     <string name="panic_password_length">密码长度</string>
     <string name="panic_press_count">电源键按压次数</string>
     <string name="panic_window">时间窗口（秒）</string>
     <string name="panic_next_password_title">下一个密码（请立即在应用外保存）</string>
     <string name="panic_generate_preview">生成新的下一个密码</string>
     <string name="panic_backup_confirm_label">我已在应用外安全保存此密码</string>
-    <string name="panic_backup_confirm_hint">输入 CONFIRM 以启用</string>
     <string name="panic_arm">启用紧急功能</string>
     <string name="panic_disarm">停用</string>
     <string name="panic_current_credential_label">当前锁屏密码</string>
-    <string name="panic_current_credential_hint">加密存储于本机，用于在本地可靠地更改密码</string>
+    <string name="panic_current_credential_hint">加密存储于本机，用于在本地可靠地更改密码。PIN 码请输入数字；图案请以数字（1–9）输入点的顺序。</string>
     <string name="panic_status_armed">已启用</string>
-    <string name="panic_status_disarmed">未启用</string>
-    <string name="panic_root_required">紧急功能需要 Root — 此功能不支持 Shizuku。</string>
     <string name="panic_no_power_device">未找到电源键输入设备 — 此设备可能不受支持。</string>
+    <string name="countdown_with_days">%1$d天 %2$s</string>
+    <string name="notification_no_timed_changes">没有已排定的变化</string>
+    <string name="notification_channel_alerts">FA 警报</string>
+    <string name="notification_panic_rearm_failed_title">紧急锁定未重新启用</string>
+    <string name="notification_panic_rearm_failed_body">重启后无法重新启动紧急锁定，已将其解除。请打开 FA 重新启用。</string>
+    <string name="panic_copy_password">复制密码</string>
+    <string name="panic_copied">已复制到剪贴板</string>
+    <string name="panic_daemon_running">监视守护进程运行中</string>
+    <string name="panic_daemon_not_running">监视守护进程未运行 — 请解除后重新启用</string>
+    <string name="panic_daemon_checking">正在检查监视守护进程 …</string>
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">处理中 …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">位置信息</string>
+    <string name="mode_scheduled">定时</string>
+    <string name="weekday_mon">周一</string>
+    <string name="weekday_tue">周二</string>
+    <string name="weekday_wed">周三</string>
+    <string name="weekday_thu">周四</string>
+    <string name="weekday_fri">周五</string>
+    <string name="weekday_sat">周六</string>
+    <string name="weekday_sun">周日</string>
+    <string name="schedule_days">星期</string>
+    <string name="schedule_from">开始</string>
+    <string name="schedule_to">结束</string>
+    <string name="schedule_on_during">时段内开启无线（时段外关闭）</string>
+    <string name="schedule_off_during">时段内关闭无线（时段外开启）</string>
+    <string name="schedule_validation_error">请至少选择一天，并设置一个与开始时间不同的结束时间（22:00 → 06:00 这样的跨夜时段也可以）。</string>
+    <string name="home_backend_title">后端</string>
+    <string name="home_backend_root">Root 已连接</string>
+    <string name="home_backend_shizuku_ok">Shizuku 已连接</string>
+    <string name="home_backend_shizuku_perm">检测到 Shizuku — 点按“连接”</string>
+    <string name="home_backend_none">无后端（Root 或 Shizuku）</string>
+    <string name="home_backend_missing_note">在设置好 Root 或 Shizuku 之前，规则无法运行。</string>
+    <string name="home_backend_connect">连接 Shizuku</string>
+    <string name="home_backend_setup">设置 / 帮助</string>
+    <string name="notification_stop">停止</string>
+    <string name="monitor_title">传输监视器</string>
+    <string name="monitor_open">传输监视器</string>
+    <string name="monitor_radios">无线</string>
+    <string name="monitor_state_on">开</string>
+    <string name="monitor_state_off">关</string>
+    <string name="monitor_traffic">实时流量</string>
+    <string name="monitor_sent">已发送</string>
+    <string name="monitor_received">已接收</string>
+    <string name="monitor_total_session">自打开此界面起</string>
+    <string name="monitor_connections">出站连接</string>
+    <string name="monitor_connections_count">%1$d 个已建立</string>
+    <string name="monitor_connections_none">当前没有已建立的连接。</string>
+    <string name="monitor_connections_need_backend">需要 Root 或 Shizuku 才能列出实时连接。</string>
+    <string name="monitor_connections_failed">无法读取连接：%1$s</string>
+    <string name="monitor_quiet">静默 — 当前没有数据发出。</string>
+    <string name="monitor_leak_title">⚠ 无线本应静默，却有流量</string>
+    <string name="monitor_leak_body">尽管 Wi-Fi 和移动数据都已关闭，仍有数据从此设备发出。原因可能是 VPN/网络共享接口、某个不受控的系统服务，或某个并未真正断电的无线模块。</string>
+    <string name="monitor_bypass_title">⚠ 飞行模式正被绕过</string>
+    <string name="monitor_bypass_body">飞行模式已开启，但 Wi-Fi 和/或移动数据又在其上被重新打开 — Android 允许这样做，因此设备仍在持续传输。若想彻底静默，请把它们也关闭。</string>
+    <string name="monitor_hint_title">关闭移动数据并不等于关闭无线</string>
+    <string name="monitor_hint_body">关闭移动数据会阻止应用流量，但调制解调器仍注册在运营商网络中 — 网络仍然知道你的大致位置，设备仍可被寻呼。只有飞行模式（或取出 SIM 卡）才能真正让调制解调器断电。想让设备彻底静默时，请以飞行模式作为主开关；想减少流量、节省电量时，再使用各个单独的开关。
+
+没有任何应用能保证零发射：这是由软件而非硬件断路开关实现的。在高风险场景下，请使用法拉第袋或取出 SIM 卡。</string>
+    <string name="home_bulk">一次设置所有规则</string>
+    <string name="rule_editor_bulk_title">所有规则</string>
+    <string name="rule_editor_bulk_note">此操作将同一设置一次性应用于 Wi-Fi、移动数据、Bluetooth 和位置信息。飞行模式会自动取其镜像 — 仅在其他无线关闭时开启（静默） — 这样五条规则就能保持一致。</string>
+    <string name="rule_editor_bulk_apply">应用到所有无线</string>
+    <string name="rule_editor_force_title">强制重启</string>
+    <string name="rule_editor_force_note">以独立守护进程运行，即使从通知中停止 FA 或 FA 被杀掉也照样触发 — 因此窃贼无法取消这次保护性重启。需要 Root 或 Shizuku；使用 Root 时每次开机后还会自动重新布防。</string>
+    <string name="permissions_granted">✓ 已授予</string>
+    <string name="settings_permissions">权限与设置</string>
+    <string name="settings_updates_section">更新</string>
+    <string name="settings_update_hint">FA 没有内置自动更新。请通过 F-Droid 更新，或从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
+    <string name="settings_check_updates">获取最新版本（GitHub）</string>
+    <string name="settings_about_author">作者：Marco Aurelio Fattizzo（eVersor-HN）</string>
+    <string name="settings_github">GitHub / 源代码</string>
+    <string name="settings_support">支持开发（Ko-fi）</string>
+    <string name="faq_tutorial_title">快速上手</string>
+    <string name="faq_step1_title">1 · 准备后端</string>
+    <string name="faq_step1_body">已 Root 的手机可直接使用。没有 Root？安装免费的 Shizuku 应用。</string>
+    <string name="faq_step2_title">2 · 启动 Shizuku</string>
+    <string name="faq_step2_body">启动 Shizuku（Android 11+：无线调试，否则用 ADB）。它必须显示为“运行中”。</string>
+    <string name="faq_step3_title">3 · 连接 FA</string>
+    <string name="faq_step3_body">在 FA 中，点按“后端”卡片上的“连接 Shizuku”并允许。</string>
+    <string name="faq_step4_title">4 · 创建规则</string>
+    <string name="faq_step4_body">点按一条规则 → 循环 → 设置开启时长和循环周期 → 保存。</string>
+    <string name="faq_step5_title">5 · 打开自动化</string>
+    <string name="faq_step5_body">打开“自动化”开关。通知中会显示倒计时。</string>
+    <string name="faq_step6_title">6 · 可选：紧急锁定</string>
+    <string name="faq_step6_body">推荐 Root：快速连按电源键即可更换锁屏密码。</string>
+    <string name="panic_backend_required">紧急锁定需要特权后端：Root（推荐）或 Shizuku（实验性）。目前两者都不可用。</string>
+    <string name="panic_shizuku_experimental_title">⚠ Shizuku 模式为实验性</string>
+    <string name="panic_shizuku_experimental_body">没有 Root 时，紧急锁定通过 Shizuku 运行，保障较弱：（1）通过 Shizuku 更改锁屏密码并不保证在所有 Android/厂商版本上都有效 — 依赖它之前请先在备用设备上测试；（2）保护会在重启时终止且不会自动重新布防，因为 Shizuku 在开机那么早的阶段尚未运行。若需可靠的保护，请使用 Root。</string>
+    <string name="panic_credential_rejected">系统拒绝了当前锁屏凭据 — 请检查后重试。未启用任何功能。</string>
+    <string name="panic_credential_stored_hint">已保存上次的凭据并将继续使用 — 仅在需要替换时才在此输入。</string>
+    <string name="panic_arm_dialog_title">⚠ 启用紧急锁定？</string>
+    <string name="panic_arm_dialog_body">启用前请阅读：\n\n• 触发时，一个 %1$d 位的完全随机密码将成为你的锁屏密码。\n• 触发条件 = 在 %3$d 秒内按下电源键 %2$d 次。\n• 你必须已将该密码保存在此手机之外的某处。一旦丢失，你可能被永久锁定 — 甚至丢失数据。\n• 触发后，只有新密码才能解锁屏幕。\n• 后端：Root 可靠；Shizuku 为实验性，未必在每台设备上都有效。\n\n仅在理解并接受此风险的情况下才启用。</string>
+    <string name="panic_dialog_cancel">取消</string>
+    <string name="panic_confirm_phrase">启用紧急锁定</string>
+    <string name="panic_confirm_phrase_instruction">为确认这是有意操作，请准确输入以下文字：</string>
+    <string name="panic_confirm_continue">继续</string>
+    <string name="panic_confirm_code_title">⚠ 最终确认</string>
+    <string name="panic_confirm_code_body">最后一步。此后紧急锁定即被启用，快速连按电源键将更改你的锁屏密码。请输入下方显示的六位数字以确认。</string>
 </resources>

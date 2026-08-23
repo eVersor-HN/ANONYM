@@ -32,8 +32,13 @@ class BootReceiver : BroadcastReceiver() {
                     // A reboot (including our own scheduled one) kills the detached panic daemon.
                     // If the user left it armed, bring it back up so protection is not silently lost.
                     val config = app.configRepository.configFlow.first()
-                    if (config.panicLock.armed) {
-                        rearmPanic(app, config.panicLock)
+                    if (config.panicLock.armed && !rearmPanic(app, config.panicLock)) {
+                        // Fail-visible: mark it disarmed and tell the user, instead of silently
+                        // pretending protection survived the reboot.
+                        app.configRepository.update {
+                            it.copy(panicLock = it.panicLock.copy(armed = false))
+                        }
+                        NotificationHelper.notifyPanicRearmFailed(app)
                     }
                     // Re-arm the forced-reboot daemon so the protective reboot keeps recurring
                     // across boots (root; under Shizuku it will not be running this early).
@@ -53,20 +58,23 @@ class BootReceiver : BroadcastReceiver() {
     }
 
     /**
-     * Re-installs the panic daemon from the Keystore-encrypted credentials. Fail-closed: if the
-     * credentials are missing or root is unavailable, nothing happens and no password is touched.
-     * After an untriggered reboot the stored `old` credential is still the current one, so this
-     * restores the exact armed state. If a trigger had already rotated the password, the stale
-     * `old` simply makes a future trigger a no-op (the lock screen stays on the new password)
-     * until the user reconfigures — never a lockout.
+     * Re-installs the panic daemon from the Keystore-encrypted credentials. Fail-closed for the
+     * password itself: if the credentials are missing or root is unavailable, no password is
+     * touched. After an untriggered reboot the stored `old` credential is still the current one,
+     * so this restores the exact armed state. If a trigger had already rotated the password, the
+     * stale `old` simply makes a future trigger a no-op (the lock screen stays on the new
+     * password) until the user reconfigures — never a lockout.
+     *
+     * @return true when the watcher daemon is armed again, false when protection is lost.
      */
-    private suspend fun rearmPanic(app: FaApp, panic: PanicLockConfig) {
+    private suspend fun rearmPanic(app: FaApp, panic: PanicLockConfig): Boolean {
         val store = SecureCredentialStore(app)
         val old = store.getCurrentCredential()
         val next = store.getNextPassword()
-        if (old.isNullOrEmpty() || next.isNullOrEmpty()) return
+        if (old.isNullOrEmpty() || next.isNullOrEmpty()) return false
 
         val installer = PanicDaemonInstaller(app.executorManager.rootOnlyExecutor())
-        installer.arm(old, next, panic.pressCount, panic.windowMillis / 1000)
+        return installer.arm(old, next, panic.pressCount, panic.windowMillis / 1000) is
+            PanicDaemonInstaller.ArmResult.Armed
     }
 }

@@ -5,8 +5,6 @@
     <!-- Allgemein -->
     <string name="common_save">Speichern</string>
     <string name="common_back">Zurück</string>
-    <string name="common_cancel">Abbrechen</string>
-    <string name="common_confirm">Bestätigen</string>
 
     <!-- Ziele -->
     <string name="target_wifi">Wi-Fi</string>
@@ -55,11 +53,7 @@
     <string name="home_automation_title">Automatisierung</string>
     <string name="home_automation_running">läuft</string>
     <string name="home_automation_stopped">gestoppt</string>
-    <string name="home_no_backend_title">Kein privilegierter Zugriff</string>
-    <string name="home_no_backend_body">Weder Root noch Shizuku verfügbar — Regeln können nicht ausgeführt werden.</string>
-    <string name="home_no_backend_button">Einrichten</string>
     <string name="home_backend_title">Backend</string>
-    <string name="home_backend_label">Status</string>
     <string name="home_backend_root">Root verbunden</string>
     <string name="home_backend_shizuku_ok">Shizuku verbunden</string>
     <string name="home_backend_shizuku_perm">Shizuku gefunden — auf Verbinden tippen</string>
@@ -68,7 +62,6 @@
     <string name="home_backend_setup">Einrichten / Hilfe</string>
     <string name="notification_stop">Stopp</string>
     <string name="home_rules_title">Regeln</string>
-    <string name="home_rules_hint">Zum Einstellen auf eine Zeile tippen</string>
     <!-- Sendemonitor -->
     <string name="monitor_title">Sende-Monitor</string>
     <string name="monitor_open">Sende-Monitor</string>
@@ -93,14 +86,10 @@
     <string name="monitor_hint_body">Mobile Daten auszuschalten stoppt den App-Verkehr, aber das Modem bleibt beim Netz registriert — dein ungefährer Standort ist dem Netz weiter bekannt und das Gerät kann angefunkt werden. Erst der Flugmodus (oder die SIM zu entfernen) legt das Modem wirklich still. Nutze den Flugmodus als Hauptschalter, wenn das Gerät dunkel werden soll; die einzelnen Schalter reduzieren Verkehr und sparen Akku.
 
 Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt, nicht durch einen Hardware-Schalter. Für Hochrisiko-Situationen: Faraday-Beutel oder SIM entfernen.</string>
-    <string name="home_next_label">NÄCHSTES</string>
-    <string name="home_next_paused">Automatisierung pausiert</string>
-    <string name="home_next_none">Keine zeitgesteuerten Änderungen</string>
     <string name="home_bulk">Alle Regeln auf einmal setzen</string>
-    <string name="home_panic_title">Notfallfunktion</string>
+    <string name="home_panic_title">Panik-Sperre</string>
     <string name="home_panic_armed">AKTIVIERT</string>
     <string name="home_panic_disarmed">nicht aktiviert</string>
-    <string name="home_panic_configure">Notfallfunktion konfigurieren</string>
     <string name="home_status_disabled">deaktiviert</string>
     <string name="home_status_always_on">immer an</string>
     <string name="home_status_always_off">immer aus</string>
@@ -114,9 +103,8 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <!-- Vordergrunddienst-Benachrichtigung -->
     <string name="notification_initializing">Wird initialisiert …</string>
     <string name="notification_unmanaged">%1$s: nicht verwaltet</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (nächste Änderung in %3$s)</string>
-    <string name="notification_reboot_line">Neustart: in %1$s</string>
+    <string name="notification_toggle_line">%1$s: %2$s · nächste Änderung %3$s</string>
+    <string name="notification_reboot_line">Neustart: %1$s</string>
     <string name="notification_channel_name">FA-Automatisierungsstatus</string>
     <string name="notification_title">FA — Automatisierung aktiv</string>
 
@@ -131,7 +119,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="rule_editor_reboot_interval">Intervall</string>
     <string name="rule_editor_reboot_note">Intervall = Zeit seit dem letzten Start (jeder Start, nicht nur von der App ausgelöste).</string>
     <string name="rule_editor_bulk_title">Alle Regeln</string>
-    <string name="rule_editor_bulk_note">Wendet eine Einstellung gleichzeitig auf alle Funkmodule an — WLAN, mobile Daten, Flugmodus, Bluetooth und Standort.</string>
+    <string name="rule_editor_bulk_note">Wendet eine Einstellung gleichzeitig auf Wi-Fi, mobile Daten, Bluetooth und Standort an. Der Flugmodus erhält automatisch das Spiegelbild — AN (Funkstille) genau dann, wenn die anderen Funkmodule AUS sind — damit alle fünf Regeln zusammenpassen.</string>
     <string name="rule_editor_bulk_apply">Auf alle anwenden</string>
     <string name="rule_editor_force_title">Neustart erzwingen</string>
     <string name="rule_editor_force_note">Läuft als eigenständiger Daemon, der auch dann auslöst, wenn FA über die Benachrichtigung beendet oder gekillt wird — ein Dieb kann den Schutz-Neustart so nicht abbrechen. Benötigt Root oder Shizuku; Root schaltet ihn nach jedem Start erneut scharf.</string>
@@ -162,13 +150,12 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="settings_about_section">Über</string>
     <string name="settings_version">Version</string>
     <string name="settings_license">Lizenz</string>
-    <string name="settings_source">Quellcode</string>
     <string name="settings_help_faq">Hilfe &amp; FAQ</string>
     <string name="settings_onboarding_replay">Einführung erneut anzeigen</string>
     <string name="settings_no_internet_note">FA fordert niemals Internetzugriff an — alles läuft vollständig offline, auf dem Gerät.</string>
     <string name="settings_permissions">Berechtigungen &amp; Einrichtung</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">FA hat kein Auto-Update. Lade die neueste signierte APK von GitHub und installiere sie über diese (gleiche Signatur), um zu aktualisieren.</string>
+    <string name="settings_update_hint">FA hat kein eingebautes Auto-Update. Aktualisiere über F-Droid oder lade die neueste signierte APK von GitHub und installiere sie über diese (gleiche Signatur).</string>
     <string name="settings_check_updates">Neueste Version holen (GitHub)</string>
     <string name="settings_about_author">Von Marco Aurelio Fattizzo (eVersor-HN)</string>
     <string name="settings_github">GitHub / Quellcode</string>
@@ -184,20 +171,20 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_step4_body">Regel tippen → Cycle → An-Dauer + Zykluslänge → Speichern.</string>
     <string name="faq_step5_title">5 · Automatisierung einschalten</string>
     <string name="faq_step5_body">Automatisierungs-Schalter an. Eine Benachrichtigung zeigt den Countdown.</string>
-    <string name="faq_step6_title">6 · Optional: Panic-Lock</string>
-    <string name="faq_step6_body">Nur Root: ändert bei schnellem Tastendruck dein Sperr-Passwort.</string>
+    <string name="faq_step6_title">6 · Optional: Panik-Sperre</string>
+    <string name="faq_step6_body">Root empfohlen: ändert bei schnellen Power-Tasten-Drücken dein Sperrbildschirm-Passwort.</string>
 
     <!-- Einführung -->
     <string name="onboarding_step1_title">Was FA macht</string>
-    <string name="onboarding_step1_body">Nach einem von dir festgelegten Zeitplan — von Sekunden bis Jahren — schaltet FA Wi-Fi, mobile Daten und den Flugmodus punktuell aus und wieder ein, damit dein Handy keine lückenlose, durchgehende Spur deines Aufenthaltsorts hinterlässt. Nur in den Intervallen, die du wählst, wann immer du willst. Das spart auch Akku und kann das Gerät zeitgesteuert neu starten. Alles läuft lokal; FA verbindet sich nie mit dem Internet.</string>
+    <string name="onboarding_step1_body">Nach einem von dir festgelegten Zeitplan — von Sekunden bis Jahren — schaltet FA Wi-Fi, mobile Daten, Flugmodus, Bluetooth und Standort punktuell aus und wieder ein, damit dein Handy keine lückenlose, durchgehende Spur deines Aufenthaltsorts hinterlässt. Nur in den Intervallen, die du wählst, wann immer du willst. Das spart auch Akku und kann das Gerät zeitgesteuert neu starten. Alles läuft lokal; FA verbindet sich nie mit dem Internet.</string>
     <string name="onboarding_step2_title">Warum privilegierter Zugriff nötig ist</string>
     <string name="onboarding_step2_body">Seit Android 10 können Apps Wi-Fi oder mobile Daten nicht mehr direkt umschalten, und auch ein Neustart benötigt erweiterte Rechte. FA braucht entweder Shizuku (kein Root, einmalig über Drahtlos-Debugging gekoppelt) oder Root-Zugriff, um diese Systembefehle auszuführen.</string>
     <string name="onboarding_step3_title">Shizuku oder Root einrichten</string>
     <string name="onboarding_step3_body">Öffne die Einrichtung über das Banner auf dem Startbildschirm. Shizuku benötigt kein Root — nur eine einmalige Kopplung über Entwickleroptionen → Drahtlos-Debugging. Ist dein Gerät gerootet, erkennt und nutzt FA es automatisch.</string>
     <string name="onboarding_step4_title">Eine Regel erstellen</string>
-    <string name="onboarding_step4_body">Tippe auf dem Startbildschirm auf eine beliebige Regel (Wi-Fi, mobile Daten, Flugmodus oder Neustart), um sie zu konfigurieren: Wähle einen Modus, lege fest, wie oft sie wechseln und wie lange sie an bleiben soll, und aktiviere dann den Hauptschalter, um zu starten.</string>
-    <string name="onboarding_step5_title">Die Notfallfunktion</string>
-    <string name="onboarding_step5_body">Eine optionale, nur mit Root nutzbare Funktion: Fünfmaliges Drücken des Netzschalters setzt ein brandneues zufälliges Passwort auf deinem Gerät und sperrt es sofort. Das ist riskant — lies die Warnhinweise auf dem Einrichtungsbildschirm sorgfältig, bevor du sie aktivierst.</string>
+    <string name="onboarding_step4_body">Tippe auf dem Startbildschirm auf eine beliebige Regel (Wi-Fi, mobile Daten, Flugmodus, Bluetooth, Standort oder Neustart), um sie zu konfigurieren: Wähle einen Modus, lege fest, wie oft sie wechseln und wie lange sie an bleiben soll, und aktiviere dann den Hauptschalter, um zu starten.</string>
+    <string name="onboarding_step5_title">Die Panik-Sperre</string>
+    <string name="onboarding_step5_body">Eine optionale Funktion (Root empfohlen, Shizuku experimentell): Mehrmaliges schnelles Drücken der Power-Taste setzt ein brandneues zufälliges Passwort auf deinem Gerät und sperrt es sofort. Das ist riskant — lies die Warnhinweise auf dem Einrichtungsbildschirm sorgfältig, bevor du sie aktivierst.</string>
     <string name="onboarding_next">Weiter</string>
     <string name="onboarding_back">Zurück</string>
     <string name="onboarding_done">Loslegen</string>
@@ -206,7 +193,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <!-- FAQ -->
     <string name="faq_title">Hilfe &amp; FAQ</string>
     <string name="faq_q1">Was macht FA eigentlich?</string>
-    <string name="faq_a1">Nach einem von dir festgelegten Zeitplan unterbricht es punktuell deine Verbindung (Wi-Fi / mobile Daten / Flugmodus) und stellt sie wieder her — damit du nicht durchgehend ohne Pause verfolgbar bist und Akku sparst. Es kann das Gerät auch regelmäßig neu starten. Vollständig offline, kein Konto, kein Tracking.</string>
+    <string name="faq_a1">Nach einem von dir festgelegten Zeitplan unterbricht es punktuell deine Verbindung (Wi-Fi, mobile Daten, Flugmodus, Bluetooth, Standort) und stellt sie wieder her — damit du nicht durchgehend ohne Pause verfolgbar bist und Akku sparst. Es kann das Gerät auch regelmäßig neu starten. Vollständig offline, kein Konto, kein Tracking.</string>
     <string name="faq_q2">Warum braucht es Root oder Shizuku?</string>
     <string name="faq_a2">Android blockiert seit Android 10 normale Apps daran, Wi-Fi/mobile Daten umzuschalten, und ein Geräteneustart erfordert immer erweiterte Rechte. Root oder Shizuku (eine Root-freie, ADB-basierte Berechtigungsbrücke) sind die einzigen Möglichkeiten, diese Systembefehle auszuführen.</string>
     <string name="faq_q3">Was ist der Unterschied zwischen Root und Shizuku?</string>
@@ -217,7 +204,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_a5">Nein. FA hat überhaupt keine Internetberechtigung — alles läuft lokal auf deinem Gerät.</string>
     <string name="faq_q6">Was passiert bei Monaten/Jahren als Einheit?</string>
     <string name="faq_a6">Sie werden zur Vereinfachung als feste Dauer von 30 bzw. 365 Tagen angenähert, nicht als exakte Kalendermonate/-jahre.</string>
-    <string name="faq_q7">Ist die Notfallfunktion sicher?</string>
+    <string name="faq_q7">Ist die Panik-Sperre sicher?</string>
     <string name="faq_a7">Sie birgt ein reales Risiko, dich bei einem Fehler dauerhaft von deinem Gerät auszusperren. Lies die Warnhinweise auf dem Einrichtungsbildschirm sorgfältig und teste sie auf einem Ersatzgerät, bevor du sie jemals auf deinem täglichen Telefon aktivierst.</string>
     <string name="faq_q8">Warum beendet mein Hersteller ständig den Hintergrunddienst?</string>
     <string name="faq_a8">Manche Hersteller (Xiaomi, Huawei, Oppo usw.) schränken Hintergrund-Apps über Androids eigene Akku-Optimierung hinaus ein. Suche nach einer Einstellung namens \"Autostart\" oder \"App-Start verwalten\" und erlaube sie dort für FA.</string>
@@ -227,24 +214,21 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_a10">Keine Telemetrie, keine Analysen, keine Konten — die App hat überhaupt keine Netzwerkberechtigung.</string>
 
     <!-- Notfallfunktion -->
-    <string name="panic_setup_title">Notfallfunktion</string>
+    <string name="panic_setup_title">Panik-Sperre</string>
     <string name="panic_warning_title">⚠ Reales Risiko einer dauerhaften Aussperrung</string>
-    <string name="panic_warning_body">Diese Funktion setzt bei Auslösung ein wirklich zufälliges Passwort auf deinem Gerät. Falls es fehlschlägt oder du dein externes Backup des nächsten Passworts verlierst, kannst du dauerhaft von deinem Gerät ausgesperrt werden — einschließlich möglichem Datenverlust. Nur Root. Teste dies auf einem Ersatzgerät, bevor du es jemals auf deinem täglichen Telefon aktivierst.</string>
+    <string name="panic_warning_body">Diese Funktion setzt bei Auslösung ein wirklich zufälliges Passwort auf deinem Gerät. Falls es fehlschlägt oder du dein externes Backup des nächsten Passworts verlierst, kannst du dauerhaft von deinem Gerät ausgesperrt werden — einschließlich möglichem Datenverlust. Root ist das empfohlene Backend; Shizuku ist experimentell. Teste dies auf einem Ersatzgerät, bevor du es jemals auf deinem täglichen Telefon aktivierst.</string>
     <string name="panic_password_length">Passwortlänge</string>
     <string name="panic_press_count">Netzschalter-Druckvorgänge</string>
     <string name="panic_window">Zeitfenster (Sekunden)</string>
     <string name="panic_next_password_title">Nächstes Passwort (jetzt außerhalb der App sichern)</string>
     <string name="panic_generate_preview">Neues nächstes Passwort generieren</string>
     <string name="panic_backup_confirm_label">Ich habe dieses Passwort sicher außerhalb der App gespeichert</string>
-    <string name="panic_backup_confirm_hint">Gib CONFIRM ein, um zu aktivieren</string>
     <string name="panic_arm">Notfallfunktion aktivieren</string>
     <string name="panic_disarm">Deaktivieren</string>
     <string name="panic_current_credential_label">Aktuelles Sperrbildschirm-Passwort</string>
-    <string name="panic_current_credential_hint">Verschlüsselt auf dem Gerät gespeichert, lokal erforderlich, um das Passwort zuverlässig zu ändern</string>
+    <string name="panic_current_credential_hint">Verschlüsselt auf dem Gerät gespeichert, lokal erforderlich, um das Passwort zuverlässig zu ändern. Bei einer PIN gib die Ziffern ein; bei einem Muster die Punktfolge als Ziffern (1–9).</string>
     <string name="panic_status_armed">AKTIVIERT</string>
-    <string name="panic_status_disarmed">nicht aktiviert</string>
-    <string name="panic_root_required">Die Notfallfunktion erfordert Root — Shizuku wird für diese Funktion nicht unterstützt.</string>
-    <string name="panic_backend_required">Die Notfallfunktion braucht ein privilegiertes Backend: Root (empfohlen) oder Shizuku (experimentell). Derzeit ist keines nutzbar.</string>
+    <string name="panic_backend_required">Die Panik-Sperre braucht ein privilegiertes Backend: Root (empfohlen) oder Shizuku (experimentell). Derzeit ist keines nutzbar.</string>
     <string name="panic_shizuku_experimental_title">⚠ Shizuku-Modus ist experimentell</string>
     <string name="panic_shizuku_experimental_body">Ohne Root läuft der Panic-Lock über Shizuku, mit schwächeren Garantien: (1) Das Ändern des Sperrbildschirm-Passworts aus Shizuku funktioniert nicht auf jeder Android-/OEM-Version — teste es auf einem Ersatzgerät, bevor du dich darauf verlässt; (2) der Schutz ENDET beim Neustart und wird nicht automatisch wieder scharfgeschaltet, weil Shizuku zu diesem Zeitpunkt nicht läuft. Für zuverlässigen Schutz nutze Root.</string>
     <string name="panic_no_power_device">Eingabegerät für den Netzschalter nicht gefunden — dieses Gerät wird möglicherweise nicht unterstützt.</string>
@@ -256,4 +240,18 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="panic_confirm_continue">Weiter</string>
     <string name="panic_confirm_code_title">⚠ Letzte Bestätigung</string>
     <string name="panic_confirm_code_body">Letzter Schritt. Danach ist der Panic-Lock scharf und schnelles Drücken der Ein-/Aus-Taste ändert dein Sperrbildschirm-Passwort. Tippe die unten angezeigten sechs Ziffern ein, um zu bestätigen.</string>
+    <string name="countdown_with_days">%1$dd %2$s</string>
+    <string name="notification_no_timed_changes">Keine zeitgesteuerten Änderungen geplant</string>
+    <string name="notification_channel_alerts">FA-Warnungen</string>
+    <string name="notification_panic_rearm_failed_title">Panik-Sperre NICHT wieder scharf</string>
+    <string name="notification_panic_rearm_failed_body">Die Panik-Sperre konnte nach dem Neustart nicht wieder gestartet werden und wurde entschärft. Öffne FA, um sie erneut scharfzuschalten.</string>
+    <string name="panic_copy_password">Passwort kopieren</string>
+    <string name="panic_copied">In die Zwischenablage kopiert</string>
+    <string name="panic_daemon_running">Wächter-Daemon läuft</string>
+    <string name="panic_daemon_not_running">Wächter-Daemon läuft NICHT — entschärfen und erneut scharfschalten</string>
+    <string name="panic_daemon_checking">Prüfe Wächter-Daemon …</string>
+    <string name="common_working">Arbeitet …</string>
+    <string name="home_backend_missing_note">Regeln können erst laufen, wenn Root oder Shizuku eingerichtet ist.</string>
+    <string name="panic_credential_rejected">Das System hat das aktuelle Sperrbildschirm-Passwort abgelehnt — prüfe es und versuche es erneut. Es wurde nichts scharfgeschaltet.</string>
+    <string name="panic_credential_stored_hint">Ein Passwort von letztem Mal ist gespeichert und wird verwendet — tippe hier nur, um es zu ersetzen.</string>
 </resources>

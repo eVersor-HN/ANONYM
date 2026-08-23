@@ -9,7 +9,7 @@ Alles läuft lokal. FA hat überhaupt keine Internet-Berechtigung — kein Konto
 * WLAN, mobile Daten, Flugmodus, Bluetooth und Standort per wiederholtem Zyklus steuern (z. B. 1 Minute an alle 3 Minuten) oder per Uhrzeit-Zeitplan (an/aus zwischen zwei Uhrzeiten, an den Wochentagen deiner Wahl). Einzeln oder alle auf einmal.
 * Zeitgesteuerte Neustarts, die das Gerät in den gesperrten Before-First-Unlock-Zustand zurückversetzen, in dem die Daten verschlüsselt ruhen. Ein optionaler „erzwungener“ Modus läuft als eigenständiger Daemon und löst auch aus, wenn die App beendet wurde.
 * Sende-Monitor: Live-Datenraten mit 60-Sekunden-Verlauf, der echte Zustand jedes Funkmoduls und die Liste der aufgebauten ausgehenden Verbindungen. Warnt, wenn Daten fließen, obwohl WLAN und mobile Daten aus sind — und wenn der Flugmodus umgangen wird, weil WLAN oder Daten darüber wieder eingeschaltet wurden.
-* Optionaler Panic-Lock (nur mit Root): schnelles Drücken der Ein-/Aus-Taste ändert das Sperrbildschirm-Passwort auf eine lange Zufallszeichenkette, die du extern gesichert hast.
+* Optionaler Panic-Lock (Root empfohlen, Shizuku experimentell): schnelles Drücken der Ein-/Aus-Taste ändert das Sperrbildschirm-Passwort auf eine lange Zufallszeichenkette, die du extern gesichert hast.
 * Ein Vordergrunddienst zeigt einen Live-Countdown, was wann umschaltet, und lässt sich aus der Benachrichtigung beenden.
 * 15 Sprachen, vollständige RTL-Unterstützung, OLED-schwarze Oberfläche.
 
@@ -17,7 +17,7 @@ Alles läuft lokal. FA hat überhaupt keine Internet-Berechtigung — kein Konto
 
 FA benötigt ein privilegiertes Backend, um Systemeinstellungen zu ändern — normale Apps dürfen diese Schalter unter Android nicht bedienen:
 
-* Root (Magisk / KernelSU) ermöglicht alles und ist für den Panic-Lock erforderlich.
+* Root (Magisk / KernelSU) ermöglicht alles und ist das empfohlene Backend für den Panic-Lock.
 * Shizuku (ohne Root, einmalig über Wireless Debugging gekoppelt) ermöglicht die Verbindungs- und Neustart-Automatik.
 
 Mindestens Android 12.

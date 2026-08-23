@@ -5,6 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -23,6 +24,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -70,6 +72,10 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
     val rootReady = rootAvailable
     val shizukuReady = shizukuAvail == ShizukuAvailability.AVAILABLE
 
+    // Null until the user runs a manual root check; false means the check ran and found nothing,
+    // which otherwise looks exactly like "the button did nothing".
+    var rootCheckFailed by remember { mutableStateOf(false) }
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -91,13 +97,23 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (rootReady) {
-                    GrantedButton()
+                    GrantedStatus()
                 } else {
                     CorpoOutlinedButton(
                         text = stringResource(R.string.permissions_root_check),
-                        onClick = { scope.launch { app.executorManager.checkRoot() } },
+                        onClick = {
+                            scope.launch { rootCheckFailed = !app.executorManager.checkRoot() }
+                        },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
+                    if (rootCheckFailed) {
+                        Text(
+                            stringResource(R.string.home_backend_none),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CorpoAmber,
+                            modifier = Modifier.padding(top = 6.dp),
+                        )
+                    }
                 }
             }
 
@@ -115,7 +131,7 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (shizukuReady) {
-                    GrantedButton()
+                    GrantedStatus()
                 } else {
                     Text(
                         stringResource(R.string.permissions_shizuku_instructions),
@@ -138,18 +154,11 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                     modifier = Modifier.padding(top = 4.dp),
                 )
                 if (batteryExempt) {
-                    GrantedButton()
+                    GrantedStatus()
                 } else {
                     CorpoOutlinedButton(
                         text = stringResource(R.string.permissions_battery_button),
-                        onClick = {
-                            context.startActivity(
-                                Intent(
-                                    Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
-                                    Uri.parse("package:${context.packageName}"),
-                                ),
-                            )
-                        },
+                        onClick = { requestBatteryExemption(context) },
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     )
                 }
@@ -171,13 +180,34 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
     }
 }
 
+/** Plain status line - this is state, not an action, so it must not look like a dead button. */
 @Composable
-private fun GrantedButton() {
-    CorpoOutlinedButton(
-        text = stringResource(R.string.permissions_granted),
-        onClick = {},
-        enabled = false,
-        accent = CorpoCyan,
-        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+private fun GrantedStatus() {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp),
+    ) {
+        Text(
+            stringResource(R.string.permissions_granted),
+            style = MaterialTheme.typography.labelLarge,
+            color = CorpoCyan,
+        )
+    }
+}
+
+/**
+ * Some ROMs ship without the per-app "ignore battery optimizations" dialog, and a few block the
+ * intent outright - fall back to the system list rather than crashing the screen.
+ */
+private fun requestBatteryExemption(context: Context) {
+    val direct = Intent(
+        Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+        Uri.parse("package:${context.packageName}"),
     )
+    if (runCatching { context.startActivity(direct) }.isSuccess) return
+    runCatching {
+        context.startActivity(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+    }
 }

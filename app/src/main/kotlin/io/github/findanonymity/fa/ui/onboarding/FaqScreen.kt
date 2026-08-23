@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -84,8 +85,10 @@ fun FaqScreen(onBack: () -> Unit) {
             LazyColumn(
                 modifier = Modifier
                     .widthIn(max = 640.dp)
-                    .fillMaxWidth()
-                    .padding(16.dp),
+                    .fillMaxWidth(),
+                // Content padding, not modifier padding: the list scrolls edge to edge and the
+                // last card is no longer clipped against the bottom inset.
+                contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 // Compact getting-started checklist: all six steps fit one portrait screen; the

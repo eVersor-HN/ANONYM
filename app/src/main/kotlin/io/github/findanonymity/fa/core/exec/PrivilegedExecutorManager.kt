@@ -84,19 +84,45 @@ class PrivilegedExecutorManager(context: Context) {
 
     /**
      * Executes [command] on whichever backend is currently usable, honoring [preference].
-     * On failure, re-probes the other backend before giving up (self-healing).
+     *
+     * If the primary backend fails (or none is usable), the availability state is re-probed
+     * (self-healing) and — in AUTO mode only — the *other* concrete backend is tried, provided it
+     * currently has permission. With an explicit ROOT/SHIZUKU preference there is no other backend.
+     *
+     * The result of the last backend that actually ran is always returned, so a genuine command
+     * failure (non-zero exit, stderr) reaches the caller instead of being masked. The synthetic
+     * "No privileged access available" result is only returned when no backend ran at all.
      */
     suspend fun exec(command: String): ShellResult {
         val primary = selectExecutor()
+        var primaryResult: ShellResult? = null
         if (primary != null) {
-            val result = primary.exec(command)
-            if (result.isSuccess) return result
+            primaryResult = primary.exec(command)
+            if (primaryResult.isSuccess) return primaryResult
         }
-        // Primary failed or unavailable: re-probe and try whichever backend the failed one wasn't.
+
+        // Primary failed or unavailable: re-probe (so the state flows self-heal) and pick the other backend.
         refreshState()
-        val fallback = selectExecutor()?.takeIf { it !== primary }
-        return fallback?.exec(command)
+        val fallback = selectFallbackExecutor(primary)
+        if (fallback != null) {
+            return fallback.exec(command)
+        }
+        return primaryResult
             ?: ShellResult(-1, emptyList(), listOf("No privileged access available (neither root nor Shizuku)"))
+    }
+
+    /**
+     * The concrete backend that is NOT [primary] and currently has permission, or null. Only AUTO
+     * may fall over; an explicit ROOT/SHIZUKU preference has no alternative backend.
+     */
+    private suspend fun selectFallbackExecutor(primary: PrivilegedExecutor?): PrivilegedExecutor? {
+        if (preference != BackendPreference.AUTO) return null
+        return when {
+            primary === rootExecutor -> shizukuExecutor.takeIf { it.hasPermission() }
+            primary === shizukuExecutor -> rootExecutor.takeIf { it.hasPermission() }
+            // No primary ran at all: after the re-probe, try anything that is usable now.
+            else -> selectExecutor()
+        }
     }
 
     private suspend fun selectExecutor(): PrivilegedExecutor? {

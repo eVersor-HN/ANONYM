@@ -37,6 +37,16 @@ class PanicDaemonInstaller(private val executor: PrivilegedExecutor) {
         return null
     }
 
+    /**
+     * Installs and starts the watcher daemon.
+     *
+     * Fail-safe: before any file is written, [oldCredential] is probed with `locksettings verify`.
+     * If the device rejects it, [ArmResult.CredentialRejected] is returned and nothing is armed —
+     * a daemon armed with a wrong current credential would report "Armed" but its trigger
+     * (`locksettings set-password --old`) would silently fail, which is the one outcome this
+     * feature must never have. Refusing to arm is strictly better than arming something that
+     * cannot rotate.
+     */
     suspend fun arm(
         oldCredential: String,
         newPassword: String,
@@ -44,6 +54,8 @@ class PanicDaemonInstaller(private val executor: PrivilegedExecutor) {
         windowSeconds: Long,
     ): ArmResult {
         val device = findPowerKeyDevice() ?: return ArmResult.NoPowerKeyDeviceFound
+
+        if (!verifyCredential(oldCredential)) return ArmResult.CredentialRejected
 
         val setupResult = executor.exec("mkdir -p $BASE_DIR && chmod 700 $BASE_DIR")
         if (!setupResult.isSuccess) return ArmResult.CommandFailed(setupResult.stderr.joinToString())
@@ -68,6 +80,23 @@ class PanicDaemonInstaller(private val executor: PrivilegedExecutor) {
         executor.exec("pkill -f $BASE_DIR/watch.sh")
         val start = executor.exec("nohup sh $BASE_DIR/watch.sh > /dev/null 2>&1 &")
         return if (start.isSuccess) ArmResult.Armed else ArmResult.CommandFailed(start.stderr.joinToString())
+    }
+
+    /**
+     * True only when the device confirms [credential] is the current lock-screen credential.
+     * Android prints "Lock credential verified successfully" on success; anything else (non-zero
+     * exit, "failed", or an unexpected/empty output) is treated as a rejection.
+     */
+    private suspend fun verifyCredential(credential: String): Boolean {
+        val result = executor.exec("locksettings verify --old ${shellSingleQuote(credential)}")
+        if (!result.isSuccess) return false
+        return result.stdout.any { it.contains("verified successfully", ignoreCase = true) }
+    }
+
+    /** True when the detached watcher daemon is actually alive right now. */
+    suspend fun isWatcherRunning(): Boolean {
+        val result = executor.exec("pgrep -f $BASE_DIR/watch.sh")
+        return result.isSuccess && result.stdout.any { it.isNotBlank() }
     }
 
     suspend fun disarm(): Boolean {
@@ -127,6 +156,9 @@ class PanicDaemonInstaller(private val executor: PrivilegedExecutor) {
     sealed interface ArmResult {
         data object Armed : ArmResult
         data object NoPowerKeyDeviceFound : ArmResult
+
+        /** The stored "current" credential was rejected by `locksettings verify`; nothing was armed. */
+        data object CredentialRejected : ArmResult
         data class CommandFailed(val message: String) : ArmResult
     }
 

@@ -5,8 +5,6 @@
     <!-- عام -->
     <string name="common_save">حفظ</string>
     <string name="common_back">رجوع</string>
-    <string name="common_cancel">إلغاء</string>
-    <string name="common_confirm">تأكيد</string>
 
     <!-- الأهداف -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">الأتمتة</string>
     <string name="home_automation_running">قيد التشغيل</string>
     <string name="home_automation_stopped">متوقفة</string>
-    <string name="home_no_backend_title">لا يوجد وصول متميز</string>
-    <string name="home_no_backend_body">لا يتوفر root ولا Shizuku — لا يمكن تشغيل القواعد.</string>
-    <string name="home_no_backend_button">الإعداد</string>
     <string name="home_rules_title">القواعد</string>
-    <string name="home_panic_title">ميزة الذعر</string>
+    <string name="home_panic_title">قفل الطوارئ</string>
     <string name="home_panic_armed">مُفعّلة</string>
     <string name="home_panic_disarmed">غير مفعّلة</string>
-    <string name="home_panic_configure">تهيئة ميزة الذعر</string>
     <string name="home_status_disabled">معطّلة</string>
     <string name="home_status_always_on">تشغيل دائم</string>
     <string name="home_status_always_off">إيقاف دائم</string>
@@ -60,9 +54,8 @@
     <!-- إشعار الخدمة الأمامية -->
     <string name="notification_initializing">جارٍ التهيئة …</string>
     <string name="notification_unmanaged">%1$s: غير مُدار</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (التغيير التالي خلال %3$s)</string>
-    <string name="notification_reboot_line">إعادة التشغيل: خلال %1$s</string>
+    <string name="notification_toggle_line">%1$s: %2$s · التغيير التالي %3$s</string>
+    <string name="notification_reboot_line">إعادة التشغيل: %1$s</string>
     <string name="notification_channel_name">حالة أتمتة FA</string>
     <string name="notification_title">FA — الأتمتة نشطة</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">حول</string>
     <string name="settings_version">الإصدار</string>
     <string name="settings_license">الترخيص</string>
-    <string name="settings_source">الشيفرة المصدرية</string>
     <string name="settings_help_faq">المساعدة والأسئلة الشائعة</string>
     <string name="settings_onboarding_replay">إعادة عرض التعريف بالتطبيق</string>
     <string name="settings_no_internet_note">لا يطلب FA الوصول إلى الإنترنت مطلقًا — كل شيء يعمل بالكامل دون اتصال، على الجهاز.</string>
 
     <!-- التعريف بالتطبيق -->
     <string name="onboarding_step1_title">ما الذي يفعله FA</string>
-    <string name="onboarding_step1_body">يقوم FA بتشغيل وإيقاف Wi-Fi وبيانات الجوال ووضع الطيران وفق جدول تحدده أنت — من ثوانٍ إلى سنوات — ويمكنه إعادة تشغيل جهازك على فترات منتظمة. كل شيء يعمل محليًا؛ لا يتصل FA بالإنترنت أبدًا.</string>
+    <string name="onboarding_step1_body">يقوم FA بتشغيل وإيقاف Wi-Fi وبيانات الجوال ووضع الطيران والبلوتوث والموقع وفق جدول تحدده أنت — من ثوانٍ إلى سنوات — ويمكنه إعادة تشغيل جهازك على فترات منتظمة. كل شيء يعمل محليًا؛ لا يتصل FA بالإنترنت أبدًا.</string>
     <string name="onboarding_step2_title">لماذا يلزم الوصول المتميز</string>
     <string name="onboarding_step2_body">منذ Android 10، لم تعد التطبيقات قادرة على تبديل Wi-Fi أو بيانات الجوال مباشرةً، كما تتطلب إعادة التشغيل صلاحيات مرتفعة أيضًا. يحتاج FA إما إلى Shizuku (بدون root، يُقترن مرة واحدة عبر التصحيح اللاسلكي) أو إلى صلاحية root لتشغيل أوامر النظام هذه.</string>
     <string name="onboarding_step3_title">إعداد Shizuku أو Root</string>
     <string name="onboarding_step3_body">افتح الإعداد من شريط الشاشة الرئيسية. لا يحتاج Shizuku إلى root — فقط اقتران لمرة واحدة عبر خيارات المطوّر ← التصحيح اللاسلكي. إذا كان جهازك مُجذّرًا (root)، يكتشفه FA ويستخدمه تلقائيًا.</string>
     <string name="onboarding_step4_title">إنشاء قاعدة</string>
-    <string name="onboarding_step4_body">اضغط على أي قاعدة في الشاشة الرئيسية (Wi-Fi، بيانات الجوال، وضع الطيران، أو إعادة التشغيل) لتهيئتها: اختر وضعًا، وحدّد عدد مرات الدورة ومدة بقائها مفعّلة، ثم فعّل المفتاح الرئيسي للبدء.</string>
-    <string name="onboarding_step5_title">ميزة الذعر</string>
-    <string name="onboarding_step5_body">ميزة اختيارية تعمل فقط مع root: الضغط على زر التشغيل 5 مرات يضبط كلمة مرور عشوائية جديدة تمامًا على جهازك ويقفله فورًا. هذا أمر محفوف بالمخاطر — اقرأ التحذيرات في شاشة إعدادها بعناية قبل تفعيلها.</string>
+    <string name="onboarding_step4_body">اضغط على أي قاعدة في الشاشة الرئيسية (Wi-Fi، بيانات الجوال، وضع الطيران، البلوتوث، الموقع، أو إعادة التشغيل) لتهيئتها: اختر وضعًا، وحدّد عدد مرات الدورة ومدة بقائها مفعّلة، ثم فعّل المفتاح الرئيسي للبدء.</string>
+    <string name="onboarding_step5_title">قفل الطوارئ</string>
+    <string name="onboarding_step5_body">ميزة اختيارية (يُنصح باستخدام root، وShizuku تجريبي): الضغط على زر التشغيل عدة مرات متتالية بسرعة يضبط كلمة مرور عشوائية جديدة تمامًا على جهازك ويقفله فورًا. هذا أمر محفوف بالمخاطر — اقرأ التحذيرات في شاشة إعدادها بعناية قبل تفعيلها.</string>
     <string name="onboarding_next">التالي</string>
     <string name="onboarding_back">رجوع</string>
     <string name="onboarding_done">ابدأ الآن</string>
@@ -126,7 +118,7 @@
     <!-- الأسئلة الشائعة -->
     <string name="faq_title">المساعدة والأسئلة الشائعة</string>
     <string name="faq_q1">ماذا يفعل FA بالضبط؟</string>
-    <string name="faq_a1">يقوم تلقائيًا بتبديل Wi-Fi وبيانات الجوال ووضع الطيران وفق جدول تحدده، ويمكنه إعادة تشغيل جهازك دوريًا. يعمل بالكامل دون اتصال، بدون حساب، وبدون تتبع.</string>
+    <string name="faq_a1">يقوم تلقائيًا بتبديل Wi-Fi وبيانات الجوال ووضع الطيران والبلوتوث والموقع وفق جدول تحدده، ويمكنه إعادة تشغيل جهازك دوريًا. يعمل بالكامل دون اتصال، بدون حساب، وبدون تتبع.</string>
     <string name="faq_q2">لماذا يحتاج إلى Root أو Shizuku؟</string>
     <string name="faq_a2">حظر Android على التطبيقات العادية تبديل Wi-Fi/بيانات الجوال منذ Android 10، وتتطلب إعادة تشغيل الجهاز دائمًا صلاحيات مرتفعة. Root أو Shizuku (جسر أذونات قائم على ADB بدون root) هما الطريقتان الوحيدتان لتشغيل أوامر النظام هذه.</string>
     <string name="faq_q3">ما الفرق بين Root و Shizuku؟</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">لا. لا يملك FA إذن الوصول إلى الإنترنت إطلاقًا — كل شيء يعمل محليًا على جهازك.</string>
     <string name="faq_q6">ماذا يحدث عند استخدام الأشهر/السنوات كوحدة؟</string>
     <string name="faq_a6">يتم تقريبها إلى مدة ثابتة تبلغ 30 يومًا / 365 يومًا للتبسيط، وليست أشهرًا/سنوات تقويمية دقيقة.</string>
-    <string name="faq_q7">هل ميزة الذعر آمنة؟</string>
+    <string name="faq_q7">هل قفل الطوارئ آمن؟</string>
     <string name="faq_a7">تحمل خطرًا حقيقيًا بقفل جهازك بشكل دائم إذا حدث خطأ ما. اقرأ تحذيرات شاشة إعدادها بعناية، واختبرها على جهاز احتياطي قبل تفعيلها على هاتفك اليومي.</string>
     <string name="faq_q8">لماذا تستمر الشركة المصنّعة لجهازي في إيقاف الخدمة العاملة في الخلفية؟</string>
     <string name="faq_a8">تُقيّد بعض الشركات المصنّعة (Xiaomi، Huawei، Oppo، إلخ) التطبيقات العاملة في الخلفية بما يتجاوز تحسين البطارية الخاص بـ Android. ابحث عن إعداد \"بدء تلقائي\" أو \"إدارة تشغيل التطبيقات\" واسمح لـ FA بذلك هناك.</string>
@@ -147,22 +139,119 @@
     <string name="faq_a10">لا توجد قياسات استخدام، ولا تحليلات، ولا حسابات — لا يملك التطبيق أي إذن وصول للشبكة إطلاقًا.</string>
 
     <!-- ميزة الذعر -->
-    <string name="panic_setup_title">ميزة الذعر</string>
+    <string name="panic_setup_title">قفل الطوارئ</string>
     <string name="panic_warning_title">⚠ خطر حقيقي بالقفل الدائم</string>
-    <string name="panic_warning_body">تضبط هذه الميزة كلمة مرور عشوائية حقيقية على جهازك عند تفعيلها. إذا فشلت العملية، أو فقدت نسختك الاحتياطية الخارجية لكلمة المرور التالية، فقد يُقفل جهازك بشكل دائم — بما في ذلك احتمال فقدان البيانات. Root فقط. اختبرها على جهاز احتياطي قبل تفعيلها على هاتفك اليومي.</string>
+    <string name="panic_warning_body">تضبط هذه الميزة كلمة مرور عشوائية حقيقية على جهازك عند تفعيلها. إذا فشلت العملية، أو فقدت نسختك الاحتياطية الخارجية لكلمة المرور التالية، فقد يُقفل جهازك بشكل دائم — بما في ذلك احتمال فقدان البيانات. root هو الخيار الموصى به؛ وShizuku تجريبي. اختبرها على جهاز احتياطي قبل تفعيلها على هاتفك اليومي.</string>
     <string name="panic_password_length">طول كلمة المرور</string>
     <string name="panic_press_count">عدد ضغطات زر التشغيل</string>
     <string name="panic_window">النافذة الزمنية (بالثواني)</string>
     <string name="panic_next_password_title">كلمة المرور التالية (احفظها خارج التطبيق الآن)</string>
     <string name="panic_generate_preview">توليد كلمة مرور تالية جديدة</string>
     <string name="panic_backup_confirm_label">لقد حفظت كلمة المرور هذه بأمان خارج التطبيق</string>
-    <string name="panic_backup_confirm_hint">اكتب CONFIRM للتفعيل</string>
     <string name="panic_arm">تفعيل ميزة الذعر</string>
     <string name="panic_disarm">إلغاء التفعيل</string>
     <string name="panic_current_credential_label">كلمة مرور قفل الشاشة الحالية</string>
-    <string name="panic_current_credential_hint">مخزّنة مشفّرة على الجهاز، لازمة محليًا لتغيير كلمة المرور بشكل موثوق</string>
+    <string name="panic_current_credential_hint">مخزّنة مشفّرة على الجهاز، لازمة محليًا لتغيير كلمة المرور بشكل موثوق. لرمز PIN أدخل الأرقام؛ وللنمط أدخل تسلسل النقاط كأرقام (1–9).</string>
     <string name="panic_status_armed">مُفعّلة</string>
-    <string name="panic_status_disarmed">غير مفعّلة</string>
-    <string name="panic_root_required">تتطلب ميزة الذعر صلاحية root — Shizuku غير مدعوم لهذه الميزة.</string>
     <string name="panic_no_power_device">لم يتم العثور على جهاز إدخال زر التشغيل — قد لا يكون هذا الجهاز مدعومًا.</string>
+    <string name="countdown_with_days">%1$dي %2$s</string>
+    <string name="notification_no_timed_changes">لا توجد تغييرات مجدولة</string>
+    <string name="notification_channel_alerts">تنبيهات FA</string>
+    <string name="notification_panic_rearm_failed_title">لم تتم إعادة تفعيل قفل الطوارئ</string>
+    <string name="notification_panic_rearm_failed_body">تعذّر إعادة تشغيل قفل الطوارئ بعد إعادة تشغيل الجهاز وتم تعطيله. افتح FA لتفعيله من جديد.</string>
+    <string name="panic_copy_password">نسخ كلمة المرور</string>
+    <string name="panic_copied">تم النسخ إلى الحافظة</string>
+    <string name="panic_daemon_running">خدمة المراقبة تعمل</string>
+    <string name="panic_daemon_not_running">خدمة المراقبة لا تعمل — عطّل القفل ثم فعّله من جديد</string>
+    <string name="panic_daemon_checking">جارٍ فحص خدمة المراقبة …</string>
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">جارٍ العمل …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">الموقع</string>
+    <string name="mode_scheduled">جدول زمني</string>
+    <string name="weekday_mon">الاثنين</string>
+    <string name="weekday_tue">الثلاثاء</string>
+    <string name="weekday_wed">الأربعاء</string>
+    <string name="weekday_thu">الخميس</string>
+    <string name="weekday_fri">الجمعة</string>
+    <string name="weekday_sat">السبت</string>
+    <string name="weekday_sun">الأحد</string>
+    <string name="schedule_days">الأيام</string>
+    <string name="schedule_from">من</string>
+    <string name="schedule_to">إلى</string>
+    <string name="schedule_on_during">تشغيل الراديو خلال الفترة (إيقافه خارجها)</string>
+    <string name="schedule_off_during">إيقاف الراديو خلال الفترة (تشغيله خارجها)</string>
+    <string name="schedule_validation_error">اختر يومًا واحدًا على الأقل، ووقت انتهاء يختلف عن وقت البدء (الفترات الليلية مثل 22:00 → 06:00 مقبولة).</string>
+    <string name="home_backend_title">الوصول الخلفي</string>
+    <string name="home_backend_root">Root متصل</string>
+    <string name="home_backend_shizuku_ok">Shizuku متصل</string>
+    <string name="home_backend_shizuku_perm">تم العثور على Shizuku — اضغط على الاتصال</string>
+    <string name="home_backend_none">لا يوجد وصول خلفي (root أو Shizuku)</string>
+    <string name="home_backend_missing_note">لا يمكن تشغيل القواعد قبل إعداد root أو Shizuku.</string>
+    <string name="home_backend_connect">الاتصال بـ Shizuku</string>
+    <string name="home_backend_setup">الإعداد / المساعدة</string>
+    <string name="notification_stop">إيقاف</string>
+    <string name="monitor_title">مراقب الإرسال</string>
+    <string name="monitor_open">مراقب الإرسال</string>
+    <string name="monitor_radios">أجهزة الراديو</string>
+    <string name="monitor_state_on">تشغيل</string>
+    <string name="monitor_state_off">إيقاف</string>
+    <string name="monitor_traffic">حركة البيانات المباشرة</string>
+    <string name="monitor_sent">المُرسَل</string>
+    <string name="monitor_received">المُستقبَل</string>
+    <string name="monitor_total_session">منذ فتح هذه الشاشة</string>
+    <string name="monitor_connections">الاتصالات الصادرة</string>
+    <string name="monitor_connections_count">%1$d اتصال قائم</string>
+    <string name="monitor_connections_none">لا توجد اتصالات قائمة في الوقت الحالي.</string>
+    <string name="monitor_connections_need_backend">يلزم root أو Shizuku لعرض الاتصالات الحية.</string>
+    <string name="monitor_connections_failed">تعذّرت قراءة الاتصالات: %1$s</string>
+    <string name="monitor_quiet">هدوء — لا شيء يخرج من الجهاز الآن.</string>
+    <string name="monitor_leak_title">⚠ حركة بيانات رغم أن أجهزة الراديو يُفترض أن تكون صامتة</string>
+    <string name="monitor_leak_body">لا تزال البيانات تغادر هذا الجهاز رغم أن Wi-Fi وبيانات الجوال متوقفان معًا. قد يكون السبب واجهة VPN أو مشاركة اتصال، أو خدمة نظام مستحوذة، أو جهاز راديو لم يتوقف فعليًا.</string>
+    <string name="monitor_bypass_title">⚠ يتم تجاوز وضع الطيران</string>
+    <string name="monitor_bypass_body">وضع الطيران مفعّل، لكن أُعيد تشغيل Wi-Fi و/أو بيانات الجوال فوقه — يسمح Android بذلك، لذا يواصل الجهاز الإرسال. أوقفهما أيضًا إذا أردت للجهاز أن يصمت تمامًا.</string>
+    <string name="monitor_hint_title">إيقاف بيانات الجوال لا يعني إيقاف الراديو</string>
+    <string name="monitor_hint_body">يوقف إيقافُ بيانات الجوال حركةَ بيانات التطبيقات، لكن المودم يبقى مسجّلاً لدى مشغّل شبكتك — فموقعك التقريبي يظل معروفًا للشبكة ولا يزال بالإمكان استدعاء الجهاز. وحده وضع الطيران (أو إزالة شريحة SIM) يوقف تشغيل المودم فعليًا. استخدم وضع الطيران كمفتاح رئيسي عندما تريد أن يصمت الجهاز تمامًا؛ واستخدم المفاتيح الفردية لتقليل حركة البيانات وتوفير البطارية.
+
+لا يستطيع أي تطبيق ضمان انعدام الانبعاثات: هذا مفروض عبر البرمجيات، لا عبر مفتاح إيقاف مادي. في الحالات عالية الخطورة، استخدم حقيبة فاراداي أو أزل شريحة SIM.</string>
+    <string name="home_bulk">ضبط كل القواعد دفعة واحدة</string>
+    <string name="rule_editor_bulk_title">كل القواعد</string>
+    <string name="rule_editor_bulk_note">يطبّق هذا إعدادًا واحدًا على Wi-Fi وبيانات الجوال وBluetooth والموقع دفعة واحدة. ويأخذ وضع الطيران الصورة المعاكسة تلقائيًا — يعمل (صامت) تمامًا عندما تكون أجهزة الراديو الأخرى متوقفة — بحيث تتوافق القواعد الخمس جميعها.</string>
+    <string name="rule_editor_bulk_apply">تطبيق على كل أجهزة الراديو</string>
+    <string name="rule_editor_force_title">فرض إعادة التشغيل</string>
+    <string name="rule_editor_force_note">يعمل كخدمة مستقلة تُنفَّذ حتى لو أُوقف FA من الإشعار أو أُغلق قسرًا — فلا يستطيع السارق إلغاء إعادة التشغيل الوقائية. يتطلب root أو Shizuku؛ كما يعيد root تفعيله بعد كل إقلاع.</string>
+    <string name="permissions_granted">✓ ممنوح</string>
+    <string name="settings_permissions">الأذونات والإعداد</string>
+    <string name="settings_updates_section">التحديثات</string>
+    <string name="settings_update_hint">لا يحتوي FA على تحديث تلقائي مدمج. حدّثه عبر F-Droid، أو نزّل أحدث حزمة APK موقّعة من GitHub وثبّتها فوق الحالية (بالتوقيع نفسه).</string>
+    <string name="settings_check_updates">احصل على أحدث إصدار (GitHub)</string>
+    <string name="settings_about_author">من إعداد Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_github">GitHub / الشيفرة المصدرية</string>
+    <string name="settings_support">ادعم التطوير (Ko-fi)</string>
+    <string name="faq_tutorial_title">البداية</string>
+    <string name="faq_step1_title">1 · احصل على وصول خلفي</string>
+    <string name="faq_step1_body">الهاتف المُجذّر (root) يفي بالغرض. لا يوجد root؟ ثبّت تطبيق Shizuku المجاني.</string>
+    <string name="faq_step2_title">2 · شغّل Shizuku</string>
+    <string name="faq_step2_body">شغّل Shizuku (على Android 11+: التصحيح اللاسلكي، وإلا فعبر ADB). يجب أن تظهر حالته: قيد التشغيل.</string>
+    <string name="faq_step3_title">3 · اربط FA</string>
+    <string name="faq_step3_body">في FA، اضغط على الاتصال بـ Shizuku في بطاقة الوصول الخلفي وامنح الإذن.</string>
+    <string name="faq_step4_title">4 · أنشئ قاعدة</string>
+    <string name="faq_step4_body">اضغط على قاعدة → الدورة → حدّد مدة التشغيل وطول الدورة → حفظ.</string>
+    <string name="faq_step5_title">5 · فعّل الأتمتة</string>
+    <string name="faq_step5_body">فعّل مفتاح الأتمتة. يعرض إشعارٌ العدَّ التنازلي.</string>
+    <string name="faq_step6_title">6 · اختياري: قفل الطوارئ</string>
+    <string name="faq_step6_body">يُنصح باستخدام root: يغيّر كلمة مرور قفل الشاشة عند الضغط السريع المتكرر على زر التشغيل.</string>
+    <string name="panic_backend_required">يحتاج قفل الطوارئ إلى وصول خلفي متميز: root (موصى به) أو Shizuku (تجريبي). لا يتوفر أي منهما حاليًا.</string>
+    <string name="panic_shizuku_experimental_title">⚠ وضع Shizuku تجريبي</string>
+    <string name="panic_shizuku_experimental_body">بدون root يعمل قفل الطوارئ عبر Shizuku بضمانات أضعف: (1) تغيير كلمة مرور قفل الشاشة من Shizuku ليس مضمونًا على كل إصدارات Android وأجهزة الشركات المصنّعة — جرّبه على جهاز احتياطي قبل الاعتماد عليه؛ (2) تنتهي الحماية عند إعادة التشغيل ولا تُفعّل من جديد تلقائيًا، لأن Shizuku لا يكون قيد التشغيل في تلك المرحلة المبكرة. للحصول على حماية موثوقة، استخدم root.</string>
+    <string name="panic_credential_rejected">رفض النظام كلمة مرور قفل الشاشة الحالية — تحقّق منها وحاول مرة أخرى. لم يتم تفعيل أي شيء.</string>
+    <string name="panic_credential_stored_hint">توجد كلمة مرور محفوظة من المرة السابقة وسيتم استخدامها — اكتب هنا فقط إذا أردت استبدالها.</string>
+    <string name="panic_arm_dialog_title">⚠ تفعيل قفل الطوارئ؟</string>
+    <string name="panic_arm_dialog_body">اقرأ هذا قبل التفعيل:\n\n• عند التشغيل، تصبح كلمة مرور عشوائية تمامًا مكوّنة من %1$d حرفًا هي كلمة مرور قفل شاشتك.\n• التشغيل = الضغط على زر التشغيل %2$d مرات خلال %3$d ثانية.\n• يجب أن تكون قد حفظت تلك الكلمة في مكان خارج هذا الهاتف. إذا فقدتها، فقد تُقفل خارج جهازك نهائيًا — وربما مع فقدان البيانات.\n• بعد التشغيل، لا تُفتح الشاشة إلا بكلمة المرور الجديدة.\n• الوصول الخلفي: root موثوق؛ وShizuku تجريبي وقد لا يعمل على كل الأجهزة.\n\nلا تفعّلها إلا إذا كنت تفهم هذه المخاطر وتقبلها.</string>
+    <string name="panic_dialog_cancel">إلغاء</string>
+    <string name="panic_confirm_phrase">تفعيل قفل الطوارئ</string>
+    <string name="panic_confirm_phrase_instruction">لإثبات أن هذا الإجراء متعمد، اكتب الكلمات التالية تمامًا:</string>
+    <string name="panic_confirm_continue">متابعة</string>
+    <string name="panic_confirm_code_title">⚠ التأكيد النهائي</string>
+    <string name="panic_confirm_code_body">الخطوة الأخيرة. بعدها يصبح قفل الطوارئ مفعّلاً، وسيؤدي الضغط السريع المتكرر على زر التشغيل إلى تغيير كلمة مرور قفل شاشتك. اكتب الأرقام الستة الظاهرة أدناه للتأكيد.</string>
 </resources>

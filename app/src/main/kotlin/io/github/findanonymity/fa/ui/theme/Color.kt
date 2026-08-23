@@ -11,7 +11,6 @@ val CorpoSurfaceRaised = Color(0xFF12161F) // elevated panels (visible against p
 val CorpoSteel = Color(0xFF283245)         // borders / dividers — cold steel
 
 val CorpoYellow = Color(0xFFFCEE0A)        // primary brand accent (the corpo signature)
-val CorpoYellowDim = Color(0xFF8A8410)     // pressed / disabled yellow
 val CorpoCyan = Color(0xFF34E7F5)          // secondary — online / active / positive
 val CorpoAmber = Color(0xFFFF9E3D)         // warning / idle
 val CorpoRed = Color(0xFFFF2E43)           // danger / armed — Arasaka red

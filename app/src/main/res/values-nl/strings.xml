@@ -5,8 +5,6 @@
     <!-- Common -->
     <string name="common_save">Opslaan</string>
     <string name="common_back">Terug</string>
-    <string name="common_cancel">Annuleren</string>
-    <string name="common_confirm">Bevestigen</string>
 
     <!-- Targets -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">Automatisering</string>
     <string name="home_automation_running">actief</string>
     <string name="home_automation_stopped">gestopt</string>
-    <string name="home_no_backend_title">Geen bevoorrechte toegang</string>
-    <string name="home_no_backend_body">Noch root, noch Shizuku beschikbaar — regels kunnen niet worden uitgevoerd.</string>
-    <string name="home_no_backend_button">Instellen</string>
     <string name="home_rules_title">Regels</string>
-    <string name="home_panic_title">Paniekfunctie</string>
+    <string name="home_panic_title">Paniekvergrendeling</string>
     <string name="home_panic_armed">GEACTIVEERD</string>
     <string name="home_panic_disarmed">niet geactiveerd</string>
-    <string name="home_panic_configure">Paniekfunctie configureren</string>
     <string name="home_status_disabled">uitgeschakeld</string>
     <string name="home_status_always_on">altijd aan</string>
     <string name="home_status_always_off">altijd uit</string>
@@ -60,9 +54,8 @@
     <!-- Foreground service notification -->
     <string name="notification_initializing">Initialiseren…</string>
     <string name="notification_unmanaged">%1$s: onbeheerd</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (volgende wijziging over %3$s)</string>
-    <string name="notification_reboot_line">Herstart: over %1$s</string>
+    <string name="notification_toggle_line">%1$s: %2$s · volgende wijziging %3$s</string>
+    <string name="notification_reboot_line">Herstart: %1$s</string>
     <string name="notification_channel_name">FA-automatiseringsstatus</string>
     <string name="notification_title">FA — automatisering actief</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">Over</string>
     <string name="settings_version">Versie</string>
     <string name="settings_license">Licentie</string>
-    <string name="settings_source">Broncode</string>
     <string name="settings_help_faq">Help &amp; FAQ</string>
     <string name="settings_onboarding_replay">Introductie opnieuw tonen</string>
     <string name="settings_no_internet_note">FA vraagt nooit internettoegang aan — alles werkt volledig offline, op het apparaat zelf.</string>
 
     <!-- Onboarding -->
     <string name="onboarding_step1_title">Wat FA doet</string>
-    <string name="onboarding_step1_body">FA schakelt Wi-Fi, mobiele data en vliegtuigmodus in en uit volgens een schema dat je zelf instelt — van seconden tot jaren — en kan je apparaat op een interval herstarten. Alles gebeurt lokaal; FA maakt nooit verbinding met internet.</string>
+    <string name="onboarding_step1_body">FA schakelt Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth en locatie in en uit volgens een schema dat je zelf instelt — van seconden tot jaren — en kan je apparaat op een interval herstarten. Alles gebeurt lokaal; FA maakt nooit verbinding met internet.</string>
     <string name="onboarding_step2_title">Waarom bevoorrechte toegang nodig is</string>
     <string name="onboarding_step2_body">Sinds Android 10 kunnen apps Wi-Fi of mobiele data niet meer rechtstreeks schakelen, en ook herstarten vereist verhoogde toegang. FA heeft ofwel Shizuku (geen root, eenmalig gekoppeld via Draadloos debuggen) ofwel roottoegang nodig om deze systeemopdrachten uit te voeren.</string>
     <string name="onboarding_step3_title">Shizuku of root instellen</string>
     <string name="onboarding_step3_body">Open Instellen via de banner op het startscherm. Shizuku heeft geen root nodig — alleen een eenmalige koppeling via Ontwikkelaarsopties → Draadloos debuggen. Als je apparaat geroot is, detecteert FA dit en gebruikt het automatisch.</string>
     <string name="onboarding_step4_title">Een regel maken</string>
-    <string name="onboarding_step4_body">Tik op een regel op het startscherm (Wi-Fi, mobiele data, vliegtuigmodus of herstart) om deze te configureren: kies een modus, stel in hoe vaak deze moet wisselen en hoe lang hij aan blijft, en zet dan de hoofdschakelaar aan om te starten.</string>
-    <string name="onboarding_step5_title">De paniekfunctie</string>
-    <string name="onboarding_step5_body">Een optionele functie, alleen met root: vijf keer op de aan/uit-knop drukken stelt een volledig nieuw, willekeurig wachtwoord in op je apparaat en vergrendelt het onmiddellijk. Dit is risicovol — lees de waarschuwingen op het instellingenscherm zorgvuldig door voordat je dit activeert.</string>
+    <string name="onboarding_step4_body">Tik op een regel op het startscherm (Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth, locatie of herstart) om deze te configureren: kies een modus, stel in hoe vaak deze moet wisselen en hoe lang hij aan blijft, en zet dan de hoofdschakelaar aan om te starten.</string>
+    <string name="onboarding_step5_title">De paniekvergrendeling</string>
+    <string name="onboarding_step5_body">Een optionele functie (root aanbevolen, Shizuku experimenteel): meerdere keren snel op de aan/uit-knop drukken stelt een volledig nieuw, willekeurig wachtwoord in op je apparaat en vergrendelt het onmiddellijk. Dit is risicovol — lees de waarschuwingen op het instellingenscherm zorgvuldig door voordat je dit inschakelt.</string>
     <string name="onboarding_next">Volgende</string>
     <string name="onboarding_back">Terug</string>
     <string name="onboarding_done">Aan de slag</string>
@@ -126,7 +118,7 @@
     <!-- FAQ -->
     <string name="faq_title">Help &amp; FAQ</string>
     <string name="faq_q1">Wat doet FA precies?</string>
-    <string name="faq_a1">Het schakelt automatisch Wi-Fi, mobiele data en vliegtuigmodus in/uit volgens een schema dat je instelt, en kan je apparaat periodiek herstarten. Volledig offline, geen account, geen tracking.</string>
+    <string name="faq_a1">Het schakelt automatisch Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth en locatie in/uit volgens een schema dat je instelt, en kan je apparaat periodiek herstarten. Volledig offline, geen account, geen tracking.</string>
     <string name="faq_q2">Waarom is Root of Shizuku nodig?</string>
     <string name="faq_a2">Android blokkeert al sinds versie 10 dat gewone apps Wi-Fi/mobiele data schakelen, en het herstarten van het apparaat vereist altijd verhoogde toegang. Root of Shizuku (een rootloze, op ADB gebaseerde toestemmingsbrug) zijn de enige manieren om deze systeemopdrachten uit te voeren.</string>
     <string name="faq_q3">Wat is het verschil tussen Root en Shizuku?</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">Nee. FA heeft helemaal geen internettoestemming — alles werkt lokaal op je apparaat.</string>
     <string name="faq_q6">Wat gebeurt er met Maanden/Jaren als eenheid?</string>
     <string name="faq_a6">Voor de eenvoud worden deze benaderd als een vaste duur van 30 of 365 dagen, niet als exacte kalendermaanden/-jaren.</string>
-    <string name="faq_q7">Is de paniekfunctie veilig?</string>
+    <string name="faq_q7">Is de paniekvergrendeling veilig?</string>
     <string name="faq_a7">Er is een reëel risico dat je permanent buitengesloten raakt van je apparaat als er iets misgaat. Lees de waarschuwingen op het instellingenscherm zorgvuldig door en test de functie op een reserveapparaat voordat je hem activeert op je dagelijkse telefoon.</string>
     <string name="faq_q8">Waarom blijft mijn fabrikant de achtergrondservice afsluiten?</string>
     <string name="faq_a8">Sommige fabrikanten (Xiaomi, Huawei, Oppo enz.) beperken achtergrond-apps verder dan Android\'s eigen batterijoptimalisatie. Zoek naar een instelling als \"Automatisch starten\" of \"App-opstart beheren\" en sta FA daar toe.</string>
@@ -147,22 +139,120 @@
     <string name="faq_a10">Geen telemetrie, geen analytics, geen accounts — de app heeft helemaal geen netwerktoestemming.</string>
 
     <!-- Panic feature -->
-    <string name="panic_setup_title">Paniekfunctie</string>
+    <string name="panic_setup_title">Paniekvergrendeling</string>
     <string name="panic_warning_title">⚠ Reëel risico op permanente uitsluiting</string>
-    <string name="panic_warning_body">Deze functie stelt bij activering een echt willekeurig wachtwoord in op je apparaat. Als dit mislukt, of als je de externe back-up van het volgende wachtwoord kwijtraakt, kun je permanent buitengesloten raken van je apparaat — inclusief mogelijk gegevensverlies. Alleen met root. Test dit op een reserveapparaat voordat je het ooit activeert op je dagelijkse telefoon.</string>
+    <string name="panic_warning_body">Deze functie stelt bij activering een echt willekeurig wachtwoord in op je apparaat. Als dit mislukt, of als je de externe back-up van het volgende wachtwoord kwijtraakt, kun je permanent buitengesloten raken van je apparaat — inclusief mogelijk gegevensverlies. Root is de aanbevolen backend; Shizuku is experimenteel. Test dit op een reserveapparaat voordat je het ooit inschakelt op je dagelijkse telefoon.</string>
     <string name="panic_password_length">Wachtwoordlengte</string>
     <string name="panic_press_count">Aantal keren op de aan/uit-knop drukken</string>
     <string name="panic_window">Tijdvenster (seconden)</string>
     <string name="panic_next_password_title">Volgend wachtwoord (bewaar dit nu buiten de app)</string>
     <string name="panic_generate_preview">Nieuw volgend wachtwoord genereren</string>
     <string name="panic_backup_confirm_label">Ik heb dit wachtwoord veilig buiten de app bewaard</string>
-    <string name="panic_backup_confirm_hint">Typ CONFIRM om te activeren</string>
     <string name="panic_arm">Paniekfunctie activeren</string>
     <string name="panic_disarm">Deactiveren</string>
     <string name="panic_current_credential_label">Huidig wachtwoord van vergrendelscherm</string>
-    <string name="panic_current_credential_hint">Versleuteld opgeslagen op het apparaat, lokaal nodig om het wachtwoord betrouwbaar te wijzigen</string>
+    <string name="panic_current_credential_hint">Versleuteld opgeslagen op het apparaat, lokaal nodig om het wachtwoord betrouwbaar te wijzigen. Voer voor een pincode de cijfers in; voor een patroon de puntvolgorde als cijfers (1–9).</string>
     <string name="panic_status_armed">GEACTIVEERD</string>
-    <string name="panic_status_disarmed">niet geactiveerd</string>
-    <string name="panic_root_required">De paniekfunctie vereist root — Shizuku wordt niet ondersteund voor deze functie.</string>
     <string name="panic_no_power_device">Invoerapparaat voor de aan/uit-knop niet gevonden — dit apparaat wordt mogelijk niet ondersteund.</string>
+    <string name="countdown_with_days">%1$dd %2$s</string>
+    <string name="notification_no_timed_changes">Geen geplande wijzigingen</string>
+    <string name="notification_channel_alerts">FA-waarschuwingen</string>
+    <string name="notification_panic_rearm_failed_title">Paniekvergrendeling NIET opnieuw ingeschakeld</string>
+    <string name="notification_panic_rearm_failed_body">De paniekvergrendeling kon na de herstart niet opnieuw worden gestart en is uitgeschakeld. Open FA om deze opnieuw in te schakelen.</string>
+    <string name="panic_copy_password">Wachtwoord kopiëren</string>
+    <string name="panic_copied">Gekopieerd naar klembord</string>
+    <string name="panic_daemon_running">Bewakingsdaemon actief</string>
+    <string name="panic_daemon_not_running">Bewakingsdaemon NIET actief — schakel uit en weer in</string>
+    <string name="panic_daemon_checking">Bewakingsdaemon controleren …</string>
+
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">Bezig …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">Locatie</string>
+    <string name="mode_scheduled">Schema</string>
+    <string name="weekday_mon">ma</string>
+    <string name="weekday_tue">di</string>
+    <string name="weekday_wed">wo</string>
+    <string name="weekday_thu">do</string>
+    <string name="weekday_fri">vr</string>
+    <string name="weekday_sat">za</string>
+    <string name="weekday_sun">zo</string>
+    <string name="schedule_days">Dagen</string>
+    <string name="schedule_from">Van</string>
+    <string name="schedule_to">Tot</string>
+    <string name="schedule_on_during">Radio AAN tijdens het venster (uit daarbuiten)</string>
+    <string name="schedule_off_during">Radio UIT tijdens het venster (aan daarbuiten)</string>
+    <string name="schedule_validation_error">Kies minstens één dag en een eindtijd die verschilt van de starttijd (vensters over middernacht zoals 22:00 → 06:00 zijn prima).</string>
+    <string name="home_backend_title">Backend</string>
+    <string name="home_backend_root">Root verbonden</string>
+    <string name="home_backend_shizuku_ok">Shizuku verbonden</string>
+    <string name="home_backend_shizuku_perm">Shizuku gevonden — tik op Verbinden</string>
+    <string name="home_backend_none">Geen backend (root of Shizuku)</string>
+    <string name="home_backend_missing_note">Regels kunnen niet draaien zolang root of Shizuku niet is ingesteld.</string>
+    <string name="home_backend_connect">Shizuku verbinden</string>
+    <string name="home_backend_setup">Instellen / help</string>
+    <string name="notification_stop">Stoppen</string>
+    <string name="monitor_title">Transmissiemonitor</string>
+    <string name="monitor_open">Transmissiemonitor</string>
+    <string name="monitor_radios">Radio\'s</string>
+    <string name="monitor_state_on">AAN</string>
+    <string name="monitor_state_off">UIT</string>
+    <string name="monitor_traffic">Live verkeer</string>
+    <string name="monitor_sent">Verzonden</string>
+    <string name="monitor_received">Ontvangen</string>
+    <string name="monitor_total_session">sinds dit scherm werd geopend</string>
+    <string name="monitor_connections">Uitgaande verbindingen</string>
+    <string name="monitor_connections_count">%1$d tot stand gebracht</string>
+    <string name="monitor_connections_none">Op dit moment geen actieve verbindingen.</string>
+    <string name="monitor_connections_need_backend">Vereist root of Shizuku om live verbindingen te tonen.</string>
+    <string name="monitor_connections_failed">Kon verbindingen niet lezen: %1$s</string>
+    <string name="monitor_quiet">Stil — er gaat op dit moment niets naar buiten.</string>
+    <string name="monitor_leak_title">⚠ Verkeer terwijl de radio\'s stil zouden moeten zijn</string>
+    <string name="monitor_leak_body">Er verlaten nog steeds gegevens dit apparaat, hoewel Wi-Fi en mobiele data allebei uit staan. Dit kan een VPN- of tetheringinterface zijn, een hardnekkige systeemdienst, of een radio die niet echt is uitgeschakeld.</string>
+    <string name="monitor_bypass_title">⚠ De vliegtuigmodus wordt omzeild</string>
+    <string name="monitor_bypass_body">De vliegtuigmodus staat aan, maar Wi-Fi en/of mobiele data zijn er daarna weer bovenop ingeschakeld — Android staat dat toe, dus het apparaat blijft zenden. Zet die ook uit als je wilt dat het apparaat helemaal stil wordt.</string>
+    <string name="monitor_hint_title">Mobiele data UIT is niet hetzelfde als de radio UIT</string>
+    <string name="monitor_hint_body">Mobiele data uitzetten stopt het verkeer van apps, maar de modem blijft geregistreerd bij je provider — je globale locatie is dus nog steeds bekend bij het netwerk en het apparaat kan nog worden opgeroepen. Alleen de vliegtuigmodus (of de simkaart verwijderen) schakelt de modem echt uit. Gebruik de vliegtuigmodus als hoofdschakelaar wanneer je apparaat helemaal stil moet worden; gebruik de losse schakelaars om verkeer te beperken en batterij te sparen.
+
+Geen enkele app kan nul uitzendingen garanderen: dit wordt in software afgedwongen, niet door een hardwarematige noodschakelaar. Gebruik in risicovolle situaties een faradaytas of verwijder de simkaart.</string>
+    <string name="home_bulk">Alle regels tegelijk instellen</string>
+    <string name="rule_editor_bulk_title">Alle regels</string>
+    <string name="rule_editor_bulk_note">Hiermee pas je één instelling tegelijk toe op Wi-Fi, mobiele data, Bluetooth en locatie. De vliegtuigmodus krijgt automatisch het spiegelbeeld — AAN (stil) precies wanneer de andere radio\'s UIT zijn — zodat alle vijf regels met elkaar overeenkomen.</string>
+    <string name="rule_editor_bulk_apply">Toepassen op alle radio\'s</string>
+    <string name="rule_editor_force_title">Herstart forceren</string>
+    <string name="rule_editor_force_note">Draait als een losgekoppelde daemon die ook afgaat als FA via de notificatie wordt gestopt of wordt afgesloten — zo kan een dief de beschermende herstart niet annuleren. Vereist root of Shizuku; met root wordt hij bovendien na elke start opnieuw geactiveerd.</string>
+    <string name="permissions_granted">✓ Verleend</string>
+    <string name="settings_permissions">Toestemmingen &amp; instellen</string>
+    <string name="settings_updates_section">Updates</string>
+    <string name="settings_update_hint">FA heeft geen ingebouwde automatische update. Werk bij via F-Droid, of download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
+    <string name="settings_check_updates">Nieuwste versie ophalen (GitHub)</string>
+    <string name="settings_about_author">Gemaakt door Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_github">GitHub / broncode</string>
+    <string name="settings_support">Ontwikkeling steunen (Ko-fi)</string>
+    <string name="faq_tutorial_title">Aan de slag</string>
+    <string name="faq_step1_title">1 · Kies een backend</string>
+    <string name="faq_step1_body">Een geroot toestel werkt. Geen root? Installeer de gratis Shizuku-app.</string>
+    <string name="faq_step2_title">2 · Start Shizuku</string>
+    <string name="faq_step2_body">Start Shizuku (Android 11+: Draadloos debuggen, anders ADB). Het moet aangeven dat het draait.</string>
+    <string name="faq_step3_title">3 · FA verbinden</string>
+    <string name="faq_step3_body">Tik in FA op de Backend-kaart op Shizuku verbinden en sta het toe.</string>
+    <string name="faq_step4_title">4 · Maak een regel</string>
+    <string name="faq_step4_body">Tik op een regel → Cyclus → stel de aan-tijd en de cycluslengte in → Opslaan.</string>
+    <string name="faq_step5_title">5 · Zet Automatisering aan</string>
+    <string name="faq_step5_body">Zet de schakelaar Automatisering aan. Een notificatie toont het aftellen.</string>
+    <string name="faq_step6_title">6 · Optioneel: paniekvergrendeling</string>
+    <string name="faq_step6_body">Root aanbevolen: wisselt je wachtwoord van het vergrendelscherm bij snel drukken op de aan/uit-knop.</string>
+    <string name="panic_backend_required">De paniekvergrendeling heeft een bevoorrechte backend nodig: root (aanbevolen) of Shizuku (experimenteel). Geen van beide is nu bruikbaar.</string>
+    <string name="panic_shizuku_experimental_title">⚠ De Shizuku-modus is experimenteel</string>
+    <string name="panic_shizuku_experimental_body">Zonder root draait de paniekvergrendeling via Shizuku, met zwakkere garanties: (1) het wijzigen van het wachtwoord van het vergrendelscherm vanuit Shizuku werkt niet gegarandeerd op elke Android- of fabrikantversie — test het op een reserveapparaat voordat je erop vertrouwt; (2) de bescherming STOPT bij een herstart en wordt niet automatisch opnieuw geactiveerd, omdat Shizuku dan nog niet draait. Gebruik root voor betrouwbare bescherming.</string>
+    <string name="panic_credential_rejected">Het systeem heeft de huidige code van het vergrendelscherm geweigerd — controleer die en probeer het opnieuw. Er is niets geactiveerd.</string>
+    <string name="panic_credential_stored_hint">Er is nog een code van de vorige keer opgeslagen die wordt gebruikt — typ hier alleen iets om die te vervangen.</string>
+    <string name="panic_arm_dialog_title">⚠ Paniekvergrendeling activeren?</string>
+    <string name="panic_arm_dialog_body">Lees dit voordat je activeert:\n\n• Bij activering wordt een volledig willekeurig wachtwoord van %1$d tekens het wachtwoord van je vergrendelscherm.\n• Trigger = %2$d keer op de aan/uit-knop drukken binnen %3$d seconden.\n• Je MOET dat wachtwoord ergens buiten deze telefoon hebben opgeslagen. Raak je het kwijt, dan kun je permanent buitengesloten raken — mogelijk met gegevensverlies.\n• Na een trigger gaat het scherm alleen nog open met het nieuwe wachtwoord.\n• Backend: root is betrouwbaar; Shizuku is experimenteel en werkt mogelijk niet op elk apparaat.\n\nActiveer alleen als je dit risico begrijpt en accepteert.</string>
+    <string name="panic_dialog_cancel">Annuleren</string>
+    <string name="panic_confirm_phrase">ACTIVEER PANIEKVERGRENDELING</string>
+    <string name="panic_confirm_phrase_instruction">Typ ter bevestiging dat dit bewust is de volgende woorden exact over:</string>
+    <string name="panic_confirm_continue">Doorgaan</string>
+    <string name="panic_confirm_code_title">⚠ Laatste bevestiging</string>
+    <string name="panic_confirm_code_body">Laatste stap. Hierna is de paniekvergrendeling actief en verandert snel drukken op de aan/uit-knop het wachtwoord van je vergrendelscherm. Typ de zes cijfers hieronder om te bevestigen.</string>
 </resources>

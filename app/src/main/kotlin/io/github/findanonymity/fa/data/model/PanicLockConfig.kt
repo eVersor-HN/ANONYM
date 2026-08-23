@@ -9,6 +9,4 @@ data class PanicLockConfig(
     val pressCount: Int = 5,
     val windowMillis: Long = 3_000L,
     val backupConfirmedAtEpochMillis: Long? = null,
-    val pendingPasswordSetAtEpochMillis: Long? = null,
-    val lastTriggeredEpochMillis: Long? = null,
 )

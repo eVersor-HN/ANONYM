@@ -2,9 +2,12 @@ package io.github.findanonymity.fa.service
 
 import android.content.Context
 import android.content.Intent
+import android.bluetooth.BluetoothManager
 import android.content.pm.ServiceInfo
+import android.location.LocationManager
 import android.net.wifi.WifiManager
 import android.os.IBinder
+import android.provider.Settings
 import androidx.core.app.ServiceCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
@@ -14,6 +17,7 @@ import io.github.findanonymity.fa.data.model.AppConfig
 import io.github.findanonymity.fa.data.model.RebootRuleConfig
 import io.github.findanonymity.fa.data.model.ToggleRuleConfig
 import io.github.findanonymity.fa.data.model.ToggleTarget
+import io.github.findanonymity.fa.core.CountdownFormat
 import io.github.findanonymity.fa.core.exec.PrivilegedExecutorManager
 import io.github.findanonymity.fa.R
 import kotlinx.coroutines.delay
@@ -81,7 +85,7 @@ class AutomationService : LifecycleService() {
             val now = System.currentTimeMillis()
             val phase = RuleScheduler.computeTogglePhase(stableConfig, now) ?: return
             ensureToggleState(target, phase.shouldBeOn)
-            delay(phase.millisUntilNextTransition.coerceAtMost(WATCHDOG_INTERVAL_MS))
+            delay(phase.millisUntilNextTransition.coerceAtMost(WATCHDOG_INTERVAL_MS).coerceAtLeast(1_000L))
         }
     }
 
@@ -121,48 +125,59 @@ class AutomationService : LifecycleService() {
             ).forEach { (target, rule) ->
                 val phase = RuleScheduler.computeTogglePhase(rule, now)
                 val targetName = getString(target.labelRes)
-                add(
-                    when {
-                        !rule.enabled -> getString(R.string.notification_disabled, targetName)
-                        phase == null -> getString(R.string.notification_unmanaged, targetName)
-                        else -> {
-                            val state = getString(if (phase.shouldBeOn) R.string.home_state_on else R.string.home_state_off)
-                            val eta = formatDuration(phase.millisUntilNextTransition)
-                            getString(R.string.notification_toggle_line, targetName, state, eta)
-                        }
+                when {
+                    !rule.enabled -> Unit // no line: an unused rule is just noise in the countdown list
+                    phase == null -> add(getString(R.string.notification_unmanaged, targetName))
+                    else -> {
+                        val state = getString(if (phase.shouldBeOn) R.string.home_state_on else R.string.home_state_off)
+                        val eta = CountdownFormat.format(this@AutomationService, phase.millisUntilNextTransition)
+                        add(getString(R.string.notification_toggle_line, targetName, state, eta))
                     }
-                )
+                }
             }
             if (config.rebootRule.enabled) {
                 add(
                     getString(
                         R.string.notification_reboot_line,
-                        formatDuration(RuleScheduler.millisUntilReboot(config.rebootRule, now)),
+                        CountdownFormat.format(this@AutomationService, RuleScheduler.millisUntilReboot(config.rebootRule, now)),
                     ),
                 )
             }
         }
+        // Every rule disabled: say so rather than showing an empty notification body.
+        if (parts.isEmpty()) return getString(R.string.notification_no_timed_changes)
         return parts.joinToString("\n")
     }
 
-    private fun formatDuration(millis: Long): String {
-        if (millis == Long.MAX_VALUE) return "-"
-        val totalSeconds = TimeUnit.MILLISECONDS.toSeconds(millis)
-        val h = totalSeconds / 3600
-        val m = (totalSeconds % 3600) / 60
-        val s = totalSeconds % 60
-        return "%02d:%02d:%02d".format(h, m, s)
-    }
-
     private suspend fun ensureToggleState(target: ToggleTarget, desiredOn: Boolean) {
-        val actualOn = when (target) {
-            ToggleTarget.WIFI -> wifiManager?.isWifiEnabled
-            else -> null
-        }
+        val actualOn = readActualState(target)
         if (actualOn == desiredOn) return
         val command = if (desiredOn) target.command.on else target.command.off
         executorManager.exec(command)
     }
+
+    /**
+     * Best-effort read of the target's real current state so commands are only issued when the
+     * device disagrees with the schedule (instead of on every transition). Null means "unknown",
+     * in which case the command is sent unconditionally — never worse than the old behaviour.
+     */
+    private fun readActualState(target: ToggleTarget): Boolean? = runCatching {
+        when (target) {
+            ToggleTarget.WIFI -> wifiManager?.isWifiEnabled
+            ToggleTarget.MOBILE_DATA -> when (Settings.Global.getInt(contentResolver, "mobile_data", -1)) {
+                1 -> true
+                0 -> false
+                else -> null
+            }
+            ToggleTarget.AIRPLANE_MODE -> when (Settings.Global.getInt(contentResolver, Settings.Global.AIRPLANE_MODE_ON, -1)) {
+                1 -> true
+                0 -> false
+                else -> null
+            }
+            ToggleTarget.BLUETOOTH -> getSystemService(BluetoothManager::class.java)?.adapter?.isEnabled
+            ToggleTarget.LOCATION -> getSystemService(LocationManager::class.java)?.isLocationEnabled
+        }
+    }.getOrNull() // SecurityException (missing BLUETOOTH_CONNECT etc.) or any other failure -> unknown
 
     private fun updateNotification(text: String) {
         NotificationHelper.ensureChannel(this)

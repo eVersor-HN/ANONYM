@@ -48,7 +48,3 @@ fun TerminalCard(
         }
     }
 }
-
-/** Convenience: a strip colour that is dimmed for a "quiet" secondary panel. */
-@Composable
-fun quietAccent(): Color = MaterialTheme.colorScheme.outline

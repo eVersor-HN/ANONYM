@@ -6,12 +6,12 @@ coreKtx = "1.15.0"
 lifecycle = "2.9.0"
 activityCompose = "1.10.1"
 navigationCompose = "2.9.0"
-datastore = "1.1.1"
-kotlinxSerializationJson = "1.7.3"
+datastore = "1.2.1"
+kotlinxSerializationJson = "1.11.0"
 libsu = "6.0.0"
 shizuku = "13.1.5"
-securityCrypto = "1.1.0-alpha06"
-appcompat = "1.7.0"
+securityCrypto = "1.1.0"
+appcompat = "1.8.0"
 
 [libraries]
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
@@ -38,6 +38,5 @@ shizuku-provider = { group = "dev.rikka.shizuku", name = "provider", version.ref
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

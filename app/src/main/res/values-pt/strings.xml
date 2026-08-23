@@ -5,8 +5,6 @@
     <!-- Comum -->
     <string name="common_save">Salvar</string>
     <string name="common_back">Voltar</string>
-    <string name="common_cancel">Cancelar</string>
-    <string name="common_confirm">Confirmar</string>
 
     <!-- Destinos -->
     <string name="target_wifi">Wi-Fi</string>
@@ -39,14 +37,10 @@
     <string name="home_automation_title">Automação</string>
     <string name="home_automation_running">em execução</string>
     <string name="home_automation_stopped">parada</string>
-    <string name="home_no_backend_title">Sem acesso privilegiado</string>
-    <string name="home_no_backend_body">Nem root nem Shizuku disponíveis — as regras não podem ser executadas.</string>
-    <string name="home_no_backend_button">Configurar</string>
     <string name="home_rules_title">Regras</string>
-    <string name="home_panic_title">Função de pânico</string>
+    <string name="home_panic_title">Bloqueio de pânico</string>
     <string name="home_panic_armed">ARMADA</string>
     <string name="home_panic_disarmed">não armada</string>
-    <string name="home_panic_configure">Configurar função de pânico</string>
     <string name="home_status_disabled">desativado</string>
     <string name="home_status_always_on">sempre ativado</string>
     <string name="home_status_always_off">sempre desativado</string>
@@ -60,9 +54,8 @@
     <!-- Notificação do serviço em primeiro plano -->
     <string name="notification_initializing">Inicializando …</string>
     <string name="notification_unmanaged">%1$s: não gerenciado</string>
-    <string name="notification_disabled">%1$s: -</string>
-    <string name="notification_toggle_line">%1$s: %2$s (próxima alteração em %3$s)</string>
-    <string name="notification_reboot_line">Reinicialização: em %1$s</string>
+    <string name="notification_toggle_line">%1$s: %2$s · próxima alteração %3$s</string>
+    <string name="notification_reboot_line">Reinicialização: %1$s</string>
     <string name="notification_channel_name">Estado da automação do FA</string>
     <string name="notification_title">FA — automação ativa</string>
 
@@ -102,22 +95,21 @@
     <string name="settings_about_section">Sobre</string>
     <string name="settings_version">Versão</string>
     <string name="settings_license">Licença</string>
-    <string name="settings_source">Código-fonte</string>
     <string name="settings_help_faq">Ajuda &amp; FAQ</string>
     <string name="settings_onboarding_replay">Mostrar introdução novamente</string>
     <string name="settings_no_internet_note">O FA nunca solicita acesso à internet — tudo funciona totalmente offline, no dispositivo.</string>
 
     <!-- Introdução -->
     <string name="onboarding_step1_title">O que o FA faz</string>
-    <string name="onboarding_step1_body">O FA ativa e desativa o Wi-Fi, os dados móveis e o modo avião em um cronograma definido por você — de segundos a anos — e pode reiniciar seu dispositivo em intervalos regulares. Tudo funciona localmente; o FA nunca se conecta à internet.</string>
+    <string name="onboarding_step1_body">O FA ativa e desativa o Wi-Fi, os dados móveis, o modo avião, o Bluetooth e a localização em um cronograma definido por você — de segundos a anos — e pode reiniciar seu dispositivo em intervalos regulares. Tudo funciona localmente; o FA nunca se conecta à internet.</string>
     <string name="onboarding_step2_title">Por que o acesso privilegiado é necessário</string>
     <string name="onboarding_step2_body">Desde o Android 10, os apps não podem mais alternar Wi-Fi ou dados móveis diretamente, e reiniciar também requer acesso elevado. O FA precisa do Shizuku (sem root, emparelhado uma vez via depuração sem fio) ou de acesso root para executar esses comandos do sistema.</string>
     <string name="onboarding_step3_title">Configurando o Shizuku ou Root</string>
     <string name="onboarding_step3_body">Abra a Configuração pelo banner na tela inicial. O Shizuku não precisa de root — apenas um emparelhamento único via Opções do desenvolvedor → Depuração sem fio. Se o seu dispositivo tiver root, o FA o detecta e usa automaticamente.</string>
     <string name="onboarding_step4_title">Criando uma regra</string>
-    <string name="onboarding_step4_body">Toque em qualquer regra na tela inicial (Wi-Fi, dados móveis, modo avião ou reinicialização) para configurá-la: escolha um modo, defina a frequência do ciclo e por quanto tempo ela permanece ativada, depois ative o interruptor principal para começar.</string>
-    <string name="onboarding_step5_title">A função de pânico</string>
-    <string name="onboarding_step5_body">Um recurso opcional, exclusivo para root: pressionar o botão liga/desliga 5 vezes define uma senha totalmente nova e aleatória no seu dispositivo e o bloqueia imediatamente. Isso é arriscado — leia atentamente os avisos na tela de configuração antes de ativá-la.</string>
+    <string name="onboarding_step4_body">Toque em qualquer regra na tela inicial (Wi-Fi, dados móveis, modo avião, Bluetooth, localização ou reinicialização) para configurá-la: escolha um modo, defina a frequência do ciclo e por quanto tempo ela permanece ativada, depois ative o interruptor principal para começar.</string>
+    <string name="onboarding_step5_title">O bloqueio de pânico</string>
+    <string name="onboarding_step5_body">Um recurso opcional (root recomendado, Shizuku experimental): pressionar o botão liga/desliga várias vezes em sequência rápida define uma senha totalmente nova e aleatória no seu dispositivo e o bloqueia imediatamente. Isso é arriscado — leia atentamente os avisos na tela de configuração antes de armá-lo.</string>
     <string name="onboarding_next">Próximo</string>
     <string name="onboarding_back">Voltar</string>
     <string name="onboarding_done">Começar</string>
@@ -126,7 +118,7 @@
     <!-- Perguntas frequentes -->
     <string name="faq_title">Ajuda &amp; FAQ</string>
     <string name="faq_q1">O que o FA realmente faz?</string>
-    <string name="faq_a1">Ele ativa e desativa automaticamente o Wi-Fi, os dados móveis e o modo avião em um cronograma definido por você, e pode reiniciar seu dispositivo periodicamente. Totalmente offline, sem conta, sem rastreamento.</string>
+    <string name="faq_a1">Ele ativa e desativa automaticamente o Wi-Fi, os dados móveis, o modo avião, o Bluetooth e a localização em um cronograma definido por você, e pode reiniciar seu dispositivo periodicamente. Totalmente offline, sem conta, sem rastreamento.</string>
     <string name="faq_q2">Por que ele precisa de Root ou Shizuku?</string>
     <string name="faq_a2">O Android bloqueia apps comuns de alternar Wi-Fi/dados móveis desde o Android 10, e a reinicialização do dispositivo sempre exige acesso elevado. Root ou Shizuku (uma ponte de permissões baseada em ADB, sem root) são as únicas formas de executar esses comandos do sistema.</string>
     <string name="faq_q3">Qual é a diferença entre Root e Shizuku?</string>
@@ -137,7 +129,7 @@
     <string name="faq_a5">Não. O FA não tem nenhuma permissão de internet — tudo funciona localmente no seu dispositivo.</string>
     <string name="faq_q6">O que acontece com Meses/Anos como unidade?</string>
     <string name="faq_a6">Eles são aproximados como uma duração fixa de 30 ou 365 dias por simplicidade, não como meses/anos de calendário exatos.</string>
-    <string name="faq_q7">A função de pânico é segura?</string>
+    <string name="faq_q7">O bloqueio de pânico é seguro?</string>
     <string name="faq_a7">Ela traz um risco real de bloquear você permanentemente fora do seu dispositivo caso algo dê errado. Leia atentamente os avisos na tela de configuração e teste-a em um dispositivo reserva antes de ativá-la no seu telefone do dia a dia.</string>
     <string name="faq_q8">Por que meu fabricante continua encerrando o serviço em segundo plano?</string>
     <string name="faq_a8">Alguns fabricantes (Xiaomi, Huawei, Oppo, etc.) restringem apps em segundo plano além da própria otimização de bateria do Android. Procure uma configuração \"Início automático\" ou \"Gerenciar inicialização de apps\" e permita o FA lá.</string>
@@ -147,22 +139,120 @@
     <string name="faq_a10">Sem telemetria, sem análises, sem contas — o app não tem nenhuma permissão de rede.</string>
 
     <!-- Função de pânico -->
-    <string name="panic_setup_title">Função de pânico</string>
+    <string name="panic_setup_title">Bloqueio de pânico</string>
     <string name="panic_warning_title">⚠ Risco real de bloqueio permanente</string>
-    <string name="panic_warning_body">Este recurso define uma senha genuinamente aleatória no seu dispositivo quando acionado. Se falhar, ou se você perder o backup externo da próxima senha, poderá ficar permanentemente bloqueado fora do seu dispositivo — incluindo possível perda de dados. Somente root. Teste em um dispositivo reserva antes de ativá-lo no seu telefone do dia a dia.</string>
+    <string name="panic_warning_body">Este recurso define uma senha genuinamente aleatória no seu dispositivo quando acionado. Se falhar, ou se você perder o backup externo da próxima senha, poderá ficar permanentemente bloqueado fora do seu dispositivo — incluindo possível perda de dados. Root é o backend recomendado; Shizuku é experimental. Teste em um dispositivo reserva antes de armá-lo no seu telefone do dia a dia.</string>
     <string name="panic_password_length">Comprimento da senha</string>
     <string name="panic_press_count">Pressionamentos do botão liga/desliga</string>
     <string name="panic_window">Janela de tempo (segundos)</string>
     <string name="panic_next_password_title">Próxima senha (salve-a fora do app agora)</string>
     <string name="panic_generate_preview">Gerar nova próxima senha</string>
     <string name="panic_backup_confirm_label">Salvei esta senha com segurança fora do app</string>
-    <string name="panic_backup_confirm_hint">Digite CONFIRM para armar</string>
     <string name="panic_arm">Armar função de pânico</string>
     <string name="panic_disarm">Desarmar</string>
     <string name="panic_current_credential_label">Senha atual da tela de bloqueio</string>
-    <string name="panic_current_credential_hint">Armazenada de forma criptografada no dispositivo, necessária localmente para alterar a senha com confiabilidade</string>
+    <string name="panic_current_credential_hint">Armazenada de forma criptografada no dispositivo, necessária localmente para alterar a senha com confiabilidade. Para um PIN, digite os dígitos; para um padrão, a sequência de pontos como dígitos (1–9).</string>
     <string name="panic_status_armed">ARMADA</string>
-    <string name="panic_status_disarmed">não armada</string>
-    <string name="panic_root_required">A função de pânico requer root — o Shizuku não é compatível com este recurso.</string>
     <string name="panic_no_power_device">Dispositivo de entrada do botão liga/desliga não encontrado — este dispositivo pode não ser compatível.</string>
+    <string name="countdown_with_days">%1$dd %2$s</string>
+    <string name="notification_no_timed_changes">Nenhuma alteração programada</string>
+    <string name="notification_channel_alerts">Alertas do FA</string>
+    <string name="notification_panic_rearm_failed_title">Bloqueio de pânico NÃO rearmado</string>
+    <string name="notification_panic_rearm_failed_body">O bloqueio de pânico não pôde ser reiniciado após a reinicialização e foi desarmado. Abra o FA para armá-lo novamente.</string>
+    <string name="panic_copy_password">Copiar senha</string>
+    <string name="panic_copied">Copiado para a área de transferência</string>
+    <string name="panic_daemon_running">Daemon vigilante em execução</string>
+    <string name="panic_daemon_not_running">Daemon vigilante NÃO está em execução — desarme e arme novamente</string>
+    <string name="panic_daemon_checking">Verificando o daemon vigilante …</string>
+
+    <!-- Added: monitor, schedule, backend, FAQ tutorial, panic confirmations -->
+    <string name="common_working">Processando …</string>
+    <string name="target_bluetooth">Bluetooth</string>
+    <string name="target_location">Localização</string>
+    <string name="mode_scheduled">Agendamento</string>
+    <string name="weekday_mon">Seg</string>
+    <string name="weekday_tue">Ter</string>
+    <string name="weekday_wed">Qua</string>
+    <string name="weekday_thu">Qui</string>
+    <string name="weekday_fri">Sex</string>
+    <string name="weekday_sat">Sáb</string>
+    <string name="weekday_sun">Dom</string>
+    <string name="schedule_days">Dias</string>
+    <string name="schedule_from">De</string>
+    <string name="schedule_to">Até</string>
+    <string name="schedule_on_during">Rádio LIGADO durante a janela (desligado fora dela)</string>
+    <string name="schedule_off_during">Rádio DESLIGADO durante a janela (ligado fora dela)</string>
+    <string name="schedule_validation_error">Escolha pelo menos um dia e um horário de término diferente do de início (janelas noturnas como 22:00 → 06:00 funcionam normalmente).</string>
+    <string name="home_backend_title">Backend</string>
+    <string name="home_backend_root">Root conectado</string>
+    <string name="home_backend_shizuku_ok">Shizuku conectado</string>
+    <string name="home_backend_shizuku_perm">Shizuku encontrado — toque em Conectar</string>
+    <string name="home_backend_none">Sem backend (root ou Shizuku)</string>
+    <string name="home_backend_missing_note">As regras não podem ser executadas até que root ou Shizuku esteja configurado.</string>
+    <string name="home_backend_connect">Conectar Shizuku</string>
+    <string name="home_backend_setup">Configuração / ajuda</string>
+    <string name="notification_stop">Parar</string>
+    <string name="monitor_title">Monitor de transmissão</string>
+    <string name="monitor_open">Monitor de transmissão</string>
+    <string name="monitor_radios">Rádios</string>
+    <string name="monitor_state_on">LIGADO</string>
+    <string name="monitor_state_off">DESLIGADO</string>
+    <string name="monitor_traffic">Tráfego ao vivo</string>
+    <string name="monitor_sent">Enviado</string>
+    <string name="monitor_received">Recebido</string>
+    <string name="monitor_total_session">desde que esta tela foi aberta</string>
+    <string name="monitor_connections">Conexões de saída</string>
+    <string name="monitor_connections_count">%1$d estabelecidas</string>
+    <string name="monitor_connections_none">Nenhuma conexão estabelecida no momento.</string>
+    <string name="monitor_connections_need_backend">Precisa de root ou Shizuku para listar as conexões ao vivo.</string>
+    <string name="monitor_connections_failed">Não foi possível ler as conexões: %1$s</string>
+    <string name="monitor_quiet">Em silêncio — nada está saindo agora.</string>
+    <string name="monitor_leak_title">⚠ Tráfego enquanto os rádios deveriam estar em silêncio</string>
+    <string name="monitor_leak_body">Ainda há dados saindo deste dispositivo mesmo com o Wi-Fi e os dados móveis desligados. Pode ser uma interface de VPN ou roteamento, um serviço de sistema persistente, ou um rádio que não desligou de fato.</string>
+    <string name="monitor_bypass_title">⚠ O modo avião está sendo contornado</string>
+    <string name="monitor_bypass_body">O modo avião está ativado, mas o Wi-Fi e/ou os dados móveis foram religados por cima dele — o Android permite isso, então o dispositivo continua transmitindo. Desligue-os também se quiser que o aparelho fique em silêncio.</string>
+    <string name="monitor_hint_title">Dados móveis DESLIGADOS não é rádio desligado</string>
+    <string name="monitor_hint_body">Desligar os dados móveis interrompe o tráfego dos apps, mas o modem continua registrado na sua operadora — a rede ainda conhece sua localização aproximada e o aparelho ainda pode ser localizado. Só o modo avião (ou remover o chip) realmente desliga o modem. Use o modo avião como interruptor principal quando quiser que o aparelho fique em silêncio; use as chaves individuais para reduzir o tráfego e economizar bateria.
+
+Nenhum app pode garantir zero emissões: isso é imposto por software, não por um interruptor físico. Para situações de alto risco, use uma bolsa de Faraday ou remova o chip.</string>
+    <string name="home_bulk">Definir todas as regras de uma vez</string>
+    <string name="rule_editor_bulk_title">Todas as regras</string>
+    <string name="rule_editor_bulk_note">Isto aplica uma mesma configuração ao Wi-Fi, aos dados móveis, ao Bluetooth e à localização de uma só vez. O modo avião recebe automaticamente a imagem inversa — LIGADO (em silêncio) exatamente enquanto os outros rádios estão DESLIGADOS — para que as cinco regras concordem.</string>
+    <string name="rule_editor_bulk_apply">Aplicar a todos os rádios</string>
+    <string name="rule_editor_force_title">Forçar reinicialização</string>
+    <string name="rule_editor_force_note">É executado como um daemon independente que dispara mesmo se o FA for parado pela notificação ou encerrado — assim um ladrão não consegue cancelar a reinicialização de proteção. Requer root ou Shizuku; com root, ele também se rearma após cada inicialização.</string>
+    <string name="permissions_granted">✓ Concedida</string>
+    <string name="settings_permissions">Permissões &amp; configuração</string>
+    <string name="settings_updates_section">Atualizações</string>
+    <string name="settings_update_hint">O FA não tem atualização automática integrada. Atualize pelo F-Droid, ou baixe o APK assinado mais recente no GitHub e instale-o por cima deste (mesma assinatura).</string>
+    <string name="settings_check_updates">Obter a versão mais recente (GitHub)</string>
+    <string name="settings_about_author">Feito por Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_github">GitHub / código-fonte</string>
+    <string name="settings_support">Apoiar o desenvolvimento (Ko-fi)</string>
+    <string name="faq_tutorial_title">Primeiros passos</string>
+    <string name="faq_step1_title">1 · Consiga um backend</string>
+    <string name="faq_step1_body">Um celular com root funciona. Sem root? Instale o app gratuito Shizuku.</string>
+    <string name="faq_step2_title">2 · Inicie o Shizuku</string>
+    <string name="faq_step2_body">Inicie o Shizuku (Android 11+: depuração sem fio; caso contrário, ADB). Ele precisa indicar que está em execução.</string>
+    <string name="faq_step3_title">3 · Conecte o FA</string>
+    <string name="faq_step3_body">No FA, toque em Conectar Shizuku no cartão Backend e permita o acesso.</string>
+    <string name="faq_step4_title">4 · Crie uma regra</string>
+    <string name="faq_step4_body">Toque em uma regra → Ciclo → defina o tempo ligado e a duração do ciclo → Salvar.</string>
+    <string name="faq_step5_title">5 · Ative a Automação</string>
+    <string name="faq_step5_body">Ative o interruptor de Automação. Uma notificação mostra a contagem regressiva.</string>
+    <string name="faq_step6_title">6 · Opcional: bloqueio de pânico</string>
+    <string name="faq_step6_body">Root recomendado: troca a senha da sua tela de bloqueio quando o botão liga/desliga é pressionado rapidamente várias vezes.</string>
+    <string name="panic_backend_required">O bloqueio de pânico precisa de um backend privilegiado: root (recomendado) ou Shizuku (experimental). Nenhum dos dois está utilizável no momento.</string>
+    <string name="panic_shizuku_experimental_title">⚠ O modo Shizuku é experimental</string>
+    <string name="panic_shizuku_experimental_body">Sem root, o bloqueio de pânico funciona pelo Shizuku, com garantias mais fracas: (1) alterar a senha da tela de bloqueio a partir do Shizuku não é garantido em todas as versões do Android nem em todos os fabricantes — teste em um dispositivo reserva antes de depender disso; (2) a proteção TERMINA na reinicialização e não se rearma automaticamente, porque o Shizuku não está em execução tão cedo. Para uma proteção confiável, use root.</string>
+    <string name="panic_credential_rejected">O sistema rejeitou a credencial atual da tela de bloqueio — verifique-a e tente novamente. Nada foi armado.</string>
+    <string name="panic_credential_stored_hint">Há uma credencial da vez anterior armazenada e ela será usada — digite aqui apenas para substituí-la.</string>
+    <string name="panic_arm_dialog_title">⚠ Armar o bloqueio de pânico?</string>
+    <string name="panic_arm_dialog_body">Leia isto antes de armar:\n\n• Quando acionado, uma senha totalmente aleatória de %1$d caracteres passa a ser a senha da sua tela de bloqueio.\n• Acionamento = pressionar o botão liga/desliga %2$d vezes em %3$d segundos.\n• Você PRECISA ter salvado essa senha em algum lugar fora deste celular. Se perdê-la, pode ficar permanentemente bloqueado fora do aparelho — possivelmente com perda de dados.\n• Após um acionamento, a tela só é desbloqueada com a nova senha.\n• Backend: root é confiável; Shizuku é experimental e pode não funcionar em todos os dispositivos.\n\nSó arme se você entender e aceitar esse risco.</string>
+    <string name="panic_dialog_cancel">Cancelar</string>
+    <string name="panic_confirm_phrase">ARMAR BLOQUEIO PANICO</string>
+    <string name="panic_confirm_phrase_instruction">Para provar que isso é deliberado, digite exatamente as palavras a seguir:</string>
+    <string name="panic_confirm_continue">Continuar</string>
+    <string name="panic_confirm_code_title">⚠ Confirmação final</string>
+    <string name="panic_confirm_code_body">Última etapa. Depois disto o bloqueio de pânico fica armado e pressionamentos rápidos do botão liga/desliga vão alterar a senha da sua tela de bloqueio. Digite os seis dígitos mostrados abaixo para confirmar.</string>
 </resources>

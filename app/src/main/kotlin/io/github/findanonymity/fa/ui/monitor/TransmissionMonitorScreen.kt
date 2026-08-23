@@ -4,10 +4,12 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -26,6 +28,8 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -37,6 +41,7 @@ import io.github.findanonymity.fa.ui.theme.CorpoAmber
 import io.github.findanonymity.fa.ui.theme.CorpoCyan
 import io.github.findanonymity.fa.ui.theme.CorpoRed
 import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.MonoData
 
 private fun formatBytes(bytes: Long): String = when {
     bytes >= 1_000_000_000 -> "%.2f GB".format(bytes / 1_000_000_000.0)
@@ -105,8 +110,9 @@ fun TransmissionMonitorScreen(
 
             // ── Live traffic ────────────────────────────────────────────────────────────────
             val active = state.txRate > 0 || state.rxRate > 0
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (active) CorpoYellow else CorpoCyan) {
-                Text(stringResource(R.string.monitor_traffic), style = MaterialTheme.typography.titleSmall, color = CorpoYellow)
+            val trafficAccent = if (active) CorpoYellow else CorpoCyan
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = trafficAccent) {
+                Text(stringResource(R.string.monitor_traffic), style = MaterialTheme.typography.titleSmall, color = trafficAccent)
                 Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp)) {
                     RateColumn(
                         iconRes = R.drawable.ic_upload,
@@ -125,9 +131,17 @@ fun TransmissionMonitorScreen(
                         modifier = Modifier.weight(1f),
                     )
                 }
+                val peak = state.history.maxOrNull() ?: 0L
+                val sparklineDescription = if (peak > 0L) {
+                    stringResource(R.string.monitor_traffic) + " " + stringResource(R.string.monitor_sent) +
+                        " " + formatRate(peak)
+                } else {
+                    stringResource(R.string.monitor_quiet)
+                }
                 Sparkline(
                     values = state.history,
                     color = if (state.leak) CorpoRed else CorpoYellow,
+                    contentDescription = sparklineDescription,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp)
@@ -144,8 +158,9 @@ fun TransmissionMonitorScreen(
             }
 
             // ── Radio states ────────────────────────────────────────────────────────────────
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = if (state.radiosSilent) CorpoCyan else CorpoAmber) {
-                Text(stringResource(R.string.monitor_radios), style = MaterialTheme.typography.titleSmall, color = CorpoYellow)
+            val radiosAccent = if (state.radiosSilent) CorpoCyan else CorpoAmber
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = radiosAccent) {
+                Text(stringResource(R.string.monitor_radios), style = MaterialTheme.typography.titleSmall, color = radiosAccent)
                 Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     RadioRow(R.drawable.ic_airplane, stringResource(R.string.target_airplane_mode), state.airplaneOn, onIsSilent = true)
                     RadioRow(R.drawable.ic_wifi, stringResource(R.string.target_wifi), state.wifiOn)
@@ -157,11 +172,12 @@ fun TransmissionMonitorScreen(
 
             // ── Outbound connections ────────────────────────────────────────────────────────
             val connections = state.connections
+            val connectionsAccent = if (!connections.isNullOrEmpty()) CorpoAmber else CorpoCyan
             TerminalCard(
                 modifier = Modifier.fillMaxWidth(),
-                accent = if (!connections.isNullOrEmpty()) CorpoAmber else CorpoCyan,
+                accent = connectionsAccent,
             ) {
-                Text(stringResource(R.string.monitor_connections), style = MaterialTheme.typography.titleSmall, color = CorpoYellow)
+                Text(stringResource(R.string.monitor_connections), style = MaterialTheme.typography.titleSmall, color = connectionsAccent)
                 when {
                     !state.hasBackend -> Text(
                         stringResource(R.string.monitor_connections_need_backend),
@@ -189,13 +205,22 @@ fun TransmissionMonitorScreen(
                         )
                         Column(modifier = Modifier.padding(top = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                             connections.take(MAX_LISTED_CONNECTIONS).forEach { c ->
-                                Text(
-                                    "${c.proto}  ${c.peer}",
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
+                                Row(modifier = Modifier.fillMaxWidth()) {
+                                    Text(
+                                        c.proto,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                    )
+                                    Spacer(modifier = Modifier.width(8.dp))
+                                    Text(
+                                        c.peer,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                }
                             }
                             if (connections.size > MAX_LISTED_CONNECTIONS) {
                                 Text(
@@ -240,18 +265,30 @@ private fun RateColumn(
     Column(modifier = modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(painterResource(iconRes), contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
             Text(
-                "  $label",
+                label,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        Text(formatRate(rate), style = MaterialTheme.typography.titleMedium, color = accent)
-        Text(
-            "${formatBytes(session)} ${stringResource(R.string.monitor_total_session)}",
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        Text(formatRate(rate), style = MaterialTheme.typography.titleMedium.merge(MonoData), color = accent)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                formatBytes(session),
+                style = MaterialTheme.typography.bodySmall.merge(MonoData),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(
+                stringResource(R.string.monitor_total_session),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false),
+            )
+        }
     }
 }
 
@@ -262,8 +299,9 @@ private fun RadioRow(iconRes: Int, label: String, on: Boolean, onIsSilent: Boole
     val accent = if (good) CorpoCyan else CorpoAmber
     Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
         Icon(painterResource(iconRes), contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
+        Spacer(modifier = Modifier.width(8.dp))
         Text(
-            "  $label",
+            label,
             style = MaterialTheme.typography.bodyMedium,
             modifier = Modifier.weight(1f),
             maxLines = 1,
@@ -279,9 +317,16 @@ private fun RadioRow(iconRes: Int, label: String, on: Boolean, onIsSilent: Boole
 
 /** Sixty-second history of bytes sent per second — makes the "on" bursts visible at a glance. */
 @Composable
-private fun Sparkline(values: List<Long>, color: Color, modifier: Modifier = Modifier) {
+private fun Sparkline(
+    values: List<Long>,
+    color: Color,
+    contentDescription: String,
+    modifier: Modifier = Modifier,
+) {
     val outline = MaterialTheme.colorScheme.outline
-    Canvas(modifier = modifier) {
+    val description = contentDescription
+    // A bare Canvas is invisible to accessibility services - describe the peak it is showing.
+    Canvas(modifier = modifier.semantics { this.contentDescription = description }) {
         val baseline = size.height
         drawLine(outline, Offset(0f, baseline), Offset(size.width, baseline), strokeWidth = 1f)
         if (values.isEmpty()) return@Canvas

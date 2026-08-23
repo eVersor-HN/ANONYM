@@ -1,15 +1,10 @@
 package io.github.findanonymity.fa.ui
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -42,6 +37,9 @@ private object OnboardingPrefs {
 
 private object Routes {
     const val ONBOARDING = "onboarding"
+
+    /** Same screen, reached from Settings — it returns to Settings instead of restarting Home. */
+    const val ONBOARDING_REPLAY = "onboarding_replay"
     const val HOME = "home"
     const val RULE = "rule/{target}"
     const val REBOOT_RULE = "reboot_rule"
@@ -57,15 +55,11 @@ private object Routes {
 
 class MainActivity : AppCompatActivity() {
 
-    private val requestNotifPermission =
-        registerForActivityResult(ActivityResultContracts.RequestPermission()) { /* result not needed */ }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         // Draw behind the system bars so the app uses the whole screen; Scaffold still insets
         // its content, so nothing hides under the status or navigation bar.
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-        maybeRequestNotificationPermission()
         setContent {
             FaTheme {
                 val navController = rememberNavController()
@@ -73,12 +67,18 @@ class MainActivity : AppCompatActivity() {
 
                 NavHost(navController = navController, startDestination = startDestination) {
                     composable(Routes.ONBOARDING) {
+                        // First run: onboarding is the start destination, so hand over to Home and
+                        // drop it from the back stack.
                         OnboardingScreen(onDone = {
                             OnboardingPrefs.markSeen(this@MainActivity)
                             navController.navigate(Routes.HOME) {
                                 popUpTo(Routes.ONBOARDING) { inclusive = true }
                             }
                         })
+                    }
+                    composable(Routes.ONBOARDING_REPLAY) {
+                        // Replay from Settings: just go back, or the stack grows Home → Settings → Home.
+                        OnboardingScreen(onDone = { navController.popBackStack() })
                     }
                     composable(Routes.HOME) {
                         HomeScreen(
@@ -112,7 +112,7 @@ class MainActivity : AppCompatActivity() {
                         SettingsAboutScreen(
                             onBack = { navController.popBackStack() },
                             onOpenFaq = { navController.navigate(Routes.FAQ) },
-                            onReplayOnboarding = { navController.navigate(Routes.ONBOARDING) },
+                            onReplayOnboarding = { navController.navigate(Routes.ONBOARDING_REPLAY) },
                             onOpenPermissions = { navController.navigate(Routes.PERMISSIONS) },
                         )
                     }
@@ -127,16 +127,6 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
             }
-        }
-    }
-
-    /** On Android 13+ the ongoing status notification is only shown if this runtime permission is granted. */
-    private fun maybeRequestNotificationPermission() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
-            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
-            PackageManager.PERMISSION_GRANTED
-        ) {
-            requestNotifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
 }

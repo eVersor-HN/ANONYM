@@ -14,6 +14,9 @@ Bitcoin: bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv
 
 RepoType: git
 Repo: https://github.com/eVersor-HN/FindAnonymity.git
+Binaries: https://github.com/eVersor-HN/FindAnonymity/releases/download/v%v/FindAnonymity-%v.apk
+
+AllowedAPKSigningKeys: d35bd3c4f93c781853bfe7ae1d55dc64b477dbf6929dba908d19589730dc442a
 
 Builds:
   - versionName: 0.3.4

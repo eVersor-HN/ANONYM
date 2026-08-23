@@ -4,15 +4,15 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -33,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -41,14 +42,15 @@ import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import io.github.findanonymity.fa.FaApp
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.data.model.BackendPreference
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
 import io.github.findanonymity.fa.ui.components.FormContainer
 import io.github.findanonymity.fa.ui.components.TerminalCard
+import io.github.findanonymity.fa.ui.theme.CorpoCyan
 import io.github.findanonymity.fa.ui.theme.CorpoYellow
+import io.github.findanonymity.fa.ui.theme.MonoData
 
 private const val GITHUB_URL = "https://github.com/eVersor-HN/FindAnonymity"
 private const val RELEASES_URL = "https://github.com/eVersor-HN/FindAnonymity/releases/latest"
@@ -72,7 +74,6 @@ fun SettingsAboutScreen(
     viewModel: SettingsViewModel = viewModel(),
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as FaApp
     val config by viewModel.configFlow.collectAsStateWithLifecycle()
 
     var langExpanded by remember { mutableStateOf(false) }
@@ -116,8 +117,24 @@ fun SettingsAboutScreen(
                         onDismissRequest = { langExpanded = false },
                     ) {
                         SUPPORTED_LANGUAGES.forEach { language ->
+                            val selected = language.tag == currentLanguage.tag
                             DropdownMenuItem(
-                                text = { Text(language.nativeName) },
+                                text = {
+                                    Text(
+                                        language.nativeName,
+                                        color = if (selected) CorpoCyan else MaterialTheme.colorScheme.onSurface,
+                                    )
+                                },
+                                trailingIcon = {
+                                    if (selected) {
+                                        Icon(
+                                            Icons.Filled.Check,
+                                            contentDescription = null,
+                                            tint = CorpoCyan,
+                                            modifier = Modifier.size(18.dp),
+                                        )
+                                    }
+                                },
                                 onClick = {
                                     AppCompatDelegate.setApplicationLocales(
                                         LocaleListCompat.forLanguageTags(language.tag),
@@ -136,10 +153,9 @@ fun SettingsAboutScreen(
                     BackendPreference.entries.forEachIndexed { index, preference ->
                         SegmentedButton(
                             selected = config.preferredBackend == preference,
-                            onClick = {
-                                viewModel.setBackendPreference(preference)
-                                app.executorManager.preference = preference
-                            },
+                            // FaApp observes the stored config and pushes the preference (plus a
+                            // state refresh) onto the executor manager, so persisting is enough.
+                            onClick = { viewModel.setBackendPreference(preference) },
                             shape = SegmentedButtonDefaults.itemShape(index, BackendPreference.entries.size),
                         ) {
                             Text(stringResource(preference.labelRes), style = MaterialTheme.typography.labelSmall)
@@ -169,20 +185,30 @@ fun SettingsAboutScreen(
 
             TerminalCard(modifier = Modifier.fillMaxWidth()) {
                 Text(stringResource(R.string.settings_updates_section), style = MaterialTheme.typography.titleSmall)
-                Text(
-                    "${stringResource(R.string.settings_version)}: ${io.github.findanonymity.fa.BuildConfig.VERSION_NAME}",
-                    style = MaterialTheme.typography.bodySmall,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(top = 4.dp),
-                )
+                ) {
+                    Text(
+                        stringResource(R.string.settings_version),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        io.github.findanonymity.fa.BuildConfig.VERSION_NAME,
+                        style = MaterialTheme.typography.bodySmall.merge(MonoData),
+                    )
+                }
                 Text(
                     stringResource(R.string.settings_update_hint),
                     style = MaterialTheme.typography.bodySmall,
                     modifier = Modifier.padding(top = 4.dp),
                 )
-                CorpoButton(
+                CorpoOutlinedButton(
                     text = stringResource(R.string.settings_check_updates),
                     onClick = { openUrl(context, RELEASES_URL) },
-                    icon = painterResource(R.drawable.ic_reboot),
+                    icon = painterResource(R.drawable.ic_download),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
             }
@@ -195,11 +221,21 @@ fun SettingsAboutScreen(
                     color = CorpoYellow,
                     modifier = Modifier.padding(top = 4.dp),
                 )
-                Text(
-                    "${stringResource(R.string.settings_license)}: GPLv3",
-                    style = MaterialTheme.typography.bodySmall,
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(top = 4.dp),
-                )
+                ) {
+                    Text(
+                        stringResource(R.string.settings_license),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        "GPLv3",
+                        style = MaterialTheme.typography.bodySmall.merge(MonoData),
+                    )
+                }
                 Text(
                     stringResource(R.string.settings_no_internet_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -211,7 +247,7 @@ fun SettingsAboutScreen(
                     icon = painterResource(R.drawable.ic_link),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                 )
-                CorpoButton(
+                CorpoOutlinedButton(
                     text = stringResource(R.string.settings_support),
                     onClick = { openUrl(context, KOFI_URL) },
                     icon = painterResource(R.drawable.ic_bolt),
