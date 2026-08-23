@@ -226,7 +226,7 @@ Geen enkele app kan nul uitzendingen garanderen: dit wordt in software afgedwong
     <string name="settings_updates_section">Updates</string>
     <string name="settings_update_hint">FA heeft geen ingebouwde automatische update. Werk bij via F-Droid, of download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
     <string name="settings_check_updates">Nieuwste versie ophalen (GitHub)</string>
-    <string name="settings_about_author">Gemaakt door Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Gemaakt door eVersor-HN</string>
     <string name="settings_github">GitHub / broncode</string>
     <string name="settings_support">Ontwikkeling steunen (Ko-fi)</string>
     <string name="faq_tutorial_title">Aan de slag</string>

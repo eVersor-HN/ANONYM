@@ -226,7 +226,7 @@ Nessuna app può garantire zero emissioni: questo è imposto via software, non d
     <string name="settings_updates_section">Aggiornamenti</string>
     <string name="settings_update_hint">FA non ha un aggiornamento automatico integrato. Aggiorna tramite F-Droid, oppure scarica l\'APK firmato più recente da GitHub e installalo sopra questo (stessa firma).</string>
     <string name="settings_check_updates">Scarica la versione più recente (GitHub)</string>
-    <string name="settings_about_author">Creata da Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Creata da eVersor-HN</string>
     <string name="settings_github">GitHub / codice sorgente</string>
     <string name="settings_support">Sostieni lo sviluppo (Ko-fi)</string>
     <string name="faq_tutorial_title">Per iniziare</string>

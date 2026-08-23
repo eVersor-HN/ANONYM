@@ -225,7 +225,7 @@
     <string name="settings_updates_section">التحديثات</string>
     <string name="settings_update_hint">لا يحتوي FA على تحديث تلقائي مدمج. حدّثه عبر F-Droid، أو نزّل أحدث حزمة APK موقّعة من GitHub وثبّتها فوق الحالية (بالتوقيع نفسه).</string>
     <string name="settings_check_updates">احصل على أحدث إصدار (GitHub)</string>
-    <string name="settings_about_author">من إعداد Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">من إعداد eVersor-HN</string>
     <string name="settings_github">GitHub / الشيفرة المصدرية</string>
     <string name="settings_support">ادعم التطوير (Ko-fi)</string>
     <string name="faq_tutorial_title">البداية</string>

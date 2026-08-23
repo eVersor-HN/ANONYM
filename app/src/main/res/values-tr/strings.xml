@@ -226,7 +226,7 @@ Hiçbir uygulama sıfır yayın garantisi veremez: bu, donanımsal bir kesme ana
     <string name="settings_updates_section">Güncellemeler</string>
     <string name="settings_update_hint">FA\'nın yerleşik otomatik güncellemesi yoktur. F-Droid üzerinden güncelleyin veya en yeni imzalı APK\'yı GitHub\'dan indirip bunun üzerine kurun (aynı imza).</string>
     <string name="settings_check_updates">En son sürümü al (GitHub)</string>
-    <string name="settings_about_author">Marco Aurelio Fattizzo (eVersor-HN) tarafından yapıldı</string>
+    <string name="settings_about_author">eVersor-HN tarafından yapıldı</string>
     <string name="settings_github">GitHub / kaynak kodu</string>
     <string name="settings_support">Geliştirmeyi destekle (Ko-fi)</string>
     <string name="faq_tutorial_title">Başlarken</string>

@@ -226,7 +226,7 @@ Nenhum app pode garantir zero emissões: isso é imposto por software, não por 
     <string name="settings_updates_section">Atualizações</string>
     <string name="settings_update_hint">O FA não tem atualização automática integrada. Atualize pelo F-Droid, ou baixe o APK assinado mais recente no GitHub e instale-o por cima deste (mesma assinatura).</string>
     <string name="settings_check_updates">Obter a versão mais recente (GitHub)</string>
-    <string name="settings_about_author">Feito por Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Feito por eVersor-HN</string>
     <string name="settings_github">GitHub / código-fonte</string>
     <string name="settings_support">Apoiar o desenvolvimento (Ko-fi)</string>
     <string name="faq_tutorial_title">Primeiros passos</string>

@@ -226,7 +226,7 @@
     <string name="settings_updates_section">Обновления</string>
     <string name="settings_update_hint">В FA нет встроенного автообновления. Обновляйте через F-Droid или скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
     <string name="settings_check_updates">Получить последнюю версию (GitHub)</string>
-    <string name="settings_about_author">Автор: Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Автор: eVersor-HN</string>
     <string name="settings_github">GitHub / исходный код</string>
     <string name="settings_support">Поддержать разработку (Ko-fi)</string>
     <string name="faq_tutorial_title">С чего начать</string>

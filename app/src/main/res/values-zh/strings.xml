@@ -225,7 +225,7 @@
     <string name="settings_updates_section">更新</string>
     <string name="settings_update_hint">FA 没有内置自动更新。请通过 F-Droid 更新，或从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
     <string name="settings_check_updates">获取最新版本（GitHub）</string>
-    <string name="settings_about_author">作者：Marco Aurelio Fattizzo（eVersor-HN）</string>
+    <string name="settings_about_author">作者：eVersor-HN</string>
     <string name="settings_github">GitHub / 源代码</string>
     <string name="settings_support">支持开发（Ko-fi）</string>
     <string name="faq_tutorial_title">快速上手</string>

@@ -164,7 +164,7 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="settings_updates_section">Updates</string>
     <string name="settings_update_hint">FA has no built-in auto-update. Update through F-Droid, or download the newest signed APK from GitHub and install it over this one (same signature).</string>
     <string name="settings_check_updates">Get the latest version (GitHub)</string>
-    <string name="settings_about_author">Made by Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Made by eVersor-HN</string>
     <string name="settings_github">GitHub / source code</string>
     <string name="settings_support">Support development (Ko-fi)</string>
     <string name="faq_tutorial_title">Getting started</string>

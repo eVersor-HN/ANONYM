@@ -157,7 +157,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="settings_updates_section">Updates</string>
     <string name="settings_update_hint">FA hat kein eingebautes Auto-Update. Aktualisiere über F-Droid oder lade die neueste signierte APK von GitHub und installiere sie über diese (gleiche Signatur).</string>
     <string name="settings_check_updates">Neueste Version holen (GitHub)</string>
-    <string name="settings_about_author">Von Marco Aurelio Fattizzo (eVersor-HN)</string>
+    <string name="settings_about_author">Von eVersor-HN</string>
     <string name="settings_github">GitHub / Quellcode</string>
     <string name="settings_support">Entwicklung unterstützen (Ko-fi)</string>
     <string name="faq_tutorial_title">Erste Schritte</string>

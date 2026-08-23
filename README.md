@@ -45,7 +45,7 @@ Be clear-eyed about the boundaries, because they matter more than the marketing:
 
 ## Official source
 
-Author: **eVersor-HN** (Marco Aurelio Fattizzo)
+Author: **eVersor-HN**
 Official repository: **https://github.com/eVersor-HN/FindAnonymity**
 
 Releases published anywhere else are not ours.
@@ -166,4 +166,4 @@ These are the trust assumptions worth knowing before you rely on FA:
 
 ## License
 
-[GNU General Public License v3.0](LICENSE) © Marco Aurelio Fattizzo (eVersor-HN).
+[GNU General Public License v3.0](LICENSE) © eVersor-HN.

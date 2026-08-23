@@ -225,7 +225,7 @@
     <string name="settings_updates_section">アップデート</string>
     <string name="settings_update_hint">FAに自動アップデート機能はありません。F-Droid経由で更新するか、GitHubから最新の署名付きAPKをダウンロードして現在のアプリに上書きインストールしてください（同じ署名）。</string>
     <string name="settings_check_updates">最新バージョンを入手（GitHub）</string>
-    <string name="settings_about_author">作者: Marco Aurelio Fattizzo（eVersor-HN）</string>
+    <string name="settings_about_author">作者: eVersor-HN</string>
     <string name="settings_github">GitHub / ソースコード</string>
     <string name="settings_support">開発を支援（Ko-fi）</string>
     <string name="faq_tutorial_title">はじめに</string>
