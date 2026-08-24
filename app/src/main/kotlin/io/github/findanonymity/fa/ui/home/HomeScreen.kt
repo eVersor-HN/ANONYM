@@ -20,7 +20,9 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -69,10 +71,11 @@ import io.github.findanonymity.fa.service.RuleScheduler
 import io.github.findanonymity.fa.ui.components.CorpoButton
 import io.github.findanonymity.fa.ui.components.CorpoOutlinedButton
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.CorpoAccent
 import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
 import io.github.findanonymity.fa.ui.theme.CorpoDanger
-import io.github.findanonymity.fa.ui.theme.CorpoAccent
+import io.github.findanonymity.fa.ui.theme.CorpoWarn
+import io.github.findanonymity.fa.ui.theme.FaLayout
 import io.github.findanonymity.fa.ui.theme.MonoData
 import kotlinx.coroutines.delay
 
@@ -152,17 +155,23 @@ fun HomeScreen(
                 .padding(padding),
         ) {
             // Tighten spacing on shorter screens so the dashboard still fits without scrolling.
-            val compact = maxHeight < 760.dp
+            val compact = maxHeight < FaLayout.CompactHeight
             val gap = if (compact) 6.dp else 10.dp
             val cardPad = if (compact) 10.dp else 14.dp
             val rowPad = if (compact) 6.dp else 10.dp
 
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 340.dp),
+            columns = GridCells.Adaptive(minSize = FaLayout.MinCardWidth),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = if (compact) 10.dp else 14.dp),
             verticalArrangement = Arrangement.spacedBy(gap),
             horizontalArrangement = Arrangement.spacedBy(gap),
-            modifier = Modifier.fillMaxSize(),
+            // Centred and capped: on a tablet or an unfolded display the grid would otherwise
+            // stretch the full width and turn every card into an unreadably wide band.
+            modifier = Modifier
+                .fillMaxHeight()
+                .widthIn(max = FaLayout.DashboardMaxWidth)
+                .fillMaxWidth()
+                .align(Alignment.TopCenter),
         ) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 MasterSwitchCard(

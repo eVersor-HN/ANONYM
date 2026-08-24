@@ -14,7 +14,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import io.github.findanonymity.fa.ui.theme.FaLayout
 
 /**
  * Standard scrollable form body: always scrolls (so nothing clips in landscape or with the
@@ -25,7 +27,7 @@ import androidx.compose.ui.unit.dp
 fun FormContainer(
     scaffoldPadding: PaddingValues,
     modifier: Modifier = Modifier,
-    maxWidth: Int = 640,
+    maxWidth: Dp = FaLayout.ContentMaxWidth,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(
@@ -36,7 +38,7 @@ fun FormContainer(
     ) {
         Column(
             modifier = Modifier
-                .widthIn(max = maxWidth.dp)
+                .widthIn(max = maxWidth)
                 .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),

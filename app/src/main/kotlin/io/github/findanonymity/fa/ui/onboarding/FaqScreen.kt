@@ -32,8 +32,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import io.github.findanonymity.fa.R
 import io.github.findanonymity.fa.ui.components.TerminalCard
-import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
 import io.github.findanonymity.fa.ui.theme.CorpoAccent
+import io.github.findanonymity.fa.ui.theme.CorpoAccentMuted
+import io.github.findanonymity.fa.ui.theme.FaLayout
 
 private data class FaqEntry(val questionRes: Int, val answerRes: Int)
 
@@ -84,7 +85,7 @@ fun FaqScreen(onBack: () -> Unit) {
         ) {
             LazyColumn(
                 modifier = Modifier
-                    .widthIn(max = 640.dp)
+                    .widthIn(max = FaLayout.ContentMaxWidth)
                     .fillMaxWidth(),
                 // Content padding, not modifier padding: the list scrolls edge to edge and the
                 // last card is no longer clipped against the bottom inset.
