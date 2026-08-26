@@ -49,7 +49,7 @@ Be clear-eyed about the boundaries, because they matter more than the marketing:
 ## Download & install
 
 1. Open the [**Releases**](https://github.com/eVersor-HN/ANONYM/releases) page and download
-   the latest **`ANONYM-<version>.apk`**.
+   the latest APK asset.
 2. **Verify it is the genuine original** (see below) before installing it.
 3. On your phone, open the APK and allow installing from this source if prompted
    ("Install unknown apps"). ANONYM is sideloaded — it is **not** on the Play Store.
@@ -61,6 +61,12 @@ ANONYM has no auto-update, by design — it has no network access. Download the 
 install it over the old one; the signing key is unchanged, so it updates in place and keeps your
 rules. **Settings → Updates** opens the releases page for you.
 
+> **Coming from FA (v0.3.5 or older)?** The app was renamed to ANONYM and its application id changed,
+> so Android treats the new build as a separate app: it installs *alongside* FA instead of updating
+> it, and your rules do not carry over. Set your rules up again in ANONYM, then uninstall FA — and
+> **disarm the panic-lock in FA first**, since uninstalling it while armed leaves the rotated password
+> in place with nothing left to restore it.
+
 ---
 
 ## ✅ Verify authenticity (SHA-256)
@@ -69,7 +75,7 @@ Every official release publishes the **SHA-256 checksum** of the APK. Comparing 
 download against the published value proves the file is the **unmodified original** and was not
 tampered with.
 
-**v0.3.5 — `ANONYM-0.3.5.apk`:**
+**v0.3.5 — `FindAnonymity-0.3.5.apk`:**
 
 ```
 d51617f1f5a0203d46c744a220710b7c1c6eb13891fbf297f8175a3a68a17416
@@ -81,12 +87,12 @@ The authoritative value for each release is published in that release's notes.
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\ANONYM-0.3.5.apk -Algorithm SHA256
+Get-FileHash .\FindAnonymity-0.3.5.apk -Algorithm SHA256
 ```
 
 ```bash
 # macOS                                  # Linux
-shasum -a 256 ANONYM-0.3.5.apk    sha256sum ANONYM-0.3.5.apk
+shasum -a 256 FindAnonymity-0.3.5.apk    sha256sum FindAnonymity-0.3.5.apk
 ```
 
 The printed hash must match the value above (case-insensitive). If it does **not** match, do **not**
