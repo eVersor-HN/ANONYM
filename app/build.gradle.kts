@@ -16,11 +16,11 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "io.github.findanonymity.fa"
+    namespace = "io.github.eversorhn.anonym"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.findanonymity.fa"
+        applicationId = "io.github.eversorhn.anonym"
         minSdk = 31
         targetSdk = 36
         versionCode = 14

@@ -1,11 +1,11 @@
-# FA — Find Anonymity
+# ANONYM
 
-**FA** is an offline-first Android **privacy scheduler**. Your phone leaves an unbroken record of
-where it has been, because its radios never stop announcing it. FA cuts that record into pieces: on
+**ANONYM** is an offline-first Android **privacy scheduler**. Your phone leaves an unbroken record of
+where it has been, because its radios never stop announcing it. ANONYM cuts that record into pieces: on
 intervals you define, it switches **Wi-Fi**, **mobile data**, **airplane mode**, **Bluetooth** and
 **location** off and back on, so the continuous trail becomes a series of gaps you control. It also
 reboots the device on a timer, shows you what is actually being transmitted, and — under duress —
-locks the phone behind a password nobody can force out of you. Everything runs on the device: FA has
+locks the phone behind a password nobody can force out of you. Everything runs on the device: ANONYM has
 **no internet permission at all**.
 
 > **Open source.** Licensed under the **GNU General Public License v3.0** — free to use, study,
@@ -18,14 +18,14 @@ locks the phone behind a password nobody can force out of you. Everything runs o
 > **Bitcoin:** `bc1qv92c3eyeqvhgfnez7spfd7v2aytkhpshsl65yv`
 
 Author / copyright: **© 2026 eVersor-HN**.
-This is the **official** distribution repository — get FA only from here:
-**https://github.com/eVersor-HN/FindAnonymity**
+This is the **official** distribution repository — get ANONYM only from here:
+**https://github.com/eVersor-HN/ANONYM**
 
 ---
 
 ## Local first, private by design
 
-FA has no account, no telemetry, no analytics and no cloud component. It cannot phone home, because
+ANONYM has no account, no telemetry, no analytics and no cloud component. It cannot phone home, because
 it never requests network access. The only privileged actions it takes are the documented system
 commands it runs on your behalf.
 
@@ -36,28 +36,28 @@ Be clear-eyed about the boundaries, because they matter more than the marketing:
   the SIM — powers it down. Use airplane mode as the main switch when you want the device dark, and
   the individual toggles to cut traffic and save battery.
 - **Airplane mode can be bypassed.** Android lets Wi-Fi, and on some systems mobile data, run on top
-  of airplane mode. FA warns you when that is happening.
+  of airplane mode. ANONYM warns you when that is happening.
 - **Gaps, not silence.** When a window reopens, queued traffic flushes at once. The goal is to break
   the continuous trail, not to reach zero emissions.
 - **Software, not a hardware kill switch.** No app can guarantee nothing is transmitted. For
   high-risk situations, use a Faraday bag or remove the SIM.
-- FA controls radios, not individual apps. Pair it with a firewall if you want per-app control while
+- ANONYM controls radios, not individual apps. Pair it with a firewall if you want per-app control while
   staying online.
 
 ---
 
 ## Download & install
 
-1. Open the [**Releases**](https://github.com/eVersor-HN/FindAnonymity/releases) page and download
-   the latest **`FindAnonymity-<version>.apk`**.
+1. Open the [**Releases**](https://github.com/eVersor-HN/ANONYM/releases) page and download
+   the latest **`ANONYM-<version>.apk`**.
 2. **Verify it is the genuine original** (see below) before installing it.
 3. On your phone, open the APK and allow installing from this source if prompted
-   ("Install unknown apps"). FA is sideloaded — it is **not** on the Play Store.
+   ("Install unknown apps"). ANONYM is sideloaded — it is **not** on the Play Store.
 4. Open **Setup** and grant root or Shizuku access.
 
 ### Updating
 
-FA has no auto-update, by design — it has no network access. Download the newest signed APK and
+ANONYM has no auto-update, by design — it has no network access. Download the newest signed APK and
 install it over the old one; the signing key is unchanged, so it updates in place and keeps your
 rules. **Settings → Updates** opens the releases page for you.
 
@@ -69,7 +69,7 @@ Every official release publishes the **SHA-256 checksum** of the APK. Comparing 
 download against the published value proves the file is the **unmodified original** and was not
 tampered with.
 
-**v0.3.5 — `FindAnonymity-0.3.5.apk`:**
+**v0.3.5 — `ANONYM-0.3.5.apk`:**
 
 ```
 d51617f1f5a0203d46c744a220710b7c1c6eb13891fbf297f8175a3a68a17416
@@ -81,16 +81,16 @@ The authoritative value for each release is published in that release's notes.
 
 ```powershell
 # Windows (PowerShell)
-Get-FileHash .\FindAnonymity-0.3.5.apk -Algorithm SHA256
+Get-FileHash .\ANONYM-0.3.5.apk -Algorithm SHA256
 ```
 
 ```bash
 # macOS                                  # Linux
-shasum -a 256 FindAnonymity-0.3.5.apk    sha256sum FindAnonymity-0.3.5.apk
+shasum -a 256 ANONYM-0.3.5.apk    sha256sum ANONYM-0.3.5.apk
 ```
 
 The printed hash must match the value above (case-insensitive). If it does **not** match, do **not**
-install the file — it is not the genuine FA build. The APK is signed with the release key
+install the file — it is not the genuine ANONYM build. The APK is signed with the release key
 `d35bd3c4f93c781853bfe7ae1d55dc64b477dbf6929dba908d19589730dc442a`; Android will refuse any later
 update that is not signed with the same key.
 
@@ -104,7 +104,7 @@ Control **Wi-Fi**, **mobile data**, **airplane mode**, **Bluetooth** and **locat
 or set all of them at once. Each radio runs a repeating **cycle** (on 1 minute every 3 minutes, or
 any span from seconds to years) or a **clock schedule** — on and off times on the weekdays you pick,
 including windows that cross midnight such as 22:00 → 06:00. Always on, always off and unmanaged are
-there too, so FA only touches what you tell it to.
+there too, so ANONYM only touches what you tell it to.
 
 Rules are enforced against wall-clock time from a fixed anchor, so a delayed wake-up never
 compounds: the next switch happens when it was due, not when the last one finished.
@@ -116,9 +116,9 @@ posture, where the encryption keys are not in memory and the data is far harder 
 on its own, and the reason a stolen-but-unlocked phone can lock itself again without you touching
 it.
 
-**Forced reboot** is a per-rule option: normally the reboot is driven by FA's foreground service, so
-stopping FA from the notification cancels it — convenient for you, but a thief could do the same.
-With *Force reboot* on, it runs from a detached privileged daemon that survives FA being stopped or
+**Forced reboot** is a per-rule option: normally the reboot is driven by ANONYM's foreground service, so
+stopping ANONYM from the notification cancels it — convenient for you, but a thief could do the same.
+With *Force reboot* on, it runs from a detached privileged daemon that survives ANONYM being stopped or
 killed. Root re-arms it on every boot; under Shizuku it fires once, since Shizuku is not running that
 early.
 
@@ -127,10 +127,10 @@ early.
 An optional watcher notices rapid power-button presses — say five within three seconds — and
 instantly replaces your lock-screen password with a long random string you have backed up
 externally, then locks the device. Under coercion you press a button and lock yourself out; the
-phone can no longer be unlocked on demand. It keeps working even if FA's own process is killed, and
+phone can no longer be unlocked on demand. It keeps working even if ANONYM's own process is killed, and
 is restored after a reboot.
 
-Arming is deliberately hard to do by accident: two typed confirmations, and FA verifies your current
+Arming is deliberately hard to do by accident: two typed confirmations, and ANONYM verifies your current
 lock-screen credential first, so it refuses to arm into a state where the rotation would silently
 fail.
 
@@ -161,7 +161,7 @@ terminal interface.
 | Panic-lock | ✅ | ⚠️ experimental |
 
 Root enables everything and is the recommended backend for the panic-lock: the watcher runs as a
-detached root daemon and FA re-arms it after a reboot. Under Shizuku (paired via Wireless Debugging,
+detached root daemon and ANONYM re-arms it after a reboot. Under Shizuku (paired via Wireless Debugging,
 or root-mode Sui) the connectivity and reboot automation work fully, but the panic-lock is
 **experimental** — changing the lock-screen password from a shell-uid process is not dependable on
 every device, and protection ends at reboot with no auto re-arm. Test on a spare device first.
@@ -172,10 +172,10 @@ every device, and protection ends at reboot with no auto re-arm. Test on a spare
 
 - **No plaintext credentials at rest.** While the panic-lock is armed, the watcher holds its two
   secrets in memory only; the on-disk copies are shredded and unlinked the moment it starts.
-- **Restoring protection after a reboot.** A reboot — including FA's own scheduled one — ends the
-  watcher, so FA restores it at boot from Keystore-encrypted, device-bound, app-private copies of the
+- **Restoring protection after a reboot.** A reboot — including ANONYM's own scheduled one — ends the
+  watcher, so ANONYM restores it at boot from Keystore-encrypted, device-bound, app-private copies of the
   credentials, which are cleared on disarm. If they are missing or privileged access is unavailable,
-  FA does not touch your password: it disarms and tells you, rather than leaving you believing you
+  ANONYM does not touch your password: it disarms and tells you, rather than leaving you believing you
   are still protected.
 - **A stale credential cannot lock you out.** If a panic had already rotated your password, the
   stored credential no longer matches, so a later trigger simply does nothing until you reconfigure.
@@ -186,7 +186,7 @@ every device, and protection ends at reboot with no auto re-arm. Test on a spare
 - Backup and device-transfer extraction are disabled, so the stored credentials never leave the
   device through a system backup.
 - Some manufacturers restrict background apps beyond Android's own limits. If automation stops
-  unexpectedly, allow FA to autostart in your system settings.
+  unexpectedly, allow ANONYM to autostart in your system settings.
 
 ---
 
@@ -195,8 +195,8 @@ every device, and protection ends at reboot with no auto re-arm. Test on a spare
 Requires a JDK 17+ toolchain and the Android SDK (API 36).
 
 ```bash
-git clone https://github.com/eVersor-HN/FindAnonymity.git
-cd FindAnonymity
+git clone https://github.com/eVersor-HN/ANONYM.git
+cd ANONYM
 ./gradlew assembleDebug
 ```
 

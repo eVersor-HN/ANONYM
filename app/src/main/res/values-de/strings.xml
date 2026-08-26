@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- Allgemein -->
     <string name="common_save">Speichern</string>
@@ -49,7 +49,7 @@
     <string name="backend_shizuku_only">Nur Shizuku</string>
 
     <!-- Startbildschirm -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">Automatisierung</string>
     <string name="home_automation_running">läuft</string>
     <string name="home_automation_stopped">gestoppt</string>
@@ -105,8 +105,8 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="notification_unmanaged">%1$s: nicht verwaltet</string>
     <string name="notification_toggle_line">%1$s: %2$s · nächste Änderung %3$s</string>
     <string name="notification_reboot_line">Neustart: %1$s</string>
-    <string name="notification_channel_name">FA-Automatisierungsstatus</string>
-    <string name="notification_title">FA — Automatisierung aktiv</string>
+    <string name="notification_channel_name">ANONYM-Automatisierungsstatus</string>
+    <string name="notification_title">ANONYM — Automatisierung aktiv</string>
 
     <!-- Regel-Editor -->
     <string name="rule_editor_enabled">Aktiviert</string>
@@ -122,7 +122,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="rule_editor_bulk_note">Wendet eine Einstellung gleichzeitig auf Wi-Fi, mobile Daten, Bluetooth und Standort an. Der Flugmodus erhält automatisch das Spiegelbild — AN (Funkstille) genau dann, wenn die anderen Funkmodule AUS sind — damit alle fünf Regeln zusammenpassen.</string>
     <string name="rule_editor_bulk_apply">Auf alle anwenden</string>
     <string name="rule_editor_force_title">Neustart erzwingen</string>
-    <string name="rule_editor_force_note">Läuft als eigenständiger Daemon, der auch dann auslöst, wenn FA über die Benachrichtigung beendet oder gekillt wird — ein Dieb kann den Schutz-Neustart so nicht abbrechen. Benötigt Root oder Shizuku; Root schaltet ihn nach jedem Start erneut scharf.</string>
+    <string name="rule_editor_force_note">Läuft als eigenständiger Daemon, der auch dann auslöst, wenn ANONYM über die Benachrichtigung beendet oder gekillt wird — ein Dieb kann den Schutz-Neustart so nicht abbrechen. Benötigt Root oder Shizuku; Root schaltet ihn nach jedem Start erneut scharf.</string>
 
     <!-- Berechtigungen / Einrichtung -->
     <string name="permissions_title">Einrichtung</string>
@@ -138,10 +138,10 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="permissions_shizuku_instructions">1. Shizuku-App installieren  2. Entwickleroptionen → Drahtlos-Debugging aktivieren  3. In Shizuku koppeln &amp; starten  4. Hier die Berechtigung erteilen. Ohne Root übersteht die Kopplung einen Neustart nicht immer automatisch — aktiviere für die beste Zuverlässigkeit Shizukus eigene Autostart-Option.</string>
     <string name="permissions_shizuku_grant">Berechtigung erteilen</string>
     <string name="permissions_battery_title">Akku-Optimierung</string>
-    <string name="permissions_battery_body">Für einen zuverlässigen Langzeitbetrieb im Hintergrund sollte FA von der Akku-Optimierung ausgenommen werden.</string>
+    <string name="permissions_battery_body">Für einen zuverlässigen Langzeitbetrieb im Hintergrund sollte ANONYM von der Akku-Optimierung ausgenommen werden.</string>
     <string name="permissions_battery_button">Ausnahme anfordern</string>
     <string name="permissions_oem_title">Herstellerbeschränkungen im Hintergrund</string>
-    <string name="permissions_oem_body">Manche Hersteller (Xiaomi, Huawei, Oppo, …) beenden Hintergrund-Apps selbst mit Ausnahme von der Akku-Optimierung. Suche in den Systemeinstellungen nach \"Autostart\" oder \"App-Start verwalten\" und erlaube FA dort, im Hintergrund zu laufen.</string>
+    <string name="permissions_oem_body">Manche Hersteller (Xiaomi, Huawei, Oppo, …) beenden Hintergrund-Apps selbst mit Ausnahme von der Akku-Optimierung. Suche in den Systemeinstellungen nach \"Autostart\" oder \"App-Start verwalten\" und erlaube ANONYM dort, im Hintergrund zu laufen.</string>
 
     <!-- Einstellungen -->
     <string name="settings_title">Einstellungen</string>
@@ -152,10 +152,10 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="settings_license">Lizenz</string>
     <string name="settings_help_faq">Hilfe &amp; FAQ</string>
     <string name="settings_onboarding_replay">Einführung erneut anzeigen</string>
-    <string name="settings_no_internet_note">FA fordert niemals Internetzugriff an — alles läuft vollständig offline, auf dem Gerät.</string>
+    <string name="settings_no_internet_note">ANONYM fordert niemals Internetzugriff an — alles läuft vollständig offline, auf dem Gerät.</string>
     <string name="settings_permissions">Berechtigungen &amp; Einrichtung</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">FA hat kein eingebautes Auto-Update. Aktualisiere über F-Droid oder lade die neueste signierte APK von GitHub und installiere sie über diese (gleiche Signatur).</string>
+    <string name="settings_update_hint">ANONYM hat kein eingebautes Auto-Update. Aktualisiere über F-Droid oder lade die neueste signierte APK von GitHub und installiere sie über diese (gleiche Signatur).</string>
     <string name="settings_check_updates">Neueste Version holen (GitHub)</string>
     <string name="settings_about_author">Von eVersor-HN</string>
     <string name="settings_github">GitHub / Quellcode</string>
@@ -165,8 +165,8 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_step1_body">Gerootet reicht. Kein Root? Installiere die kostenlose Shizuku-App.</string>
     <string name="faq_step2_title">2 · Shizuku starten</string>
     <string name="faq_step2_body">Shizuku starten (Android 11+: Wireless Debugging, sonst ADB). Muss „läuft“ zeigen.</string>
-    <string name="faq_step3_title">3 · FA verbinden</string>
-    <string name="faq_step3_body">In FA auf der Backend-Karte „Mit Shizuku verbinden“ tippen und erlauben.</string>
+    <string name="faq_step3_title">3 · ANONYM verbinden</string>
+    <string name="faq_step3_body">In ANONYM auf der Backend-Karte „Mit Shizuku verbinden“ tippen und erlauben.</string>
     <string name="faq_step4_title">4 · Regel anlegen</string>
     <string name="faq_step4_body">Regel tippen → Cycle → An-Dauer + Zykluslänge → Speichern.</string>
     <string name="faq_step5_title">5 · Automatisierung einschalten</string>
@@ -175,12 +175,12 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_step6_body">Root empfohlen: ändert bei schnellen Power-Tasten-Drücken dein Sperrbildschirm-Passwort.</string>
 
     <!-- Einführung -->
-    <string name="onboarding_step1_title">Was FA macht</string>
-    <string name="onboarding_step1_body">Nach einem von dir festgelegten Zeitplan — von Sekunden bis Jahren — schaltet FA Wi-Fi, mobile Daten, Flugmodus, Bluetooth und Standort punktuell aus und wieder ein, damit dein Handy keine lückenlose, durchgehende Spur deines Aufenthaltsorts hinterlässt. Nur in den Intervallen, die du wählst, wann immer du willst. Das spart auch Akku und kann das Gerät zeitgesteuert neu starten. Alles läuft lokal; FA verbindet sich nie mit dem Internet.</string>
+    <string name="onboarding_step1_title">Was ANONYM macht</string>
+    <string name="onboarding_step1_body">Nach einem von dir festgelegten Zeitplan — von Sekunden bis Jahren — schaltet ANONYM Wi-Fi, mobile Daten, Flugmodus, Bluetooth und Standort punktuell aus und wieder ein, damit dein Handy keine lückenlose, durchgehende Spur deines Aufenthaltsorts hinterlässt. Nur in den Intervallen, die du wählst, wann immer du willst. Das spart auch Akku und kann das Gerät zeitgesteuert neu starten. Alles läuft lokal; ANONYM verbindet sich nie mit dem Internet.</string>
     <string name="onboarding_step2_title">Warum privilegierter Zugriff nötig ist</string>
-    <string name="onboarding_step2_body">Seit Android 10 können Apps Wi-Fi oder mobile Daten nicht mehr direkt umschalten, und auch ein Neustart benötigt erweiterte Rechte. FA braucht entweder Shizuku (kein Root, einmalig über Drahtlos-Debugging gekoppelt) oder Root-Zugriff, um diese Systembefehle auszuführen.</string>
+    <string name="onboarding_step2_body">Seit Android 10 können Apps Wi-Fi oder mobile Daten nicht mehr direkt umschalten, und auch ein Neustart benötigt erweiterte Rechte. ANONYM braucht entweder Shizuku (kein Root, einmalig über Drahtlos-Debugging gekoppelt) oder Root-Zugriff, um diese Systembefehle auszuführen.</string>
     <string name="onboarding_step3_title">Shizuku oder Root einrichten</string>
-    <string name="onboarding_step3_body">Öffne die Einrichtung über das Banner auf dem Startbildschirm. Shizuku benötigt kein Root — nur eine einmalige Kopplung über Entwickleroptionen → Drahtlos-Debugging. Ist dein Gerät gerootet, erkennt und nutzt FA es automatisch.</string>
+    <string name="onboarding_step3_body">Öffne die Einrichtung über das Banner auf dem Startbildschirm. Shizuku benötigt kein Root — nur eine einmalige Kopplung über Entwickleroptionen → Drahtlos-Debugging. Ist dein Gerät gerootet, erkennt und nutzt ANONYM es automatisch.</string>
     <string name="onboarding_step4_title">Eine Regel erstellen</string>
     <string name="onboarding_step4_body">Tippe auf dem Startbildschirm auf eine beliebige Regel (Wi-Fi, mobile Daten, Flugmodus, Bluetooth, Standort oder Neustart), um sie zu konfigurieren: Wähle einen Modus, lege fest, wie oft sie wechseln und wie lange sie an bleiben soll, und aktiviere dann den Hauptschalter, um zu starten.</string>
     <string name="onboarding_step5_title">Die Panik-Sperre</string>
@@ -192,7 +192,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
 
     <!-- FAQ -->
     <string name="faq_title">Hilfe &amp; FAQ</string>
-    <string name="faq_q1">Was macht FA eigentlich?</string>
+    <string name="faq_q1">Was macht ANONYM eigentlich?</string>
     <string name="faq_a1">Nach einem von dir festgelegten Zeitplan unterbricht es punktuell deine Verbindung (Wi-Fi, mobile Daten, Flugmodus, Bluetooth, Standort) und stellt sie wieder her — damit du nicht durchgehend ohne Pause verfolgbar bist und Akku sparst. Es kann das Gerät auch regelmäßig neu starten. Vollständig offline, kein Konto, kein Tracking.</string>
     <string name="faq_q2">Warum braucht es Root oder Shizuku?</string>
     <string name="faq_a2">Android blockiert seit Android 10 normale Apps daran, Wi-Fi/mobile Daten umzuschalten, und ein Geräteneustart erfordert immer erweiterte Rechte. Root oder Shizuku (eine Root-freie, ADB-basierte Berechtigungsbrücke) sind die einzigen Möglichkeiten, diese Systembefehle auszuführen.</string>
@@ -200,17 +200,17 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="faq_a3">Root gewährt vollen Systemzugriff über eine Root-Manager-App (z. B. Magisk). Shizuku benötigt kein Root — du koppelst es einmal über Entwickleroptionen → Drahtlos-Debugging —, aber die Kopplung muss auf manchen Geräten nach einem Neustart eventuell manuell neu gestartet werden, sofern du nicht Shizukus eigene Autostart-Option aktivierst.</string>
     <string name="faq_q4">Übersteht die Automatisierung einen Neustart?</string>
     <string name="faq_a4">Ja, solange der Hauptschalter aktiviert bleibt. Mit Root geschieht dies vollautomatisch. Nur mit Shizuku musst du die Shizuku-App nach einem Neustart eventuell erneut öffnen, sofern die Autostart-Option nicht aktiviert ist.</string>
-    <string name="faq_q5">Nutzt FA das Internet?</string>
-    <string name="faq_a5">Nein. FA hat überhaupt keine Internetberechtigung — alles läuft lokal auf deinem Gerät.</string>
+    <string name="faq_q5">Nutzt ANONYM das Internet?</string>
+    <string name="faq_a5">Nein. ANONYM hat überhaupt keine Internetberechtigung — alles läuft lokal auf deinem Gerät.</string>
     <string name="faq_q6">Was passiert bei Monaten/Jahren als Einheit?</string>
     <string name="faq_a6">Sie werden zur Vereinfachung als feste Dauer von 30 bzw. 365 Tagen angenähert, nicht als exakte Kalendermonate/-jahre.</string>
     <string name="faq_q7">Ist die Panik-Sperre sicher?</string>
     <string name="faq_a7">Sie birgt ein reales Risiko, dich bei einem Fehler dauerhaft von deinem Gerät auszusperren. Lies die Warnhinweise auf dem Einrichtungsbildschirm sorgfältig und teste sie auf einem Ersatzgerät, bevor du sie jemals auf deinem täglichen Telefon aktivierst.</string>
     <string name="faq_q8">Warum beendet mein Hersteller ständig den Hintergrunddienst?</string>
-    <string name="faq_a8">Manche Hersteller (Xiaomi, Huawei, Oppo usw.) schränken Hintergrund-Apps über Androids eigene Akku-Optimierung hinaus ein. Suche nach einer Einstellung namens \"Autostart\" oder \"App-Start verwalten\" und erlaube sie dort für FA.</string>
-    <string name="faq_q9">Ist FA quelloffen?</string>
+    <string name="faq_a8">Manche Hersteller (Xiaomi, Huawei, Oppo usw.) schränken Hintergrund-Apps über Androids eigene Akku-Optimierung hinaus ein. Suche nach einer Einstellung namens \"Autostart\" oder \"App-Start verwalten\" und erlaube sie dort für ANONYM.</string>
+    <string name="faq_q9">Ist ANONYM quelloffen?</string>
     <string name="faq_a9">Ja, lizenziert unter der GPLv3. Der Link zum Quellcode befindet sich in den Einstellungen.</string>
-    <string name="faq_q10">Sammelt FA irgendwelche Daten?</string>
+    <string name="faq_q10">Sammelt ANONYM irgendwelche Daten?</string>
     <string name="faq_a10">Keine Telemetrie, keine Analysen, keine Konten — die App hat überhaupt keine Netzwerkberechtigung.</string>
 
     <!-- Notfallfunktion -->
@@ -242,9 +242,9 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="panic_confirm_code_body">Letzter Schritt. Danach ist der Panic-Lock scharf und schnelles Drücken der Ein-/Aus-Taste ändert dein Sperrbildschirm-Passwort. Tippe die unten angezeigten sechs Ziffern ein, um zu bestätigen.</string>
     <string name="countdown_with_days">%1$dd %2$s</string>
     <string name="notification_no_timed_changes">Keine zeitgesteuerten Änderungen geplant</string>
-    <string name="notification_channel_alerts">FA-Warnungen</string>
+    <string name="notification_channel_alerts">ANONYM-Warnungen</string>
     <string name="notification_panic_rearm_failed_title">Panik-Sperre NICHT wieder scharf</string>
-    <string name="notification_panic_rearm_failed_body">Die Panik-Sperre konnte nach dem Neustart nicht wieder gestartet werden und wurde entschärft. Öffne FA, um sie erneut scharfzuschalten.</string>
+    <string name="notification_panic_rearm_failed_body">Die Panik-Sperre konnte nach dem Neustart nicht wieder gestartet werden und wurde entschärft. Öffne ANONYM, um sie erneut scharfzuschalten.</string>
     <string name="panic_copy_password">Passwort kopieren</string>
     <string name="panic_copied">In die Zwischenablage kopiert</string>
     <string name="panic_daemon_running">Wächter-Daemon läuft</string>

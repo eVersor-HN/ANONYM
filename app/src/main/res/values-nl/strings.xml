@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- Common -->
     <string name="common_save">Opslaan</string>
@@ -33,7 +33,7 @@
     <string name="backend_shizuku_only">Alleen Shizuku</string>
 
     <!-- Home screen -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">Automatisering</string>
     <string name="home_automation_running">actief</string>
     <string name="home_automation_stopped">gestopt</string>
@@ -56,8 +56,8 @@
     <string name="notification_unmanaged">%1$s: onbeheerd</string>
     <string name="notification_toggle_line">%1$s: %2$s · volgende wijziging %3$s</string>
     <string name="notification_reboot_line">Herstart: %1$s</string>
-    <string name="notification_channel_name">FA-automatiseringsstatus</string>
-    <string name="notification_title">FA — automatisering actief</string>
+    <string name="notification_channel_name">ANONYM-automatiseringsstatus</string>
+    <string name="notification_title">ANONYM — automatisering actief</string>
 
     <!-- Rule editor -->
     <string name="rule_editor_enabled">Ingeschakeld</string>
@@ -83,10 +83,10 @@
     <string name="permissions_shizuku_instructions">1. Installeer de Shizuku-app  2. Ontwikkelaarsopties → schakel Draadloos debuggen in  3. Koppel en start in Shizuku  4. Verleen hier toestemming. Zonder root overleeft de koppeling een herstart niet altijd automatisch — schakel Shizuku\'s eigen autostart-optie in voor de beste betrouwbaarheid.</string>
     <string name="permissions_shizuku_grant">Toestemming verlenen</string>
     <string name="permissions_battery_title">Batterijoptimalisatie</string>
-    <string name="permissions_battery_body">Voor betrouwbare langdurige achtergrondwerking moet FA worden uitgesloten van batterijoptimalisatie.</string>
+    <string name="permissions_battery_body">Voor betrouwbare langdurige achtergrondwerking moet ANONYM worden uitgesloten van batterijoptimalisatie.</string>
     <string name="permissions_battery_button">Vrijstelling aanvragen</string>
     <string name="permissions_oem_title">Achtergrondbeperkingen van de fabrikant</string>
-    <string name="permissions_oem_body">Sommige fabrikanten (Xiaomi, Huawei, Oppo, …) sluiten achtergrond-apps af, zelfs met de vrijstelling voor batterijoptimalisatie. Zoek naar \"Automatisch starten\" of \"App-opstart beheren\" in de systeeminstellingen en sta toe dat FA daar op de achtergrond blijft draaien.</string>
+    <string name="permissions_oem_body">Sommige fabrikanten (Xiaomi, Huawei, Oppo, …) sluiten achtergrond-apps af, zelfs met de vrijstelling voor batterijoptimalisatie. Zoek naar \"Automatisch starten\" of \"App-opstart beheren\" in de systeeminstellingen en sta toe dat ANONYM daar op de achtergrond blijft draaien.</string>
 
     <!-- Settings -->
     <string name="settings_title">Instellingen</string>
@@ -97,15 +97,15 @@
     <string name="settings_license">Licentie</string>
     <string name="settings_help_faq">Help &amp; FAQ</string>
     <string name="settings_onboarding_replay">Introductie opnieuw tonen</string>
-    <string name="settings_no_internet_note">FA vraagt nooit internettoegang aan — alles werkt volledig offline, op het apparaat zelf.</string>
+    <string name="settings_no_internet_note">ANONYM vraagt nooit internettoegang aan — alles werkt volledig offline, op het apparaat zelf.</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_step1_title">Wat FA doet</string>
-    <string name="onboarding_step1_body">FA schakelt Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth en locatie in en uit volgens een schema dat je zelf instelt — van seconden tot jaren — en kan je apparaat op een interval herstarten. Alles gebeurt lokaal; FA maakt nooit verbinding met internet.</string>
+    <string name="onboarding_step1_title">Wat ANONYM doet</string>
+    <string name="onboarding_step1_body">ANONYM schakelt Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth en locatie in en uit volgens een schema dat je zelf instelt — van seconden tot jaren — en kan je apparaat op een interval herstarten. Alles gebeurt lokaal; ANONYM maakt nooit verbinding met internet.</string>
     <string name="onboarding_step2_title">Waarom bevoorrechte toegang nodig is</string>
-    <string name="onboarding_step2_body">Sinds Android 10 kunnen apps Wi-Fi of mobiele data niet meer rechtstreeks schakelen, en ook herstarten vereist verhoogde toegang. FA heeft ofwel Shizuku (geen root, eenmalig gekoppeld via Draadloos debuggen) ofwel roottoegang nodig om deze systeemopdrachten uit te voeren.</string>
+    <string name="onboarding_step2_body">Sinds Android 10 kunnen apps Wi-Fi of mobiele data niet meer rechtstreeks schakelen, en ook herstarten vereist verhoogde toegang. ANONYM heeft ofwel Shizuku (geen root, eenmalig gekoppeld via Draadloos debuggen) ofwel roottoegang nodig om deze systeemopdrachten uit te voeren.</string>
     <string name="onboarding_step3_title">Shizuku of root instellen</string>
-    <string name="onboarding_step3_body">Open Instellen via de banner op het startscherm. Shizuku heeft geen root nodig — alleen een eenmalige koppeling via Ontwikkelaarsopties → Draadloos debuggen. Als je apparaat geroot is, detecteert FA dit en gebruikt het automatisch.</string>
+    <string name="onboarding_step3_body">Open Instellen via de banner op het startscherm. Shizuku heeft geen root nodig — alleen een eenmalige koppeling via Ontwikkelaarsopties → Draadloos debuggen. Als je apparaat geroot is, detecteert ANONYM dit en gebruikt het automatisch.</string>
     <string name="onboarding_step4_title">Een regel maken</string>
     <string name="onboarding_step4_body">Tik op een regel op het startscherm (Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth, locatie of herstart) om deze te configureren: kies een modus, stel in hoe vaak deze moet wisselen en hoe lang hij aan blijft, en zet dan de hoofdschakelaar aan om te starten.</string>
     <string name="onboarding_step5_title">De paniekvergrendeling</string>
@@ -117,7 +117,7 @@
 
     <!-- FAQ -->
     <string name="faq_title">Help &amp; FAQ</string>
-    <string name="faq_q1">Wat doet FA precies?</string>
+    <string name="faq_q1">Wat doet ANONYM precies?</string>
     <string name="faq_a1">Het schakelt automatisch Wi-Fi, mobiele data, vliegtuigmodus, Bluetooth en locatie in/uit volgens een schema dat je instelt, en kan je apparaat periodiek herstarten. Volledig offline, geen account, geen tracking.</string>
     <string name="faq_q2">Waarom is Root of Shizuku nodig?</string>
     <string name="faq_a2">Android blokkeert al sinds versie 10 dat gewone apps Wi-Fi/mobiele data schakelen, en het herstarten van het apparaat vereist altijd verhoogde toegang. Root of Shizuku (een rootloze, op ADB gebaseerde toestemmingsbrug) zijn de enige manieren om deze systeemopdrachten uit te voeren.</string>
@@ -125,17 +125,17 @@
     <string name="faq_a3">Root geeft volledige systeemtoegang via een rootbeheer-app (bijv. Magisk). Shizuku heeft geen root nodig — je koppelt het eenmalig via Ontwikkelaarsopties → Draadloos debuggen — maar op sommige apparaten moet de koppeling na een herstart mogelijk handmatig opnieuw worden gestart, tenzij je Shizuku\'s eigen autostart-optie inschakelt.</string>
     <string name="faq_q4">Overleeft de automatisering een herstart?</string>
     <string name="faq_a4">Ja, zolang je de hoofdschakelaar aan laat staan. Met root gebeurt dit volledig automatisch. Met alleen Shizuku moet je mogelijk de Shizuku-app opnieuw openen na een herstart, tenzij de autostart-optie is ingeschakeld.</string>
-    <string name="faq_q5">Gebruikt FA het internet?</string>
-    <string name="faq_a5">Nee. FA heeft helemaal geen internettoestemming — alles werkt lokaal op je apparaat.</string>
+    <string name="faq_q5">Gebruikt ANONYM het internet?</string>
+    <string name="faq_a5">Nee. ANONYM heeft helemaal geen internettoestemming — alles werkt lokaal op je apparaat.</string>
     <string name="faq_q6">Wat gebeurt er met Maanden/Jaren als eenheid?</string>
     <string name="faq_a6">Voor de eenvoud worden deze benaderd als een vaste duur van 30 of 365 dagen, niet als exacte kalendermaanden/-jaren.</string>
     <string name="faq_q7">Is de paniekvergrendeling veilig?</string>
     <string name="faq_a7">Er is een reëel risico dat je permanent buitengesloten raakt van je apparaat als er iets misgaat. Lees de waarschuwingen op het instellingenscherm zorgvuldig door en test de functie op een reserveapparaat voordat je hem activeert op je dagelijkse telefoon.</string>
     <string name="faq_q8">Waarom blijft mijn fabrikant de achtergrondservice afsluiten?</string>
-    <string name="faq_a8">Sommige fabrikanten (Xiaomi, Huawei, Oppo enz.) beperken achtergrond-apps verder dan Android\'s eigen batterijoptimalisatie. Zoek naar een instelling als \"Automatisch starten\" of \"App-opstart beheren\" en sta FA daar toe.</string>
-    <string name="faq_q9">Is FA open source?</string>
+    <string name="faq_a8">Sommige fabrikanten (Xiaomi, Huawei, Oppo enz.) beperken achtergrond-apps verder dan Android\'s eigen batterijoptimalisatie. Zoek naar een instelling als \"Automatisch starten\" of \"App-opstart beheren\" en sta ANONYM daar toe.</string>
+    <string name="faq_q9">Is ANONYM open source?</string>
     <string name="faq_a9">Ja, onder de GPLv3-licentie. De link naar de broncode staat in Instellingen.</string>
-    <string name="faq_q10">Verzamelt FA gegevens?</string>
+    <string name="faq_q10">Verzamelt ANONYM gegevens?</string>
     <string name="faq_a10">Geen telemetrie, geen analytics, geen accounts — de app heeft helemaal geen netwerktoestemming.</string>
 
     <!-- Panic feature -->
@@ -156,9 +156,9 @@
     <string name="panic_no_power_device">Invoerapparaat voor de aan/uit-knop niet gevonden — dit apparaat wordt mogelijk niet ondersteund.</string>
     <string name="countdown_with_days">%1$dd %2$s</string>
     <string name="notification_no_timed_changes">Geen geplande wijzigingen</string>
-    <string name="notification_channel_alerts">FA-waarschuwingen</string>
+    <string name="notification_channel_alerts">ANONYM-waarschuwingen</string>
     <string name="notification_panic_rearm_failed_title">Paniekvergrendeling NIET opnieuw ingeschakeld</string>
-    <string name="notification_panic_rearm_failed_body">De paniekvergrendeling kon na de herstart niet opnieuw worden gestart en is uitgeschakeld. Open FA om deze opnieuw in te schakelen.</string>
+    <string name="notification_panic_rearm_failed_body">De paniekvergrendeling kon na de herstart niet opnieuw worden gestart en is uitgeschakeld. Open ANONYM om deze opnieuw in te schakelen.</string>
     <string name="panic_copy_password">Wachtwoord kopiëren</string>
     <string name="panic_copied">Gekopieerd naar klembord</string>
     <string name="panic_daemon_running">Bewakingsdaemon actief</string>
@@ -220,11 +220,11 @@ Geen enkele app kan nul uitzendingen garanderen: dit wordt in software afgedwong
     <string name="rule_editor_bulk_note">Hiermee pas je één instelling tegelijk toe op Wi-Fi, mobiele data, Bluetooth en locatie. De vliegtuigmodus krijgt automatisch het spiegelbeeld — AAN (stil) precies wanneer de andere radio\'s UIT zijn — zodat alle vijf regels met elkaar overeenkomen.</string>
     <string name="rule_editor_bulk_apply">Toepassen op alle radio\'s</string>
     <string name="rule_editor_force_title">Herstart forceren</string>
-    <string name="rule_editor_force_note">Draait als een losgekoppelde daemon die ook afgaat als FA via de notificatie wordt gestopt of wordt afgesloten — zo kan een dief de beschermende herstart niet annuleren. Vereist root of Shizuku; met root wordt hij bovendien na elke start opnieuw geactiveerd.</string>
+    <string name="rule_editor_force_note">Draait als een losgekoppelde daemon die ook afgaat als ANONYM via de notificatie wordt gestopt of wordt afgesloten — zo kan een dief de beschermende herstart niet annuleren. Vereist root of Shizuku; met root wordt hij bovendien na elke start opnieuw geactiveerd.</string>
     <string name="permissions_granted">✓ Verleend</string>
     <string name="settings_permissions">Toestemmingen &amp; instellen</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">FA heeft geen ingebouwde automatische update. Werk bij via F-Droid, of download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
+    <string name="settings_update_hint">ANONYM heeft geen ingebouwde automatische update. Werk bij via F-Droid, of download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
     <string name="settings_check_updates">Nieuwste versie ophalen (GitHub)</string>
     <string name="settings_about_author">Gemaakt door eVersor-HN</string>
     <string name="settings_github">GitHub / broncode</string>
@@ -234,8 +234,8 @@ Geen enkele app kan nul uitzendingen garanderen: dit wordt in software afgedwong
     <string name="faq_step1_body">Een geroot toestel werkt. Geen root? Installeer de gratis Shizuku-app.</string>
     <string name="faq_step2_title">2 · Start Shizuku</string>
     <string name="faq_step2_body">Start Shizuku (Android 11+: Draadloos debuggen, anders ADB). Het moet aangeven dat het draait.</string>
-    <string name="faq_step3_title">3 · FA verbinden</string>
-    <string name="faq_step3_body">Tik in FA op de Backend-kaart op Shizuku verbinden en sta het toe.</string>
+    <string name="faq_step3_title">3 · ANONYM verbinden</string>
+    <string name="faq_step3_body">Tik in ANONYM op de Backend-kaart op Shizuku verbinden en sta het toe.</string>
     <string name="faq_step4_title">4 · Maak een regel</string>
     <string name="faq_step4_body">Tik op een regel → Cyclus → stel de aan-tijd en de cycluslengte in → Opslaan.</string>
     <string name="faq_step5_title">5 · Zet Automatisering aan</string>

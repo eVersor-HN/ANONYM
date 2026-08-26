@@ -1,8 +1,8 @@
-FA is a scheduler for your phone's radios. On intervals you define, it switches Wi-Fi, mobile data, airplane mode, Bluetooth and location off and back on again, so your device stops emitting a gap-free, always-on record of where you are.
+ANONYM is a scheduler for your phone's radios. On intervals you define, it switches Wi-Fi, mobile data, airplane mode, Bluetooth and location off and back on again, so your device stops emitting a gap-free, always-on record of where you are.
 
 It is deliberately selective and punctual: you choose when and how often the gaps happen. Dropping the radios also saves a noticeable amount of battery.
 
-Everything runs locally. FA has no internet permission at all — no account, no telemetry, no network access of any kind.
+Everything runs locally. ANONYM has no internet permission at all — no account, no telemetry, no network access of any kind.
 
 <b>Features</b>
 
@@ -15,7 +15,7 @@ Everything runs locally. FA has no internet permission at all — no account, no
 
 <b>Requirements</b>
 
-FA needs a privileged backend to change system settings, because Android does not let ordinary apps toggle these:
+ANONYM needs a privileged backend to change system settings, because Android does not let ordinary apps toggle these:
 
 * Root (Magisk / KernelSU) enables everything and is the recommended backend for the panic-lock.
 * Shizuku (no root needed, paired once via Wireless Debugging) enables the connectivity and reboot automation.

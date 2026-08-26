@@ -15,5 +15,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FA"
+rootProject.name = "ANONYM"
 include(":app")

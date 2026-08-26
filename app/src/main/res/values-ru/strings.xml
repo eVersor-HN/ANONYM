@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- Common -->
     <string name="common_save">Сохранить</string>
@@ -33,7 +33,7 @@
     <string name="backend_shizuku_only">Только Shizuku</string>
 
     <!-- Home screen -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">Автоматизация</string>
     <string name="home_automation_running">работает</string>
     <string name="home_automation_stopped">остановлена</string>
@@ -56,8 +56,8 @@
     <string name="notification_unmanaged">%1$s: не управляется</string>
     <string name="notification_toggle_line">%1$s: %2$s · следующее изменение %3$s</string>
     <string name="notification_reboot_line">Перезагрузка: %1$s</string>
-    <string name="notification_channel_name">Статус автоматизации FA</string>
-    <string name="notification_title">FA — автоматизация активна</string>
+    <string name="notification_channel_name">Статус автоматизации ANONYM</string>
+    <string name="notification_title">ANONYM — автоматизация активна</string>
 
     <!-- Rule editor -->
     <string name="rule_editor_enabled">Включено</string>
@@ -83,10 +83,10 @@
     <string name="permissions_shizuku_instructions">1. Установите приложение Shizuku  2. Параметры разработчика → включите отладку по Wi-Fi  3. Выполните сопряжение и запустите в Shizuku  4. Предоставьте разрешение здесь. Без root сопряжение не всегда сохраняется автоматически после перезагрузки — для надёжности включите собственную функцию автозапуска Shizuku.</string>
     <string name="permissions_shizuku_grant">Предоставить разрешение</string>
     <string name="permissions_battery_title">Оптимизация батареи</string>
-    <string name="permissions_battery_body">Для надёжной длительной работы в фоновом режиме FA следует исключить из оптимизации батареи.</string>
+    <string name="permissions_battery_body">Для надёжной длительной работы в фоновом режиме ANONYM следует исключить из оптимизации батареи.</string>
     <string name="permissions_battery_button">Запросить исключение</string>
     <string name="permissions_oem_title">Ограничения фона от производителя</string>
-    <string name="permissions_oem_body">Некоторые производители (Xiaomi, Huawei, Oppo и др.) закрывают фоновые приложения даже при отключённой оптимизации батареи. Найдите пункт \"Автозапуск\" или \"Управление запуском приложений\" в системных настройках и разрешите FA работать в фоне.</string>
+    <string name="permissions_oem_body">Некоторые производители (Xiaomi, Huawei, Oppo и др.) закрывают фоновые приложения даже при отключённой оптимизации батареи. Найдите пункт \"Автозапуск\" или \"Управление запуском приложений\" в системных настройках и разрешите ANONYM работать в фоне.</string>
 
     <!-- Settings -->
     <string name="settings_title">Настройки</string>
@@ -97,15 +97,15 @@
     <string name="settings_license">Лицензия</string>
     <string name="settings_help_faq">Справка и FAQ</string>
     <string name="settings_onboarding_replay">Показать вступление снова</string>
-    <string name="settings_no_internet_note">FA никогда не запрашивает доступ к интернету — всё работает полностью автономно, на устройстве.</string>
+    <string name="settings_no_internet_note">ANONYM никогда не запрашивает доступ к интернету — всё работает полностью автономно, на устройстве.</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_step1_title">Что делает FA</string>
-    <string name="onboarding_step1_body">FA включает и выключает Wi-Fi, мобильные данные, режим полёта, Bluetooth и геолокацию по заданному вами расписанию — от секунд до лет — и может перезагружать устройство с определённым интервалом. Всё выполняется локально; FA никогда не подключается к интернету.</string>
+    <string name="onboarding_step1_title">Что делает ANONYM</string>
+    <string name="onboarding_step1_body">ANONYM включает и выключает Wi-Fi, мобильные данные, режим полёта, Bluetooth и геолокацию по заданному вами расписанию — от секунд до лет — и может перезагружать устройство с определённым интервалом. Всё выполняется локально; ANONYM никогда не подключается к интернету.</string>
     <string name="onboarding_step2_title">Зачем нужен привилегированный доступ</string>
-    <string name="onboarding_step2_body">Начиная с Android 10 приложения больше не могут напрямую переключать Wi-Fi или мобильные данные, а для перезагрузки также требуется повышенный доступ. FA нужен либо Shizuku (без root, сопряжение выполняется один раз через отладку по Wi-Fi), либо root-доступ для выполнения этих системных команд.</string>
+    <string name="onboarding_step2_body">Начиная с Android 10 приложения больше не могут напрямую переключать Wi-Fi или мобильные данные, а для перезагрузки также требуется повышенный доступ. ANONYM нужен либо Shizuku (без root, сопряжение выполняется один раз через отладку по Wi-Fi), либо root-доступ для выполнения этих системных команд.</string>
     <string name="onboarding_step3_title">Настройка Shizuku или Root</string>
-    <string name="onboarding_step3_body">Откройте «Настройку» через баннер на главном экране. Shizuku не требует root — нужно лишь один раз выполнить сопряжение через Параметры разработчика → Отладка по Wi-Fi. Если устройство рутировано, FA обнаружит и будет использовать root автоматически.</string>
+    <string name="onboarding_step3_body">Откройте «Настройку» через баннер на главном экране. Shizuku не требует root — нужно лишь один раз выполнить сопряжение через Параметры разработчика → Отладка по Wi-Fi. Если устройство рутировано, ANONYM обнаружит и будет использовать root автоматически.</string>
     <string name="onboarding_step4_title">Создание правила</string>
     <string name="onboarding_step4_body">Нажмите на любое правило на главном экране (Wi-Fi, мобильные данные, режим полёта, Bluetooth, геолокация или перезагрузка), чтобы настроить его: выберите режим, задайте частоту цикла и длительность включённого состояния, затем включите главный переключатель, чтобы запустить.</string>
     <string name="onboarding_step5_title">Экстренная блокировка</string>
@@ -117,7 +117,7 @@
 
     <!-- FAQ -->
     <string name="faq_title">Справка и FAQ</string>
-    <string name="faq_q1">Что именно делает FA?</string>
+    <string name="faq_q1">Что именно делает ANONYM?</string>
     <string name="faq_a1">Приложение автоматически включает и выключает Wi-Fi, мобильные данные, режим полёта, Bluetooth и геолокацию по заданному вами расписанию, а также может периодически перезагружать устройство. Полностью автономно, без аккаунта, без слежки.</string>
     <string name="faq_q2">Зачем нужен Root или Shizuku?</string>
     <string name="faq_a2">Начиная с Android 10 система блокирует обычным приложениям переключение Wi-Fi/мобильных данных, а перезагрузка устройства всегда требует повышенного доступа. Root или Shizuku (мост разрешений на базе ADB, не требующий root) — единственные способы выполнять эти системные команды.</string>
@@ -125,17 +125,17 @@
     <string name="faq_a3">Root даёт полный доступ к системе через приложение для управления root-правами (например, Magisk). Shizuku не требует root — сопряжение выполняется один раз через Параметры разработчика → Отладка по Wi-Fi, — но на некоторых устройствах после перезагрузки сопряжение может потребоваться восстановить вручную, если не включена собственная функция автозапуска Shizuku.</string>
     <string name="faq_q4">Переживёт ли автоматизация перезагрузку?</string>
     <string name="faq_a4">Да, если главный переключатель остаётся включённым. С root это происходит полностью автоматически. При использовании только Shizuku может понадобиться заново открыть приложение Shizuku после перезагрузки, если не включена функция автозапуска.</string>
-    <string name="faq_q5">Использует ли FA интернет?</string>
-    <string name="faq_a5">Нет. У FA вообще нет разрешения на доступ к интернету — всё выполняется локально на вашем устройстве.</string>
+    <string name="faq_q5">Использует ли ANONYM интернет?</string>
+    <string name="faq_a5">Нет. У ANONYM вообще нет разрешения на доступ к интернету — всё выполняется локально на вашем устройстве.</string>
     <string name="faq_q6">Что происходит при выборе единицы «Месяцы/Годы»?</string>
     <string name="faq_a6">Для простоты они приблизительно считаются как фиксированный период 30 или 365 дней, а не как точные календарные месяцы/годы.</string>
     <string name="faq_q7">Безопасна ли экстренная блокировка?</string>
     <string name="faq_a7">Она несёт реальный риск навсегда заблокировать доступ к вашему устройству в случае сбоя. Внимательно прочитайте предупреждения на экране настройки и протестируйте её на запасном устройстве, прежде чем активировать на основном телефоне.</string>
     <string name="faq_q8">Почему производитель постоянно останавливает фоновую службу?</string>
-    <string name="faq_a8">Некоторые производители (Xiaomi, Huawei, Oppo и др.) ограничивают работу фоновых приложений сверх стандартной оптимизации батареи Android. Найдите пункт \"Автозапуск\" или \"Управление запуском приложений\" и разрешите там работу FA.</string>
-    <string name="faq_q9">Является ли FA приложением с открытым исходным кодом?</string>
+    <string name="faq_a8">Некоторые производители (Xiaomi, Huawei, Oppo и др.) ограничивают работу фоновых приложений сверх стандартной оптимизации батареи Android. Найдите пункт \"Автозапуск\" или \"Управление запуском приложений\" и разрешите там работу ANONYM.</string>
+    <string name="faq_q9">Является ли ANONYM приложением с открытым исходным кодом?</string>
     <string name="faq_a9">Да, оно распространяется по лицензии GPLv3. Ссылка на исходный код находится в настройках.</string>
-    <string name="faq_q10">Собирает ли FA какие-либо данные?</string>
+    <string name="faq_q10">Собирает ли ANONYM какие-либо данные?</string>
     <string name="faq_a10">Нет телеметрии, нет аналитики, нет аккаунтов — у приложения вообще нет разрешения на доступ к сети.</string>
 
     <!-- Panic feature -->
@@ -156,9 +156,9 @@
     <string name="panic_no_power_device">Устройство ввода кнопки питания не найдено — это устройство может не поддерживаться.</string>
     <string name="countdown_with_days">%1$dд %2$s</string>
     <string name="notification_no_timed_changes">Нет запланированных изменений</string>
-    <string name="notification_channel_alerts">Оповещения FA</string>
+    <string name="notification_channel_alerts">Оповещения ANONYM</string>
     <string name="notification_panic_rearm_failed_title">Экстренная блокировка НЕ восстановлена</string>
-    <string name="notification_panic_rearm_failed_body">Экстренную блокировку не удалось перезапустить после перезагрузки, и она была отключена. Откройте FA, чтобы активировать её снова.</string>
+    <string name="notification_panic_rearm_failed_body">Экстренную блокировку не удалось перезапустить после перезагрузки, и она была отключена. Откройте ANONYM, чтобы активировать её снова.</string>
     <string name="panic_copy_password">Скопировать пароль</string>
     <string name="panic_copied">Скопировано в буфер обмена</string>
     <string name="panic_daemon_running">Демон-наблюдатель работает</string>
@@ -220,11 +220,11 @@
     <string name="rule_editor_bulk_note">Одна настройка применяется сразу к Wi-Fi, мобильным данным, Bluetooth и геолокации. Режим полёта автоматически получает зеркальное значение — ВКЛ (тишина) ровно тогда, когда остальные радиомодули ВЫКЛ, — так что все пять правил согласованы.</string>
     <string name="rule_editor_bulk_apply">Применить ко всем радиомодулям</string>
     <string name="rule_editor_force_title">Принудительная перезагрузка</string>
-    <string name="rule_editor_force_note">Работает как отдельный демон, который срабатывает, даже если FA остановлена из уведомления или закрыта, — поэтому вор не сможет отменить защитную перезагрузку. Требуется root или Shizuku; с root она также восстанавливается после каждой загрузки.</string>
+    <string name="rule_editor_force_note">Работает как отдельный демон, который срабатывает, даже если ANONYM остановлена из уведомления или закрыта, — поэтому вор не сможет отменить защитную перезагрузку. Требуется root или Shizuku; с root она также восстанавливается после каждой загрузки.</string>
     <string name="permissions_granted">✓ Предоставлено</string>
     <string name="settings_permissions">Разрешения и настройка</string>
     <string name="settings_updates_section">Обновления</string>
-    <string name="settings_update_hint">В FA нет встроенного автообновления. Обновляйте через F-Droid или скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
+    <string name="settings_update_hint">В ANONYM нет встроенного автообновления. Обновляйте через F-Droid или скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
     <string name="settings_check_updates">Получить последнюю версию (GitHub)</string>
     <string name="settings_about_author">Автор: eVersor-HN</string>
     <string name="settings_github">GitHub / исходный код</string>
@@ -234,8 +234,8 @@
     <string name="faq_step1_body">Подойдёт телефон с root. Нет root? Установите бесплатное приложение Shizuku.</string>
     <string name="faq_step2_title">2 · Запустите Shizuku</string>
     <string name="faq_step2_body">Запустите Shizuku (Android 11+: отладка по Wi-Fi, иначе ADB). Он должен показывать, что работает.</string>
-    <string name="faq_step3_title">3 · Подключите FA</string>
-    <string name="faq_step3_body">В FA нажмите «Подключить Shizuku» на карточке «Бэкенд» и разрешите доступ.</string>
+    <string name="faq_step3_title">3 · Подключите ANONYM</string>
+    <string name="faq_step3_body">В ANONYM нажмите «Подключить Shizuku» на карточке «Бэкенд» и разрешите доступ.</string>
     <string name="faq_step4_title">4 · Создайте правило</string>
     <string name="faq_step4_body">Нажмите на правило → Цикл → задайте время включения и длину цикла → Сохранить.</string>
     <string name="faq_step5_title">5 · Включите автоматизацию</string>

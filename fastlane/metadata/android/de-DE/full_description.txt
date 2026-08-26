@@ -1,8 +1,8 @@
-FA ist ein Zeitplaner für die Funkmodule deines Handys. In Intervallen, die du festlegst, schaltet es WLAN, mobile Daten, Flugmodus, Bluetooth und Standort aus und wieder ein — damit dein Gerät keine lückenlose, durchgehende Aufzeichnung deines Aufenthaltsorts mehr aussendet.
+ANONYM ist ein Zeitplaner für die Funkmodule deines Handys. In Intervallen, die du festlegst, schaltet es WLAN, mobile Daten, Flugmodus, Bluetooth und Standort aus und wieder ein — damit dein Gerät keine lückenlose, durchgehende Aufzeichnung deines Aufenthaltsorts mehr aussendet.
 
 Das ist bewusst punktuell: du entscheidest, wann und wie oft die Lücken entstehen. Die Funkmodule abzuschalten spart außerdem spürbar Akku.
 
-Alles läuft lokal. FA hat überhaupt keine Internet-Berechtigung — kein Konto, keine Telemetrie, kein Netzwerkzugriff.
+Alles läuft lokal. ANONYM hat überhaupt keine Internet-Berechtigung — kein Konto, keine Telemetrie, kein Netzwerkzugriff.
 
 <b>Funktionen</b>
 
@@ -15,7 +15,7 @@ Alles läuft lokal. FA hat überhaupt keine Internet-Berechtigung — kein Konto
 
 <b>Voraussetzungen</b>
 
-FA benötigt ein privilegiertes Backend, um Systemeinstellungen zu ändern — normale Apps dürfen diese Schalter unter Android nicht bedienen:
+ANONYM benötigt ein privilegiertes Backend, um Systemeinstellungen zu ändern — normale Apps dürfen diese Schalter unter Android nicht bedienen:
 
 * Root (Magisk / KernelSU) ermöglicht alles und ist das empfohlene Backend für den Panic-Lock.
 * Shizuku (ohne Root, einmalig über Wireless Debugging gekoppelt) ermöglicht die Verbindungs- und Neustart-Automatik.

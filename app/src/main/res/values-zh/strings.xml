@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- 通用 -->
     <string name="common_save">保存</string>
@@ -33,7 +33,7 @@
     <string name="backend_shizuku_only">仅 Shizuku</string>
 
     <!-- 主屏幕 -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">自动化</string>
     <string name="home_automation_running">运行中</string>
     <string name="home_automation_stopped">已停止</string>
@@ -56,8 +56,8 @@
     <string name="notification_unmanaged">%1$s：不管理</string>
     <string name="notification_toggle_line">%1$s：%2$s · 下次变化 %3$s</string>
     <string name="notification_reboot_line">重启：%1$s</string>
-    <string name="notification_channel_name">FA 自动化状态</string>
-    <string name="notification_title">FA — 自动化运行中</string>
+    <string name="notification_channel_name">ANONYM 自动化状态</string>
+    <string name="notification_title">ANONYM — 自动化运行中</string>
 
     <!-- 规则编辑器 -->
     <string name="rule_editor_enabled">已启用</string>
@@ -83,10 +83,10 @@
     <string name="permissions_shizuku_instructions">1. 安装 Shizuku 应用  2. 开发者选项 → 启用无线调试  3. 在 Shizuku 中配对并启动  4. 在此处授予权限。没有 Root 时，配对不一定能在重启后自动保留 — 建议启用 Shizuku 自带的自启动选项以获得最佳可靠性。</string>
     <string name="permissions_shizuku_grant">授予权限</string>
     <string name="permissions_battery_title">电池优化</string>
-    <string name="permissions_battery_body">为确保长期稳定的后台运行，建议将 FA 加入电池优化白名单。</string>
+    <string name="permissions_battery_body">为确保长期稳定的后台运行，建议将 ANONYM 加入电池优化白名单。</string>
     <string name="permissions_battery_button">申请豁免</string>
     <string name="permissions_oem_title">厂商后台限制</string>
-    <string name="permissions_oem_body">部分厂商（小米、华为、Oppo 等）即使在获得电池优化豁免后，仍会杀掉后台应用。请在系统设置中查找“自启动”或“应用启动管理”，并允许 FA 在后台运行。</string>
+    <string name="permissions_oem_body">部分厂商（小米、华为、Oppo 等）即使在获得电池优化豁免后，仍会杀掉后台应用。请在系统设置中查找“自启动”或“应用启动管理”，并允许 ANONYM 在后台运行。</string>
 
     <!-- 设置 -->
     <string name="settings_title">设置</string>
@@ -97,15 +97,15 @@
     <string name="settings_license">许可证</string>
     <string name="settings_help_faq">帮助与常见问题</string>
     <string name="settings_onboarding_replay">再次显示引导</string>
-    <string name="settings_no_internet_note">FA 从不请求联网权限 — 一切均完全离线、在本机运行。</string>
+    <string name="settings_no_internet_note">ANONYM 从不请求联网权限 — 一切均完全离线、在本机运行。</string>
 
     <!-- 引导 -->
-    <string name="onboarding_step1_title">FA 的功能</string>
-    <string name="onboarding_step1_body">FA 按照你设定的计划开关 Wi-Fi、移动数据、飞行模式、蓝牙和位置信息 — 从几秒到几年皆可 — 还能按固定间隔重启设备。一切均在本地运行；FA 从不联网。</string>
+    <string name="onboarding_step1_title">ANONYM 的功能</string>
+    <string name="onboarding_step1_body">ANONYM 按照你设定的计划开关 Wi-Fi、移动数据、飞行模式、蓝牙和位置信息 — 从几秒到几年皆可 — 还能按固定间隔重启设备。一切均在本地运行；ANONYM 从不联网。</string>
     <string name="onboarding_step2_title">为什么需要特权访问</string>
-    <string name="onboarding_step2_body">自 Android 10 起，应用已无法直接切换 Wi-Fi 或移动数据，重启也需要提升权限。FA 需要 Shizuku（无需 Root，通过无线调试配对一次即可）或 Root 权限来执行这些系统命令。</string>
+    <string name="onboarding_step2_body">自 Android 10 起，应用已无法直接切换 Wi-Fi 或移动数据，重启也需要提升权限。ANONYM 需要 Shizuku（无需 Root，通过无线调试配对一次即可）或 Root 权限来执行这些系统命令。</string>
     <string name="onboarding_step3_title">设置 Shizuku 或 Root</string>
-    <string name="onboarding_step3_body">从主屏幕横幅进入设置。Shizuku 无需 Root — 只需通过开发者选项 → 无线调试完成一次性配对。如果你的设备已 Root，FA 会自动检测并使用。</string>
+    <string name="onboarding_step3_body">从主屏幕横幅进入设置。Shizuku 无需 Root — 只需通过开发者选项 → 无线调试完成一次性配对。如果你的设备已 Root，ANONYM 会自动检测并使用。</string>
     <string name="onboarding_step4_title">创建规则</string>
     <string name="onboarding_step4_body">点击主屏幕上的任意规则（Wi-Fi、移动数据、飞行模式、蓝牙、位置信息或重启）进行配置：选择模式，设置循环周期及开启时长，然后打开主开关即可启动。</string>
     <string name="onboarding_step5_title">紧急锁定</string>
@@ -117,7 +117,7 @@
 
     <!-- 常见问题 -->
     <string name="faq_title">帮助与常见问题</string>
-    <string name="faq_q1">FA 到底是做什么的？</string>
+    <string name="faq_q1">ANONYM 到底是做什么的？</string>
     <string name="faq_a1">它会按照你设定的计划自动开关 Wi-Fi、移动数据、飞行模式、蓝牙和位置信息，并可定期重启设备。完全离线，无需账号，无追踪。</string>
     <string name="faq_q2">为什么需要 Root 或 Shizuku？</string>
     <string name="faq_a2">自 Android 10 起，普通应用已被禁止切换 Wi-Fi/移动数据，设备重启也始终需要提升权限。Root 或 Shizuku（一种无需 Root、基于 ADB 的权限桥接工具）是执行这些系统命令的唯一方式。</string>
@@ -125,17 +125,17 @@
     <string name="faq_a3">Root 通过 Root 管理应用（例如 Magisk）提供完整的系统访问权限。Shizuku 无需 Root — 只需通过开发者选项 → 无线调试配对一次 — 但在部分设备上，重启后可能需要手动重新配对，除非启用 Shizuku 自带的自启动选项。</string>
     <string name="faq_q4">自动化能在重启后继续生效吗？</string>
     <string name="faq_a4">可以，只要主开关保持开启。使用 Root 时完全自动。仅使用 Shizuku 时，除非启用了自启动选项，否则重启后可能需要重新打开 Shizuku 应用。</string>
-    <string name="faq_q5">FA 会使用网络吗？</string>
-    <string name="faq_a5">不会。FA 完全没有联网权限 — 一切都在你的设备本地运行。</string>
+    <string name="faq_q5">ANONYM 会使用网络吗？</string>
+    <string name="faq_a5">不会。ANONYM 完全没有联网权限 — 一切都在你的设备本地运行。</string>
     <string name="faq_q6">以“月”/“年”为单位时是如何计算的？</string>
     <string name="faq_a6">为简化处理，它们分别按固定的 30 天 / 365 天估算，而非精确的日历月份/年份。</string>
     <string name="faq_q7">紧急锁定安全吗？</string>
     <string name="faq_a7">如果出现意外，它确实存在使你永久无法访问设备的真实风险。启用前请仔细阅读其设置界面中的警告，并在正式用于日常手机之前，先在备用设备上测试。</string>
     <string name="faq_q8">为什么厂商总是杀掉后台服务？</string>
-    <string name="faq_a8">部分厂商（小米、华为、Oppo 等）在 Android 自带的电池优化之外，还会额外限制后台应用。请查找“自启动”或“应用启动管理”设置项，并允许 FA 在其中运行。</string>
-    <string name="faq_q9">FA 是开源的吗？</string>
+    <string name="faq_a8">部分厂商（小米、华为、Oppo 等）在 Android 自带的电池优化之外，还会额外限制后台应用。请查找“自启动”或“应用启动管理”设置项，并允许 ANONYM 在其中运行。</string>
+    <string name="faq_q9">ANONYM 是开源的吗？</string>
     <string name="faq_a9">是的，采用 GPLv3 许可证。源代码链接在“设置”中。</string>
-    <string name="faq_q10">FA 会收集数据吗？</string>
+    <string name="faq_q10">ANONYM 会收集数据吗？</string>
     <string name="faq_a10">不会。没有遥测，没有分析，没有账号 — 该应用完全没有网络权限。</string>
 
     <!-- 紧急功能 -->
@@ -156,9 +156,9 @@
     <string name="panic_no_power_device">未找到电源键输入设备 — 此设备可能不受支持。</string>
     <string name="countdown_with_days">%1$d天 %2$s</string>
     <string name="notification_no_timed_changes">没有已排定的变化</string>
-    <string name="notification_channel_alerts">FA 警报</string>
+    <string name="notification_channel_alerts">ANONYM 警报</string>
     <string name="notification_panic_rearm_failed_title">紧急锁定未重新启用</string>
-    <string name="notification_panic_rearm_failed_body">重启后无法重新启动紧急锁定，已将其解除。请打开 FA 重新启用。</string>
+    <string name="notification_panic_rearm_failed_body">重启后无法重新启动紧急锁定，已将其解除。请打开 ANONYM 重新启用。</string>
     <string name="panic_copy_password">复制密码</string>
     <string name="panic_copied">已复制到剪贴板</string>
     <string name="panic_daemon_running">监视守护进程运行中</string>
@@ -219,11 +219,11 @@
     <string name="rule_editor_bulk_note">此操作将同一设置一次性应用于 Wi-Fi、移动数据、Bluetooth 和位置信息。飞行模式会自动取其镜像 — 仅在其他无线关闭时开启（静默） — 这样五条规则就能保持一致。</string>
     <string name="rule_editor_bulk_apply">应用到所有无线</string>
     <string name="rule_editor_force_title">强制重启</string>
-    <string name="rule_editor_force_note">以独立守护进程运行，即使从通知中停止 FA 或 FA 被杀掉也照样触发 — 因此窃贼无法取消这次保护性重启。需要 Root 或 Shizuku；使用 Root 时每次开机后还会自动重新布防。</string>
+    <string name="rule_editor_force_note">以独立守护进程运行，即使从通知中停止 ANONYM 或 ANONYM 被杀掉也照样触发 — 因此窃贼无法取消这次保护性重启。需要 Root 或 Shizuku；使用 Root 时每次开机后还会自动重新布防。</string>
     <string name="permissions_granted">✓ 已授予</string>
     <string name="settings_permissions">权限与设置</string>
     <string name="settings_updates_section">更新</string>
-    <string name="settings_update_hint">FA 没有内置自动更新。请通过 F-Droid 更新，或从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
+    <string name="settings_update_hint">ANONYM 没有内置自动更新。请通过 F-Droid 更新，或从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
     <string name="settings_check_updates">获取最新版本（GitHub）</string>
     <string name="settings_about_author">作者：eVersor-HN</string>
     <string name="settings_github">GitHub / 源代码</string>
@@ -233,8 +233,8 @@
     <string name="faq_step1_body">已 Root 的手机可直接使用。没有 Root？安装免费的 Shizuku 应用。</string>
     <string name="faq_step2_title">2 · 启动 Shizuku</string>
     <string name="faq_step2_body">启动 Shizuku（Android 11+：无线调试，否则用 ADB）。它必须显示为“运行中”。</string>
-    <string name="faq_step3_title">3 · 连接 FA</string>
-    <string name="faq_step3_body">在 FA 中，点按“后端”卡片上的“连接 Shizuku”并允许。</string>
+    <string name="faq_step3_title">3 · 连接 ANONYM</string>
+    <string name="faq_step3_body">在 ANONYM 中，点按“后端”卡片上的“连接 Shizuku”并允许。</string>
     <string name="faq_step4_title">4 · 创建规则</string>
     <string name="faq_step4_body">点按一条规则 → 循环 → 设置开启时长和循环周期 → 保存。</string>
     <string name="faq_step5_title">5 · 打开自动化</string>

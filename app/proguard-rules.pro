@@ -1,5 +1,5 @@
 # ─────────────────────────────────────────────────────────────────────────────
-# FA (Find Anonymity) — R8 keep rules for the release build.
+# ANONYM — R8 keep rules for the release build.
 # Conservative on purpose: privileged/security-critical packages are kept whole so
 # shrinking can never strip a code path this coercion-defense tool depends on. The
 # bulk of the size (Compose / AndroidX) is still shrunk.
@@ -19,19 +19,19 @@
 -dontnote kotlinx.serialization.**
 
 # App models are (de)serialized to/from DataStore JSON — keep them intact.
--keep @kotlinx.serialization.Serializable class io.github.findanonymity.fa.** { *; }
--keep class io.github.findanonymity.fa.data.model.** { *; }
+-keep @kotlinx.serialization.Serializable class io.github.eversorhn.anonym.** { *; }
+-keep class io.github.eversorhn.anonym.data.model.** { *; }
 
 # ── Privileged execution / panic (kept whole — correctness over size) ─────────
--keep class io.github.findanonymity.fa.core.exec.** { *; }
--keep class io.github.findanonymity.fa.panic.** { *; }
+-keep class io.github.eversorhn.anonym.core.exec.** { *; }
+-keep class io.github.eversorhn.anonym.panic.** { *; }
 
 # ── Shizuku user service (instantiated by Shizuku by class name via ComponentName)
--keep class io.github.findanonymity.fa.core.exec.ShizukuUserService { *; }
+-keep class io.github.eversorhn.anonym.core.exec.ShizukuUserService { *; }
 
 # ── AIDL-generated IPC stub (package from the .aidl declaration) ──────────────
--keep class io.github.findanonymity.fa.IUserService { *; }
--keep class io.github.findanonymity.fa.IUserService$** { *; }
+-keep class io.github.eversorhn.anonym.IUserService { *; }
+-keep class io.github.eversorhn.anonym.IUserService$** { *; }
 -keep class * extends android.os.Binder { *; }
 
 # ── Shizuku ───────────────────────────────────────────────────────────────────

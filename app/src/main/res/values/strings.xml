@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- Common -->
     <string name="common_save">Save</string>
@@ -51,7 +51,7 @@
     <string name="backend_shizuku_only">Shizuku only</string>
 
     <!-- Home screen -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">Automation</string>
     <string name="home_automation_running">running</string>
     <string name="home_automation_stopped">stopped</string>
@@ -109,11 +109,11 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="notification_toggle_line">%1$s: %2$s · next change %3$s</string>
     <string name="notification_reboot_line">Reboot: %1$s</string>
     <string name="notification_no_timed_changes">No timed changes scheduled</string>
-    <string name="notification_channel_name">FA automation status</string>
-    <string name="notification_channel_alerts">FA alerts</string>
-    <string name="notification_title">FA — automation active</string>
+    <string name="notification_channel_name">ANONYM automation status</string>
+    <string name="notification_channel_alerts">ANONYM alerts</string>
+    <string name="notification_title">ANONYM — automation active</string>
     <string name="notification_panic_rearm_failed_title">Panic-lock NOT re-armed</string>
-    <string name="notification_panic_rearm_failed_body">The panic-lock could not be restarted after the reboot and has been disarmed. Open FA to arm it again.</string>
+    <string name="notification_panic_rearm_failed_body">The panic-lock could not be restarted after the reboot and has been disarmed. Open ANONYM to arm it again.</string>
 
     <!-- Rule editor -->
     <string name="rule_editor_enabled">Enabled</string>
@@ -129,7 +129,7 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="rule_editor_bulk_note">This applies one setting to Wi-Fi, mobile data, Bluetooth and location at once. Airplane mode gets the mirror image automatically — ON (silent) exactly while the other radios are OFF — so all five rules agree.</string>
     <string name="rule_editor_bulk_apply">Apply to all radios</string>
     <string name="rule_editor_force_title">Force reboot</string>
-    <string name="rule_editor_force_note">Runs as a detached daemon that still fires even if FA is stopped from the notification or killed — so a thief cannot cancel the protective reboot. Requires root or Shizuku; root also re-arms it after each boot.</string>
+    <string name="rule_editor_force_note">Runs as a detached daemon that still fires even if ANONYM is stopped from the notification or killed — so a thief cannot cancel the protective reboot. Requires root or Shizuku; root also re-arms it after each boot.</string>
 
     <!-- Permissions / setup -->
     <string name="permissions_title">Setup</string>
@@ -145,10 +145,10 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="permissions_shizuku_instructions">1. Install the Shizuku app  2. Developer options → enable Wireless debugging  3. Pair &amp; start in Shizuku  4. Grant permission here. Without root, the pairing doesn\'t always survive a reboot automatically — enable Shizuku\'s own auto-start option for best reliability.</string>
     <string name="permissions_shizuku_grant">Grant permission</string>
     <string name="permissions_battery_title">Battery optimization</string>
-    <string name="permissions_battery_body">For reliable long-term background operation, FA should be exempted from battery optimization.</string>
+    <string name="permissions_battery_body">For reliable long-term background operation, ANONYM should be exempted from battery optimization.</string>
     <string name="permissions_battery_button">Request exemption</string>
     <string name="permissions_oem_title">Manufacturer background restrictions</string>
-    <string name="permissions_oem_body">Some manufacturers (Xiaomi, Huawei, Oppo, …) kill background apps even with the battery optimization exemption. Look for \"Autostart\" or \"Manage app launch\" in system settings and allow FA to run in the background there.</string>
+    <string name="permissions_oem_body">Some manufacturers (Xiaomi, Huawei, Oppo, …) kill background apps even with the battery optimization exemption. Look for \"Autostart\" or \"Manage app launch\" in system settings and allow ANONYM to run in the background there.</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -159,10 +159,10 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="settings_license">License</string>
     <string name="settings_help_faq">Help &amp; FAQ</string>
     <string name="settings_onboarding_replay">Show onboarding again</string>
-    <string name="settings_no_internet_note">FA never requests internet access — everything runs fully offline, on-device.</string>
+    <string name="settings_no_internet_note">ANONYM never requests internet access — everything runs fully offline, on-device.</string>
     <string name="settings_permissions">Permissions &amp; setup</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">FA has no built-in auto-update. Update through F-Droid, or download the newest signed APK from GitHub and install it over this one (same signature).</string>
+    <string name="settings_update_hint">ANONYM has no built-in auto-update. Update through F-Droid, or download the newest signed APK from GitHub and install it over this one (same signature).</string>
     <string name="settings_check_updates">Get the latest version (GitHub)</string>
     <string name="settings_about_author">Made by eVersor-HN</string>
     <string name="settings_github">GitHub / source code</string>
@@ -172,8 +172,8 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="faq_step1_body">Rooted phone works. No root? Install the free Shizuku app.</string>
     <string name="faq_step2_title">2 · Start Shizuku</string>
     <string name="faq_step2_body">Start Shizuku (Android 11+: Wireless Debugging, else ADB). It must say running.</string>
-    <string name="faq_step3_title">3 · Connect FA</string>
-    <string name="faq_step3_body">In FA, tap Connect Shizuku on the Backend card and allow it.</string>
+    <string name="faq_step3_title">3 · Connect ANONYM</string>
+    <string name="faq_step3_body">In ANONYM, tap Connect Shizuku on the Backend card and allow it.</string>
     <string name="faq_step4_title">4 · Create a rule</string>
     <string name="faq_step4_body">Tap a rule → Cycle → set on-time and cycle length → Save.</string>
     <string name="faq_step5_title">5 · Turn on Automation</string>
@@ -182,12 +182,12 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="faq_step6_body">Root recommended: rotates your lock-screen password on rapid power presses.</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_step1_title">What FA does</string>
-    <string name="onboarding_step1_body">On a schedule you define — from seconds to years — FA periodically switches Wi-Fi, mobile data, airplane mode, Bluetooth and location off and back on, so your phone stops leaving a continuous, gap-free trail of where you are. Only in the intervals you choose, whenever you want. It also saves battery and can reboot the device on a timer. Everything runs locally; FA never connects to the internet.</string>
+    <string name="onboarding_step1_title">What ANONYM does</string>
+    <string name="onboarding_step1_body">On a schedule you define — from seconds to years — ANONYM periodically switches Wi-Fi, mobile data, airplane mode, Bluetooth and location off and back on, so your phone stops leaving a continuous, gap-free trail of where you are. Only in the intervals you choose, whenever you want. It also saves battery and can reboot the device on a timer. Everything runs locally; ANONYM never connects to the internet.</string>
     <string name="onboarding_step2_title">Why privileged access is needed</string>
-    <string name="onboarding_step2_body">Since Android 10, apps can no longer toggle Wi-Fi or mobile data directly, and rebooting needs elevated access too. FA needs either Shizuku (no root, paired once via Wireless Debugging) or root access to run these system commands.</string>
+    <string name="onboarding_step2_body">Since Android 10, apps can no longer toggle Wi-Fi or mobile data directly, and rebooting needs elevated access too. ANONYM needs either Shizuku (no root, paired once via Wireless Debugging) or root access to run these system commands.</string>
     <string name="onboarding_step3_title">Setting up Shizuku or Root</string>
-    <string name="onboarding_step3_body">Open Setup from the home screen banner. Shizuku needs no root — just a one-time pairing through Developer Options → Wireless Debugging. If your device is rooted, FA detects and uses it automatically.</string>
+    <string name="onboarding_step3_body">Open Setup from the home screen banner. Shizuku needs no root — just a one-time pairing through Developer Options → Wireless Debugging. If your device is rooted, ANONYM detects and uses it automatically.</string>
     <string name="onboarding_step4_title">Creating a rule</string>
     <string name="onboarding_step4_body">Tap any rule on the home screen (Wi-Fi, mobile data, airplane mode, Bluetooth, location, or reboot) to configure it: choose a mode, set how often it should cycle and for how long it stays on, then turn on the master switch to start.</string>
     <string name="onboarding_step5_title">The panic-lock</string>
@@ -199,7 +199,7 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
 
     <!-- FAQ -->
     <string name="faq_title">Help &amp; FAQ</string>
-    <string name="faq_q1">What does FA actually do?</string>
+    <string name="faq_q1">What does ANONYM actually do?</string>
     <string name="faq_a1">On a schedule you set, it periodically drops your connectivity (Wi-Fi, mobile data, airplane mode, Bluetooth, location) and brings it back — so you are not continuously trackable without pause, and you save battery. It can also reboot the device periodically. Fully offline, no account, no tracking.</string>
     <string name="faq_q2">Why does it need Root or Shizuku?</string>
     <string name="faq_a2">Android has blocked regular apps from toggling Wi-Fi/mobile data since Android 10, and device reboot always requires elevated access. Root or Shizuku (a no-root, ADB-based permission bridge) are the only ways to run these system commands.</string>
@@ -207,17 +207,17 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="faq_a3">Root gives full system access via a root manager app (e.g. Magisk). Shizuku needs no root — you pair it once via Developer Options → Wireless Debugging — but its pairing may need restarting manually after a reboot on some devices, unless you enable Shizuku\'s own auto-start option.</string>
     <string name="faq_q4">Will automation survive a reboot?</string>
     <string name="faq_a4">Yes, if you leave the master switch on. With root, this is fully automatic. With Shizuku only, you may need to reopen the Shizuku app after a reboot unless its auto-start option is enabled.</string>
-    <string name="faq_q5">Does FA use the internet?</string>
-    <string name="faq_a5">No. FA has no internet permission at all — everything runs locally on your device.</string>
+    <string name="faq_q5">Does ANONYM use the internet?</string>
+    <string name="faq_a5">No. ANONYM has no internet permission at all — everything runs locally on your device.</string>
     <string name="faq_q6">What happens with Months/Years as a unit?</string>
     <string name="faq_a6">They\'re approximated as a fixed 30-day / 365-day duration for simplicity, not exact calendar months/years.</string>
     <string name="faq_q7">Is the panic-lock safe?</string>
     <string name="faq_a7">It carries a real risk of permanently locking you out of your device if something goes wrong. Read its setup screen warnings carefully, and test it on a spare device before ever arming it on your daily phone.</string>
     <string name="faq_q8">Why does my manufacturer keep killing the background service?</string>
-    <string name="faq_a8">Some manufacturers (Xiaomi, Huawei, Oppo, etc.) restrict background apps beyond Android\'s own battery optimization. Check for an \"Autostart\" or \"Manage app launch\" setting and allow FA there.</string>
-    <string name="faq_q9">Is FA open source?</string>
+    <string name="faq_a8">Some manufacturers (Xiaomi, Huawei, Oppo, etc.) restrict background apps beyond Android\'s own battery optimization. Check for an \"Autostart\" or \"Manage app launch\" setting and allow ANONYM there.</string>
+    <string name="faq_q9">Is ANONYM open source?</string>
     <string name="faq_a9">Yes, licensed under the GPLv3. The source code link is in Settings.</string>
-    <string name="faq_q10">Does FA collect any data?</string>
+    <string name="faq_q10">Does ANONYM collect any data?</string>
     <string name="faq_a10">No telemetry, no analytics, no accounts — the app has no network permission at all.</string>
 
     <!-- Panic-lock -->

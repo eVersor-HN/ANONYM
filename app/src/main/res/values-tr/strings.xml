@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FA</string>
+    <string name="app_name">ANONYM</string>
 
     <!-- Common -->
     <string name="common_save">Kaydet</string>
@@ -33,7 +33,7 @@
     <string name="backend_shizuku_only">Yalnızca Shizuku</string>
 
     <!-- Home screen -->
-    <string name="home_title">FA</string>
+    <string name="home_title">ANONYM</string>
     <string name="home_automation_title">Otomasyon</string>
     <string name="home_automation_running">çalışıyor</string>
     <string name="home_automation_stopped">durduruldu</string>
@@ -56,8 +56,8 @@
     <string name="notification_unmanaged">%1$s: yönetilmiyor</string>
     <string name="notification_toggle_line">%1$s: %2$s · sonraki değişiklik %3$s</string>
     <string name="notification_reboot_line">Yeniden başlatma: %1$s</string>
-    <string name="notification_channel_name">FA otomasyon durumu</string>
-    <string name="notification_title">FA — otomasyon etkin</string>
+    <string name="notification_channel_name">ANONYM otomasyon durumu</string>
+    <string name="notification_title">ANONYM — otomasyon etkin</string>
 
     <!-- Rule editor -->
     <string name="rule_editor_enabled">Etkin</string>
@@ -83,10 +83,10 @@
     <string name="permissions_shizuku_instructions">1. Shizuku uygulamasını yükleyin  2. Geliştirici seçenekleri → Kablosuz hata ayıklamayı etkinleştirin  3. Shizuku\'da eşleştirin ve başlatın  4. İzni buradan verin. Root olmadan eşleştirme, yeniden başlatma sonrasında her zaman otomatik olarak devam etmeyebilir — en iyi güvenilirlik için Shizuku\'nun kendi otomatik başlatma seçeneğini etkinleştirin.</string>
     <string name="permissions_shizuku_grant">İzin ver</string>
     <string name="permissions_battery_title">Pil optimizasyonu</string>
-    <string name="permissions_battery_body">Güvenilir, uzun süreli arka plan çalışması için FA\'nın pil optimizasyonundan muaf tutulması gerekir.</string>
+    <string name="permissions_battery_body">Güvenilir, uzun süreli arka plan çalışması için ANONYM\'nın pil optimizasyonundan muaf tutulması gerekir.</string>
     <string name="permissions_battery_button">Muafiyet iste</string>
     <string name="permissions_oem_title">Üretici arka plan kısıtlamaları</string>
-    <string name="permissions_oem_body">Bazı üreticiler (Xiaomi, Huawei, Oppo…) pil optimizasyonu muafiyeti olsa bile arka plan uygulamalarını kapatır. Sistem ayarlarında \"Otomatik başlatma\" veya \"Uygulama başlatmayı yönet\" seçeneğini bulun ve FA\'nın arka planda çalışmasına izin verin.</string>
+    <string name="permissions_oem_body">Bazı üreticiler (Xiaomi, Huawei, Oppo…) pil optimizasyonu muafiyeti olsa bile arka plan uygulamalarını kapatır. Sistem ayarlarında \"Otomatik başlatma\" veya \"Uygulama başlatmayı yönet\" seçeneğini bulun ve ANONYM\'nın arka planda çalışmasına izin verin.</string>
 
     <!-- Settings -->
     <string name="settings_title">Ayarlar</string>
@@ -97,15 +97,15 @@
     <string name="settings_license">Lisans</string>
     <string name="settings_help_faq">Yardım ve SSS</string>
     <string name="settings_onboarding_replay">Tanıtımı tekrar göster</string>
-    <string name="settings_no_internet_note">FA hiçbir zaman internet erişimi istemez — her şey tamamen çevrimdışı, cihaz üzerinde çalışır.</string>
+    <string name="settings_no_internet_note">ANONYM hiçbir zaman internet erişimi istemez — her şey tamamen çevrimdışı, cihaz üzerinde çalışır.</string>
 
     <!-- Onboarding -->
-    <string name="onboarding_step1_title">FA ne yapar</string>
-    <string name="onboarding_step1_body">FA, Wi-Fi\'yi, mobil veriyi, uçak modunu, Bluetooth\'u ve konumu sizin belirlediğiniz bir programa göre açar ve kapatır — saniyelerden yıllara kadar — ve cihazınızı belirli bir aralıkla yeniden başlatabilir. Her şey yerel olarak çalışır; FA hiçbir zaman internete bağlanmaz.</string>
+    <string name="onboarding_step1_title">ANONYM ne yapar</string>
+    <string name="onboarding_step1_body">ANONYM, Wi-Fi\'yi, mobil veriyi, uçak modunu, Bluetooth\'u ve konumu sizin belirlediğiniz bir programa göre açar ve kapatır — saniyelerden yıllara kadar — ve cihazınızı belirli bir aralıkla yeniden başlatabilir. Her şey yerel olarak çalışır; ANONYM hiçbir zaman internete bağlanmaz.</string>
     <string name="onboarding_step2_title">Ayrıcalıklı erişim neden gerekli</string>
-    <string name="onboarding_step2_body">Android 10\'dan itibaren uygulamalar artık Wi-Fi\'yi veya mobil veriyi doğrudan açıp kapatamaz ve yeniden başlatma da yükseltilmiş erişim gerektirir. FA, bu sistem komutlarını çalıştırmak için ya Shizuku\'ya (root gerektirmez, Kablosuz Hata Ayıklama üzerinden bir kez eşleştirilir) ya da root erişimine ihtiyaç duyar.</string>
+    <string name="onboarding_step2_body">Android 10\'dan itibaren uygulamalar artık Wi-Fi\'yi veya mobil veriyi doğrudan açıp kapatamaz ve yeniden başlatma da yükseltilmiş erişim gerektirir. ANONYM, bu sistem komutlarını çalıştırmak için ya Shizuku\'ya (root gerektirmez, Kablosuz Hata Ayıklama üzerinden bir kez eşleştirilir) ya da root erişimine ihtiyaç duyar.</string>
     <string name="onboarding_step3_title">Shizuku veya Root kurulumu</string>
-    <string name="onboarding_step3_body">Ana ekrandaki banner\'dan Kurulumu açın. Shizuku root gerektirmez — yalnızca Geliştirici Seçenekleri → Kablosuz Hata Ayıklama üzerinden tek seferlik bir eşleştirme yeterlidir. Cihazınız root\'luysa FA bunu otomatik olarak algılar ve kullanır.</string>
+    <string name="onboarding_step3_body">Ana ekrandaki banner\'dan Kurulumu açın. Shizuku root gerektirmez — yalnızca Geliştirici Seçenekleri → Kablosuz Hata Ayıklama üzerinden tek seferlik bir eşleştirme yeterlidir. Cihazınız root\'luysa ANONYM bunu otomatik olarak algılar ve kullanır.</string>
     <string name="onboarding_step4_title">Kural oluşturma</string>
     <string name="onboarding_step4_body">Yapılandırmak için ana ekrandaki herhangi bir kurala (Wi-Fi, mobil veri, uçak modu, Bluetooth, konum veya yeniden başlatma) dokunun: bir mod seçin, ne sıklıkla döngüye gireceğini ve ne kadar süre açık kalacağını ayarlayın, ardından başlatmak için ana anahtarı açın.</string>
     <string name="onboarding_step5_title">Panik kilidi</string>
@@ -117,7 +117,7 @@
 
     <!-- FAQ -->
     <string name="faq_title">Yardım ve SSS</string>
-    <string name="faq_q1">FA tam olarak ne yapar?</string>
+    <string name="faq_q1">ANONYM tam olarak ne yapar?</string>
     <string name="faq_a1">Sizin belirlediğiniz bir programa göre Wi-Fi\'yi, mobil veriyi, uçak modunu, Bluetooth\'u ve konumu otomatik olarak açıp kapatır ve cihazınızı periyodik olarak yeniden başlatabilir. Tamamen çevrimdışıdır, hesap gerektirmez, izleme yapmaz.</string>
     <string name="faq_q2">Neden Root veya Shizuku gerekiyor?</string>
     <string name="faq_a2">Android, sürüm 10\'dan itibaren normal uygulamaların Wi-Fi/mobil veriyi açıp kapatmasını engellemiştir ve cihazı yeniden başlatmak her zaman yükseltilmiş erişim gerektirir. Root veya Shizuku (root gerektirmeyen, ADB tabanlı bir izin köprüsü) bu sistem komutlarını çalıştırmanın tek yoludur.</string>
@@ -125,17 +125,17 @@
     <string name="faq_a3">Root, bir root yöneticisi uygulaması (örneğin Magisk) aracılığıyla tam sistem erişimi sağlar. Shizuku root gerektirmez — Geliştirici Seçenekleri → Kablosuz Hata Ayıklama üzerinden bir kez eşleştirirsiniz — ancak bazı cihazlarda, Shizuku\'nun kendi otomatik başlatma seçeneğini etkinleştirmediğiniz sürece, yeniden başlatma sonrasında eşleştirmenin elle yeniden başlatılması gerekebilir.</string>
     <string name="faq_q4">Otomasyon yeniden başlatmadan sonra devam eder mi?</string>
     <string name="faq_a4">Evet, ana anahtarı açık bıraktığınız sürece. Root ile bu tamamen otomatiktir. Yalnızca Shizuku kullanıyorsanız, otomatik başlatma seçeneği etkin değilse yeniden başlatmadan sonra Shizuku uygulamasını tekrar açmanız gerekebilir.</string>
-    <string name="faq_q5">FA interneti kullanıyor mu?</string>
-    <string name="faq_a5">Hayır. FA\'nın hiçbir internet izni yoktur — her şey cihazınızda yerel olarak çalışır.</string>
+    <string name="faq_q5">ANONYM interneti kullanıyor mu?</string>
+    <string name="faq_a5">Hayır. ANONYM\'nın hiçbir internet izni yoktur — her şey cihazınızda yerel olarak çalışır.</string>
     <string name="faq_q6">Ay/Yıl birimiyle ne olur?</string>
     <string name="faq_a6">Basitlik için bunlar tam takvim ayı/yılı olarak değil, sabit 30 veya 365 günlük bir süre olarak yaklaşık hesaplanır.</string>
     <string name="faq_q7">Panik kilidi güvenli mi?</string>
     <string name="faq_a7">Bir şeyler ters giderse cihazınıza kalıcı olarak erişiminizi kaybetme riski gerçektir. Kurulum ekranındaki uyarıları dikkatlice okuyun ve günlük kullandığınız telefonda devreye almadan önce yedek bir cihazda test edin.</string>
     <string name="faq_q8">Üreticim arka plan hizmetini neden sürekli kapatıyor?</string>
-    <string name="faq_a8">Bazı üreticiler (Xiaomi, Huawei, Oppo vb.) arka plan uygulamalarını Android\'in kendi pil optimizasyonunun ötesinde kısıtlar. \"Otomatik başlatma\" veya \"Uygulama başlatmayı yönet\" ayarını bulun ve FA\'ya orada izin verin.</string>
-    <string name="faq_q9">FA açık kaynak mı?</string>
+    <string name="faq_a8">Bazı üreticiler (Xiaomi, Huawei, Oppo vb.) arka plan uygulamalarını Android\'in kendi pil optimizasyonunun ötesinde kısıtlar. \"Otomatik başlatma\" veya \"Uygulama başlatmayı yönet\" ayarını bulun ve ANONYM\'ya orada izin verin.</string>
+    <string name="faq_q9">ANONYM açık kaynak mı?</string>
     <string name="faq_a9">Evet, GPLv3 lisansı altındadır. Kaynak kodu bağlantısı Ayarlar\'dadır.</string>
-    <string name="faq_q10">FA herhangi bir veri topluyor mu?</string>
+    <string name="faq_q10">ANONYM herhangi bir veri topluyor mu?</string>
     <string name="faq_a10">Telemetri yok, analiz yok, hesap yok — uygulamanın hiçbir ağ izni yoktur.</string>
 
     <!-- Panic feature -->
@@ -156,9 +156,9 @@
     <string name="panic_no_power_device">Güç tuşu giriş cihazı bulunamadı — bu cihaz desteklenmiyor olabilir.</string>
     <string name="countdown_with_days">%1$dg %2$s</string>
     <string name="notification_no_timed_changes">Zamanlanmış değişiklik yok</string>
-    <string name="notification_channel_alerts">FA uyarıları</string>
+    <string name="notification_channel_alerts">ANONYM uyarıları</string>
     <string name="notification_panic_rearm_failed_title">Panik kilidi YENİDEN devreye alınamadı</string>
-    <string name="notification_panic_rearm_failed_body">Panik kilidi yeniden başlatmanın ardından tekrar başlatılamadı ve devre dışı bırakıldı. Yeniden devreye almak için FA\'yı açın.</string>
+    <string name="notification_panic_rearm_failed_body">Panik kilidi yeniden başlatmanın ardından tekrar başlatılamadı ve devre dışı bırakıldı. Yeniden devreye almak için ANONYM\'yı açın.</string>
     <string name="panic_copy_password">Parolayı kopyala</string>
     <string name="panic_copied">Panoya kopyalandı</string>
     <string name="panic_daemon_running">Gözcü arka plan süreci çalışıyor</string>
@@ -220,11 +220,11 @@ Hiçbir uygulama sıfır yayın garantisi veremez: bu, donanımsal bir kesme ana
     <string name="rule_editor_bulk_note">Bu, tek bir ayarı Wi-Fi\'ye, mobil veriye, Bluetooth\'a ve konuma aynı anda uygular. Uçak modu otomatik olarak bunun ayna görüntüsünü alır — diğer radyolar KAPALI iken tam olarak AÇIK (sessiz) — böylece beş kural da birbiriyle uyumlu olur.</string>
     <string name="rule_editor_bulk_apply">Tüm radyolara uygula</string>
     <string name="rule_editor_force_title">Zorunlu yeniden başlatma</string>
-    <string name="rule_editor_force_note">FA bildirimden durdurulsa veya sonlandırılsa bile çalışmayı sürdüren ayrık bir arka plan süreci olarak çalışır — böylece bir hırsız koruyucu yeniden başlatmayı iptal edemez. Root veya Shizuku gerektirir; root ayrıca her açılıştan sonra bunu yeniden devreye alır.</string>
+    <string name="rule_editor_force_note">ANONYM bildirimden durdurulsa veya sonlandırılsa bile çalışmayı sürdüren ayrık bir arka plan süreci olarak çalışır — böylece bir hırsız koruyucu yeniden başlatmayı iptal edemez. Root veya Shizuku gerektirir; root ayrıca her açılıştan sonra bunu yeniden devreye alır.</string>
     <string name="permissions_granted">✓ Verildi</string>
     <string name="settings_permissions">İzinler ve kurulum</string>
     <string name="settings_updates_section">Güncellemeler</string>
-    <string name="settings_update_hint">FA\'nın yerleşik otomatik güncellemesi yoktur. F-Droid üzerinden güncelleyin veya en yeni imzalı APK\'yı GitHub\'dan indirip bunun üzerine kurun (aynı imza).</string>
+    <string name="settings_update_hint">ANONYM\'nın yerleşik otomatik güncellemesi yoktur. F-Droid üzerinden güncelleyin veya en yeni imzalı APK\'yı GitHub\'dan indirip bunun üzerine kurun (aynı imza).</string>
     <string name="settings_check_updates">En son sürümü al (GitHub)</string>
     <string name="settings_about_author">eVersor-HN tarafından yapıldı</string>
     <string name="settings_github">GitHub / kaynak kodu</string>
@@ -234,8 +234,8 @@ Hiçbir uygulama sıfır yayın garantisi veremez: bu, donanımsal bir kesme ana
     <string name="faq_step1_body">Root\'lu telefon işinizi görür. Root yok mu? Ücretsiz Shizuku uygulamasını yükleyin.</string>
     <string name="faq_step2_title">2 · Shizuku\'yu başlatın</string>
     <string name="faq_step2_body">Shizuku\'yu başlatın (Android 11+: Kablosuz Hata Ayıklama, aksi halde ADB). Çalışıyor yazmalıdır.</string>
-    <string name="faq_step3_title">3 · FA\'yı bağlayın</string>
-    <string name="faq_step3_body">FA\'da Arka uç kartındaki Shizuku\'ya bağlan seçeneğine dokunun ve izin verin.</string>
+    <string name="faq_step3_title">3 · ANONYM\'yı bağlayın</string>
+    <string name="faq_step3_body">ANONYM\'da Arka uç kartındaki Shizuku\'ya bağlan seçeneğine dokunun ve izin verin.</string>
     <string name="faq_step4_title">4 · Bir kural oluşturun</string>
     <string name="faq_step4_body">Bir kurala dokunun → Döngü → açık kalma süresini ve döngü uzunluğunu ayarlayın → Kaydet.</string>
     <string name="faq_step5_title">5 · Otomasyonu açın</string>

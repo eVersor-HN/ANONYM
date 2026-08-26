@@ -1,4 +1,4 @@
-# What's New in FA
+# What's New in ANONYM
 
 Built forward. Tracked clearly. Newest first.
 
@@ -27,7 +27,7 @@ Built forward. Tracked clearly. Newest first.
 
 ## 0.3.2 — 2026-08-20
 
-- The dashboard title bar now reads just "FA".
+- The dashboard title bar now reads just "ANONYM".
 
 ## 0.3.1 — 2026-08-20
 
