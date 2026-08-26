@@ -31,7 +31,13 @@ fun TerminalCard(
 ) {
     Card(
         modifier = modifier,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
+        // contentColor is pinned rather than left to Material's contentColorFor() lookup, which
+        // resolves it by matching the container colour against every role in the scheme and would
+        // silently repaint every card's text if another role ever shares this grey.
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+            contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+        ),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         shape = MaterialTheme.shapes.medium,
     ) {

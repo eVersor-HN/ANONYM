@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">disponibile, permesso concesso</string>
     <string name="permissions_shizuku_needs_permission">in esecuzione, permesso mancante</string>
     <string name="permissions_shizuku_unreachable">non raggiungibile</string>
-    <string name="permissions_shizuku_instructions">1. Installa l\'app Shizuku  2. Opzioni sviluppatore → attiva il debug wireless  3. Accoppia e avvia in Shizuku  4. Concedi il permesso qui. Senza root, l\'accoppiamento non sempre sopravvive automaticamente a un riavvio — attiva l\'opzione di avvio automatico di Shizuku per la massima affidabilità.</string>
+    <string name="permissions_shizuku_instructions">1. Installa l\'app Shizuku\n2. Opzioni sviluppatore → attiva il debug wireless\n3. Accoppia e avvia in Shizuku\n4. Concedi il permesso qui. Senza root, l\'accoppiamento non sempre sopravvive automaticamente a un riavvio — attiva l\'opzione di avvio automatico di Shizuku per la massima affidabilità.</string>
     <string name="permissions_shizuku_grant">Concedi permesso</string>
     <string name="permissions_battery_title">Ottimizzazione della batteria</string>
     <string name="permissions_battery_body">Per un funzionamento affidabile in background a lungo termine, ANONYM dovrebbe essere esclusa dall\'ottimizzazione della batteria.</string>

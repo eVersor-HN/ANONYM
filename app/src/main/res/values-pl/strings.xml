@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">dostępne, uprawnienie przyznane</string>
     <string name="permissions_shizuku_needs_permission">uruchomione, brak uprawnienia</string>
     <string name="permissions_shizuku_unreachable">niedostępne</string>
-    <string name="permissions_shizuku_instructions">1. Zainstaluj aplikację Shizuku  2. Opcje deweloperskie → włącz debugowanie bezprzewodowe  3. Sparuj i uruchom w Shizuku  4. Przyznaj uprawnienie tutaj. Bez roota parowanie nie zawsze przetrwa restart automatycznie — dla większej niezawodności włącz własną opcję autostartu Shizuku.</string>
+    <string name="permissions_shizuku_instructions">1. Zainstaluj aplikację Shizuku\n2. Opcje deweloperskie → włącz debugowanie bezprzewodowe\n3. Sparuj i uruchom w Shizuku\n4. Przyznaj uprawnienie tutaj. Bez roota parowanie nie zawsze przetrwa restart automatycznie — dla większej niezawodności włącz własną opcję autostartu Shizuku.</string>
     <string name="permissions_shizuku_grant">Przyznaj uprawnienie</string>
     <string name="permissions_battery_title">Optymalizacja baterii</string>
     <string name="permissions_battery_body">Dla niezawodnego długoterminowego działania w tle ANONYM powinna być wyłączona z optymalizacji baterii.</string>

@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">kullanılabilir, izin verildi</string>
     <string name="permissions_shizuku_needs_permission">çalışıyor, izin eksik</string>
     <string name="permissions_shizuku_unreachable">ulaşılamıyor</string>
-    <string name="permissions_shizuku_instructions">1. Shizuku uygulamasını yükleyin  2. Geliştirici seçenekleri → Kablosuz hata ayıklamayı etkinleştirin  3. Shizuku\'da eşleştirin ve başlatın  4. İzni buradan verin. Root olmadan eşleştirme, yeniden başlatma sonrasında her zaman otomatik olarak devam etmeyebilir — en iyi güvenilirlik için Shizuku\'nun kendi otomatik başlatma seçeneğini etkinleştirin.</string>
+    <string name="permissions_shizuku_instructions">1. Shizuku uygulamasını yükleyin\n2. Geliştirici seçenekleri → Kablosuz hata ayıklamayı etkinleştirin\n3. Shizuku\'da eşleştirin ve başlatın\n4. İzni buradan verin. Root olmadan eşleştirme, yeniden başlatma sonrasında her zaman otomatik olarak devam etmeyebilir — en iyi güvenilirlik için Shizuku\'nun kendi otomatik başlatma seçeneğini etkinleştirin.</string>
     <string name="permissions_shizuku_grant">İzin ver</string>
     <string name="permissions_battery_title">Pil optimizasyonu</string>
     <string name="permissions_battery_body">Güvenilir, uzun süreli arka plan çalışması için ANONYM\'nın pil optimizasyonundan muaf tutulması gerekir.</string>

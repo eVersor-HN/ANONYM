@@ -135,7 +135,7 @@ Keine App kann null Aussendungen garantieren: das wird per Software durchgesetzt
     <string name="permissions_shizuku_available">verfügbar, Berechtigung erteilt</string>
     <string name="permissions_shizuku_needs_permission">läuft, Berechtigung fehlt</string>
     <string name="permissions_shizuku_unreachable">nicht erreichbar</string>
-    <string name="permissions_shizuku_instructions">1. Shizuku-App installieren  2. Entwickleroptionen → Drahtlos-Debugging aktivieren  3. In Shizuku koppeln &amp; starten  4. Hier die Berechtigung erteilen. Ohne Root übersteht die Kopplung einen Neustart nicht immer automatisch — aktiviere für die beste Zuverlässigkeit Shizukus eigene Autostart-Option.</string>
+    <string name="permissions_shizuku_instructions">1. Shizuku-App installieren\n2. Entwickleroptionen → Drahtlos-Debugging aktivieren\n3. In Shizuku koppeln &amp; starten\n4. Hier die Berechtigung erteilen. Ohne Root übersteht die Kopplung einen Neustart nicht immer automatisch — aktiviere für die beste Zuverlässigkeit Shizukus eigene Autostart-Option.</string>
     <string name="permissions_shizuku_grant">Berechtigung erteilen</string>
     <string name="permissions_battery_title">Akku-Optimierung</string>
     <string name="permissions_battery_body">Für einen zuverlässigen Langzeitbetrieb im Hintergrund sollte ANONYM von der Akku-Optimierung ausgenommen werden.</string>

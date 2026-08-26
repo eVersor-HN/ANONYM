@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">disponible, permission accordée</string>
     <string name="permissions_shizuku_needs_permission">en cours d\'exécution, permission manquante</string>
     <string name="permissions_shizuku_unreachable">inaccessible</string>
-    <string name="permissions_shizuku_instructions">1. Installez l\'app Shizuku  2. Options pour les développeurs → activez le débogage sans fil  3. Associez et démarrez dans Shizuku  4. Accordez la permission ici. Sans root, l\'association ne survit pas toujours automatiquement à un redémarrage — activez l\'option de démarrage automatique propre à Shizuku pour une meilleure fiabilité.</string>
+    <string name="permissions_shizuku_instructions">1. Installez l\'app Shizuku\n2. Options pour les développeurs → activez le débogage sans fil\n3. Associez et démarrez dans Shizuku\n4. Accordez la permission ici. Sans root, l\'association ne survit pas toujours automatiquement à un redémarrage — activez l\'option de démarrage automatique propre à Shizuku pour une meilleure fiabilité.</string>
     <string name="permissions_shizuku_grant">Accorder la permission</string>
     <string name="permissions_battery_title">Optimisation de la batterie</string>
     <string name="permissions_battery_body">Pour un fonctionnement fiable en arrière-plan sur le long terme, ANONYM devrait être exemptée de l\'optimisation de la batterie.</string>

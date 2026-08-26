@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">사용 가능, 권한 부여됨</string>
     <string name="permissions_shizuku_needs_permission">실행 중, 권한 없음</string>
     <string name="permissions_shizuku_unreachable">연결할 수 없음</string>
-    <string name="permissions_shizuku_instructions">1. Shizuku 앱 설치  2. 개발자 옵션 → 무선 디버깅 활성화  3. Shizuku에서 페어링 후 시작  4. 여기서 권한 부여. Root가 없으면 재부팅 후 페어링이 자동으로 유지되지 않을 수 있습니다 — 안정성을 높이려면 Shizuku 자체의 자동 시작 옵션을 활성화하세요.</string>
+    <string name="permissions_shizuku_instructions">1. Shizuku 앱 설치\n2. 개발자 옵션 → 무선 디버깅 활성화\n3. Shizuku에서 페어링 후 시작\n4. 여기서 권한 부여. Root가 없으면 재부팅 후 페어링이 자동으로 유지되지 않을 수 있습니다 — 안정성을 높이려면 Shizuku 자체의 자동 시작 옵션을 활성화하세요.</string>
     <string name="permissions_shizuku_grant">권한 부여</string>
     <string name="permissions_battery_title">배터리 최적화</string>
     <string name="permissions_battery_body">안정적인 장기 백그라운드 동작을 위해 ANONYM를 배터리 최적화 대상에서 제외하는 것이 좋습니다.</string>

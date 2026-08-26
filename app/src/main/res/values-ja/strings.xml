@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">利用可能、権限付与済み</string>
     <string name="permissions_shizuku_needs_permission">実行中、権限が不足しています</string>
     <string name="permissions_shizuku_unreachable">到達できません</string>
-    <string name="permissions_shizuku_instructions">1. Shizukuアプリをインストール  2. 開発者向けオプション → ワイヤレスデバッグを有効化  3. Shizukuでペアリングして起動  4. ここで権限を付与。Rootがない場合、ペアリングは再起動後に自動的に維持されないことがあります — 信頼性を高めるため、Shizuku自体の自動起動オプションを有効にすることをお勧めします。</string>
+    <string name="permissions_shizuku_instructions">1. Shizukuアプリをインストール\n2. 開発者向けオプション → ワイヤレスデバッグを有効化\n3. Shizukuでペアリングして起動\n4. ここで権限を付与。Rootがない場合、ペアリングは再起動後に自動的に維持されないことがあります — 信頼性を高めるため、Shizuku自体の自動起動オプションを有効にすることをお勧めします。</string>
     <string name="permissions_shizuku_grant">権限を付与</string>
     <string name="permissions_battery_title">バッテリー最適化</string>
     <string name="permissions_battery_body">長期的に安定してバックグラウンド動作させるため、ANONYMをバッテリー最適化の対象から除外することをお勧めします。</string>

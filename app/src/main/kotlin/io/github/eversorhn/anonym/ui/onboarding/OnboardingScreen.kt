@@ -91,8 +91,14 @@ fun OnboardingScreen(onDone: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                TextButton(onClick = onDone) {
-                    Text(stringResource(R.string.onboarding_skip))
+                // On the last step "Skip" and "Get started" would both just call onDone, so it
+                // drops away rather than sitting next to the primary button doing the same thing.
+                if (!isLast) {
+                    TextButton(onClick = onDone) {
+                        Text(stringResource(R.string.onboarding_skip))
+                    }
+                } else {
+                    Spacer(modifier = Modifier)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (stepIndex > 0) {

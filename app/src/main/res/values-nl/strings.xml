@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">beschikbaar, toestemming verleend</string>
     <string name="permissions_shizuku_needs_permission">actief, toestemming ontbreekt</string>
     <string name="permissions_shizuku_unreachable">niet bereikbaar</string>
-    <string name="permissions_shizuku_instructions">1. Installeer de Shizuku-app  2. Ontwikkelaarsopties → schakel Draadloos debuggen in  3. Koppel en start in Shizuku  4. Verleen hier toestemming. Zonder root overleeft de koppeling een herstart niet altijd automatisch — schakel Shizuku\'s eigen autostart-optie in voor de beste betrouwbaarheid.</string>
+    <string name="permissions_shizuku_instructions">1. Installeer de Shizuku-app\n2. Ontwikkelaarsopties → schakel Draadloos debuggen in\n3. Koppel en start in Shizuku\n4. Verleen hier toestemming. Zonder root overleeft de koppeling een herstart niet altijd automatisch — schakel Shizuku\'s eigen autostart-optie in voor de beste betrouwbaarheid.</string>
     <string name="permissions_shizuku_grant">Toestemming verlenen</string>
     <string name="permissions_battery_title">Batterijoptimalisatie</string>
     <string name="permissions_battery_body">Voor betrouwbare langdurige achtergrondwerking moet ANONYM worden uitgesloten van batterijoptimalisatie.</string>

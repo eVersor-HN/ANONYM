@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">доступен, разрешение предоставлено</string>
     <string name="permissions_shizuku_needs_permission">запущен, разрешение не предоставлено</string>
     <string name="permissions_shizuku_unreachable">недоступен</string>
-    <string name="permissions_shizuku_instructions">1. Установите приложение Shizuku  2. Параметры разработчика → включите отладку по Wi-Fi  3. Выполните сопряжение и запустите в Shizuku  4. Предоставьте разрешение здесь. Без root сопряжение не всегда сохраняется автоматически после перезагрузки — для надёжности включите собственную функцию автозапуска Shizuku.</string>
+    <string name="permissions_shizuku_instructions">1. Установите приложение Shizuku\n2. Параметры разработчика → включите отладку по Wi-Fi\n3. Выполните сопряжение и запустите в Shizuku\n4. Предоставьте разрешение здесь. Без root сопряжение не всегда сохраняется автоматически после перезагрузки — для надёжности включите собственную функцию автозапуска Shizuku.</string>
     <string name="permissions_shizuku_grant">Предоставить разрешение</string>
     <string name="permissions_battery_title">Оптимизация батареи</string>
     <string name="permissions_battery_body">Для надёжной длительной работы в фоновом режиме ANONYM следует исключить из оптимизации батареи.</string>

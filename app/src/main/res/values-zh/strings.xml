@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">可用，已授权</string>
     <string name="permissions_shizuku_needs_permission">运行中，缺少权限</string>
     <string name="permissions_shizuku_unreachable">无法连接</string>
-    <string name="permissions_shizuku_instructions">1. 安装 Shizuku 应用  2. 开发者选项 → 启用无线调试  3. 在 Shizuku 中配对并启动  4. 在此处授予权限。没有 Root 时，配对不一定能在重启后自动保留 — 建议启用 Shizuku 自带的自启动选项以获得最佳可靠性。</string>
+    <string name="permissions_shizuku_instructions">1. 安装 Shizuku 应用\n2. 开发者选项 → 启用无线调试\n3. 在 Shizuku 中配对并启动\n4. 在此处授予权限。没有 Root 时，配对不一定能在重启后自动保留 — 建议启用 Shizuku 自带的自启动选项以获得最佳可靠性。</string>
     <string name="permissions_shizuku_grant">授予权限</string>
     <string name="permissions_battery_title">电池优化</string>
     <string name="permissions_battery_body">为确保长期稳定的后台运行，建议将 ANONYM 加入电池优化白名单。</string>

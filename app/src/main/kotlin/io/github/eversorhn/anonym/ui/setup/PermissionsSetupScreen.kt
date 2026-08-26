@@ -164,11 +164,14 @@ fun PermissionsSetupScreen(onBack: () -> Unit) {
                 }
             }
 
-            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoWarn) {
+            // Standing advice about OEM background killers, not a fault this device is in: it is
+            // always on screen, and an always-amber card is exactly what teaches people to stop
+            // reading amber. The three cards above turn amber only when something is actually wrong.
+            TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoAccentMuted) {
                 Text(
                     stringResource(R.string.permissions_oem_title),
                     style = MaterialTheme.typography.titleSmall,
-                    color = CorpoWarn,
+                    color = CorpoAccentMuted,
                 )
                 Text(
                     stringResource(R.string.permissions_oem_body),

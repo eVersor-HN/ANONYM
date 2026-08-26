@@ -120,7 +120,10 @@ class MainActivity : AppCompatActivity() {
                         FaqScreen(onBack = { navController.popBackStack() })
                     }
                     composable(Routes.PANIC) {
-                        PanicSetupScreen(onBack = { navController.popBackStack() })
+                        PanicSetupScreen(
+                            onBack = { navController.popBackStack() },
+                            onOpenPermissions = { navController.navigate(Routes.PERMISSIONS) },
+                        )
                     }
                     composable(Routes.MONITOR) {
                         TransmissionMonitorScreen(onBack = { navController.popBackStack() })

@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">उपलब्ध, अनुमति दी गई</string>
     <string name="permissions_shizuku_needs_permission">चल रहा है, अनुमति गायब है</string>
     <string name="permissions_shizuku_unreachable">पहुँच योग्य नहीं</string>
-    <string name="permissions_shizuku_instructions">1. Shizuku ऐप इंस्टॉल करें  2. डेवलपर विकल्प ← वायरलेस डिबगिंग सक्षम करें  3. Shizuku में पेयर करें और शुरू करें  4. यहाँ अनुमति दें। root के बिना, पेयरिंग हर बार रीबूट के बाद अपने आप कायम नहीं रहती — बेहतर विश्वसनीयता के लिए Shizuku का अपना ऑटो-स्टार्ट विकल्प सक्षम करें।</string>
+    <string name="permissions_shizuku_instructions">1. Shizuku ऐप इंस्टॉल करें\n2. डेवलपर विकल्प ← वायरलेस डिबगिंग सक्षम करें\n3. Shizuku में पेयर करें और शुरू करें\n4. यहाँ अनुमति दें। root के बिना, पेयरिंग हर बार रीबूट के बाद अपने आप कायम नहीं रहती — बेहतर विश्वसनीयता के लिए Shizuku का अपना ऑटो-स्टार्ट विकल्प सक्षम करें।</string>
     <string name="permissions_shizuku_grant">अनुमति दें</string>
     <string name="permissions_battery_title">बैटरी ऑप्टिमाइज़ेशन</string>
     <string name="permissions_battery_body">विश्वसनीय दीर्घकालिक बैकग्राउंड संचालन के लिए, ANONYM को बैटरी ऑप्टिमाइज़ेशन से छूट दी जानी चाहिए।</string>

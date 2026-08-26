@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">متوفر، تم منح الإذن</string>
     <string name="permissions_shizuku_needs_permission">قيد التشغيل، الإذن مفقود</string>
     <string name="permissions_shizuku_unreachable">غير قابل للوصول</string>
-    <string name="permissions_shizuku_instructions">1. ثبّت تطبيق Shizuku  2. خيارات المطوّر ← فعّل تصحيح الأخطاء اللاسلكي  3. اقترن وابدأ التشغيل في Shizuku  4. امنح الإذن هنا. بدون root، لا يبقى الاقتران فعّالًا دائمًا بعد إعادة التشغيل تلقائيًا — فعّل خيار البدء التلقائي الخاص بـ Shizuku للحصول على أفضل موثوقية.</string>
+    <string name="permissions_shizuku_instructions">1. ثبّت تطبيق Shizuku\n2. خيارات المطوّر ← فعّل تصحيح الأخطاء اللاسلكي\n3. اقترن وابدأ التشغيل في Shizuku\n4. امنح الإذن هنا. بدون root، لا يبقى الاقتران فعّالًا دائمًا بعد إعادة التشغيل تلقائيًا — فعّل خيار البدء التلقائي الخاص بـ Shizuku للحصول على أفضل موثوقية.</string>
     <string name="permissions_shizuku_grant">منح الإذن</string>
     <string name="permissions_battery_title">تحسين البطارية</string>
     <string name="permissions_battery_body">للحصول على تشغيل خلفي موثوق طويل الأمد، يجب استثناء ANONYM من تحسين البطارية.</string>

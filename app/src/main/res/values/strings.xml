@@ -142,7 +142,7 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="permissions_shizuku_available">available, permission granted</string>
     <string name="permissions_shizuku_needs_permission">running, permission missing</string>
     <string name="permissions_shizuku_unreachable">not reachable</string>
-    <string name="permissions_shizuku_instructions">1. Install the Shizuku app  2. Developer options → enable Wireless debugging  3. Pair &amp; start in Shizuku  4. Grant permission here. Without root, the pairing doesn\'t always survive a reboot automatically — enable Shizuku\'s own auto-start option for best reliability.</string>
+    <string name="permissions_shizuku_instructions">1. Install the Shizuku app\n2. Developer options → enable Wireless debugging\n3. Pair &amp; start in Shizuku\n4. Grant permission here. Without root, the pairing doesn\'t always survive a reboot automatically — enable Shizuku\'s own auto-start option for best reliability.</string>
     <string name="permissions_shizuku_grant">Grant permission</string>
     <string name="permissions_battery_title">Battery optimization</string>
     <string name="permissions_battery_body">For reliable long-term background operation, ANONYM should be exempted from battery optimization.</string>

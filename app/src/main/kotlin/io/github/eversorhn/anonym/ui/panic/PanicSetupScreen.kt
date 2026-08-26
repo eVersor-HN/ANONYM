@@ -48,6 +48,7 @@ import io.github.eversorhn.anonym.R
 import io.github.eversorhn.anonym.core.exec.BackendState
 import io.github.eversorhn.anonym.panic.PanicDaemonInstaller
 import io.github.eversorhn.anonym.ui.components.CorpoButton
+import io.github.eversorhn.anonym.ui.components.CorpoOutlinedButton
 import io.github.eversorhn.anonym.ui.components.FormContainer
 import io.github.eversorhn.anonym.ui.components.TerminalCard
 import io.github.eversorhn.anonym.ui.theme.CorpoWarn
@@ -62,7 +63,11 @@ private const val MIN_WINDOW_SECONDS = 1L
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()) {
+fun PanicSetupScreen(
+    onBack: () -> Unit,
+    onOpenPermissions: () -> Unit,
+    viewModel: PanicViewModel = viewModel(),
+) {
     val context = LocalContext.current
     val app = context.applicationContext as AnonymApp
     val backendState by app.executorManager.state.collectAsStateWithLifecycle()
@@ -271,9 +276,22 @@ fun PanicSetupScreen(onBack: () -> Unit, viewModel: PanicViewModel = viewModel()
                     }
                 }
 
+                // A missing backend is the same condition the dashboard flags in amber, so it is
+                // amber here too — and it offers the way out, or this screen is a dead end that
+                // says "not usable" without saying where to go.
                 !canArm -> {
-                    TerminalCard(modifier = Modifier.fillMaxWidth()) {
-                        Text(stringResource(R.string.panic_backend_required), style = MaterialTheme.typography.bodySmall)
+                    TerminalCard(modifier = Modifier.fillMaxWidth(), accent = CorpoWarn) {
+                        Text(
+                            stringResource(R.string.panic_backend_required),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = CorpoWarn,
+                        )
+                        CorpoOutlinedButton(
+                            text = stringResource(R.string.home_backend_setup),
+                            onClick = onOpenPermissions,
+                            accent = CorpoWarn,
+                            modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        )
                     }
                 }
 

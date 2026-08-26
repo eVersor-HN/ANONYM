@@ -80,7 +80,7 @@
     <string name="permissions_shizuku_available">disponible, permiso concedido</string>
     <string name="permissions_shizuku_needs_permission">en ejecución, falta el permiso</string>
     <string name="permissions_shizuku_unreachable">no accesible</string>
-    <string name="permissions_shizuku_instructions">1. Instala la app Shizuku  2. Opciones de desarrollador → activa la depuración inalámbrica  3. Empareja e inicia en Shizuku  4. Concede el permiso aquí. Sin root, el emparejamiento no siempre sobrevive automáticamente a un reinicio — activa la opción de inicio automático propia de Shizuku para mayor fiabilidad.</string>
+    <string name="permissions_shizuku_instructions">1. Instala la app Shizuku\n2. Opciones de desarrollador → activa la depuración inalámbrica\n3. Empareja e inicia en Shizuku\n4. Concede el permiso aquí. Sin root, el emparejamiento no siempre sobrevive automáticamente a un reinicio — activa la opción de inicio automático propia de Shizuku para mayor fiabilidad.</string>
     <string name="permissions_shizuku_grant">Conceder permiso</string>
     <string name="permissions_battery_title">Optimización de batería</string>
     <string name="permissions_battery_body">Para un funcionamiento en segundo plano fiable a largo plazo, ANONYM debería estar exenta de la optimización de batería.</string>
