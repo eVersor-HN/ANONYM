@@ -223,7 +223,7 @@
     <string name="permissions_granted">✓ 已授予</string>
     <string name="settings_permissions">权限与设置</string>
     <string name="settings_updates_section">更新</string>
-    <string name="settings_update_hint">ANONYM 没有内置自动更新。请通过 F-Droid 更新，或从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
+    <string name="settings_update_hint">ANONYM 没有内置自动更新。请从 GitHub 下载最新的已签名 APK 并覆盖安装（签名相同）。</string>
     <string name="settings_check_updates">获取最新版本（GitHub）</string>
     <string name="settings_about_author">作者：eVersor-HN</string>
     <string name="settings_github">GitHub / 源代码</string>

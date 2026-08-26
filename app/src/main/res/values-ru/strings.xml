@@ -224,7 +224,7 @@
     <string name="permissions_granted">✓ Предоставлено</string>
     <string name="settings_permissions">Разрешения и настройка</string>
     <string name="settings_updates_section">Обновления</string>
-    <string name="settings_update_hint">В ANONYM нет встроенного автообновления. Обновляйте через F-Droid или скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
+    <string name="settings_update_hint">В ANONYM нет встроенного автообновления. Скачайте новейший подписанный APK с GitHub и установите его поверх текущего (та же подпись).</string>
     <string name="settings_check_updates">Получить последнюю версию (GitHub)</string>
     <string name="settings_about_author">Автор: eVersor-HN</string>
     <string name="settings_github">GitHub / исходный код</string>

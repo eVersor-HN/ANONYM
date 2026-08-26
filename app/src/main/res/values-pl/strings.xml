@@ -224,7 +224,7 @@
     <string name="permissions_granted">✓ Przyznane</string>
     <string name="settings_permissions">Uprawnienia i konfiguracja</string>
     <string name="settings_updates_section">Aktualizacje</string>
-    <string name="settings_update_hint">ANONYM nie ma wbudowanej automatycznej aktualizacji. Aktualizuj przez F-Droid albo pobierz najnowszy podpisany plik APK z GitHuba i zainstaluj go na obecnej wersji (ta sama sygnatura).</string>
+    <string name="settings_update_hint">ANONYM nie ma wbudowanej automatycznej aktualizacji. Pobierz najnowszy podpisany plik APK z GitHuba i zainstaluj go na obecnej wersji (ta sama sygnatura).</string>
     <string name="settings_check_updates">Pobierz najnowszą wersję (GitHub)</string>
     <string name="settings_about_author">Autor: eVersor-HN</string>
     <string name="settings_github">GitHub / kod źródłowy</string>

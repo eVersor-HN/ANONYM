@@ -223,7 +223,7 @@
     <string name="permissions_granted">✓ दी गई</string>
     <string name="settings_permissions">अनुमतियाँ और सेटअप</string>
     <string name="settings_updates_section">अपडेट</string>
-    <string name="settings_update_hint">ANONYM में कोई बिल्ट-इन ऑटो-अपडेट नहीं है। F-Droid से अपडेट करें, या GitHub से नवीनतम साइन किया हुआ APK डाउनलोड करके इसी के ऊपर इंस्टॉल करें (सिग्नेचर एक ही है)।</string>
+    <string name="settings_update_hint">ANONYM में कोई बिल्ट-इन ऑटो-अपडेट नहीं है। GitHub से नवीनतम साइन किया हुआ APK डाउनलोड करके इसी के ऊपर इंस्टॉल करें (सिग्नेचर एक ही है)।</string>
     <string name="settings_check_updates">नवीनतम संस्करण पाएँ (GitHub)</string>
     <string name="settings_about_author">eVersor-HN द्वारा बनाया गया</string>
     <string name="settings_github">GitHub / स्रोत कोड</string>

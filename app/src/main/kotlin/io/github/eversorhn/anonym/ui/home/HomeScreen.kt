@@ -341,10 +341,10 @@ private fun BackendStatusCard(state: BackendState, onConnectShizuku: () -> Unit,
                 style = MaterialTheme.typography.bodyMedium.merge(MonoData),
                 color = if (connected) MaterialTheme.colorScheme.onSurface else accent,
                 modifier = Modifier.weight(1f),
-                // The disconnected states spell out what to do next ("Shizuku found - tap Connect"),
-                // which does not fit one line on a narrow phone; a second line is cheaper than
-                // ellipsising the instruction away. Connected states are short and stay on one.
-                maxLines = if (connected) 1 else 2,
+                // Nothing here fits one line on a narrow phone: disconnected states spell out what
+                // to do next ("Shizuku found - tap Connect"), and the connected ones share the row
+                // with the Setup / help button, which truncated even "Root connected".
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (connected) {

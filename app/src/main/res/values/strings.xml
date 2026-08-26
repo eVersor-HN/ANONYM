@@ -162,7 +162,7 @@ No app can guarantee zero emissions: this is enforced in software, not by a hard
     <string name="settings_no_internet_note">ANONYM never requests internet access — everything runs fully offline, on-device.</string>
     <string name="settings_permissions">Permissions &amp; setup</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">ANONYM has no built-in auto-update. Update through F-Droid, or download the newest signed APK from GitHub and install it over this one (same signature).</string>
+    <string name="settings_update_hint">ANONYM has no built-in auto-update. Download the newest signed APK from GitHub and install it over this one (same signature).</string>
     <string name="settings_check_updates">Get the latest version (GitHub)</string>
     <string name="settings_about_author">Made by eVersor-HN</string>
     <string name="settings_github">GitHub / source code</string>

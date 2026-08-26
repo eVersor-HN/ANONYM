@@ -224,7 +224,7 @@ Nessuna app può garantire zero emissioni: questo è imposto via software, non d
     <string name="permissions_granted">✓ Concesso</string>
     <string name="settings_permissions">Permessi &amp; configurazione</string>
     <string name="settings_updates_section">Aggiornamenti</string>
-    <string name="settings_update_hint">ANONYM non ha un aggiornamento automatico integrato. Aggiorna tramite F-Droid, oppure scarica l\'APK firmato più recente da GitHub e installalo sopra questo (stessa firma).</string>
+    <string name="settings_update_hint">ANONYM non ha un aggiornamento automatico integrato. Scarica l\'APK firmato più recente da GitHub e installalo sopra questo (stessa firma).</string>
     <string name="settings_check_updates">Scarica la versione più recente (GitHub)</string>
     <string name="settings_about_author">Creata da eVersor-HN</string>
     <string name="settings_github">GitHub / codice sorgente</string>

@@ -224,7 +224,7 @@ Geen enkele app kan nul uitzendingen garanderen: dit wordt in software afgedwong
     <string name="permissions_granted">✓ Verleend</string>
     <string name="settings_permissions">Toestemmingen &amp; instellen</string>
     <string name="settings_updates_section">Updates</string>
-    <string name="settings_update_hint">ANONYM heeft geen ingebouwde automatische update. Werk bij via F-Droid, of download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
+    <string name="settings_update_hint">ANONYM heeft geen ingebouwde automatische update. Download de nieuwste ondertekende APK van GitHub en installeer die over deze heen (zelfde handtekening).</string>
     <string name="settings_check_updates">Nieuwste versie ophalen (GitHub)</string>
     <string name="settings_about_author">Gemaakt door eVersor-HN</string>
     <string name="settings_github">GitHub / broncode</string>

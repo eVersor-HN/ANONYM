@@ -223,7 +223,7 @@
     <string name="permissions_granted">✓ ممنوح</string>
     <string name="settings_permissions">الأذونات والإعداد</string>
     <string name="settings_updates_section">التحديثات</string>
-    <string name="settings_update_hint">لا يحتوي ANONYM على تحديث تلقائي مدمج. حدّثه عبر F-Droid، أو نزّل أحدث حزمة APK موقّعة من GitHub وثبّتها فوق الحالية (بالتوقيع نفسه).</string>
+    <string name="settings_update_hint">لا يحتوي ANONYM على تحديث تلقائي مدمج. نزّل أحدث حزمة APK موقّعة من GitHub وثبّتها فوق الحالية (بالتوقيع نفسه).</string>
     <string name="settings_check_updates">احصل على أحدث إصدار (GitHub)</string>
     <string name="settings_about_author">من إعداد eVersor-HN</string>
     <string name="settings_github">GitHub / الشيفرة المصدرية</string>

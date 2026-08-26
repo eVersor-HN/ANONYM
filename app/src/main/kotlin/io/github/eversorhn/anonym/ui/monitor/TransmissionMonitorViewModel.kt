@@ -196,6 +196,16 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
         private const val LEAK_CONFIRM_SECONDS = 3
         private const val LEAK_HOLD_SECONDS = 5
 
+        /**
+         * Android reports IPv4 peers reached over a dual-stack socket in the v4-mapped form
+         * `[::ffff:142.251.127.188]:5228`. This is the screen that tells people where their device
+         * is talking to, so it shows the address they can actually recognise.
+         */
+        private val V4_MAPPED = Regex("""^\[::ffff:((?:\d{1,3}\.){3}\d{1,3})](:\d+)$""", RegexOption.IGNORE_CASE)
+
+        private fun tidyPeer(peer: String): String =
+            V4_MAPPED.matchEntire(peer)?.let { it.groupValues[1] + it.groupValues[2] } ?: peer
+
         /** Parses `ss -tun state established` output into protocol + peer pairs. */
         fun parseConnections(lines: List<String>): List<Connection> = lines.mapNotNull { line ->
             val parts = line.trim().split(Regex("\\s+"))
@@ -203,7 +213,7 @@ class TransmissionMonitorViewModel(application: Application) : AndroidViewModel(
             val proto = parts[0].lowercase()
             if (proto != "tcp" && proto != "udp") return@mapNotNull null // skips the header row
             val peer = parts.last()
-            if (peer.isBlank()) null else Connection(proto, peer)
+            if (peer.isBlank()) null else Connection(proto, tidyPeer(peer))
         }
     }
 }
