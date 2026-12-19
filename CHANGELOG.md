@@ -1,76 +1,102 @@
-# What's New in ANONYM
-
-Built forward. Tracked clearly. Newest first.
-
----
+# Changelog
 
 ## 0.3.5 — 2026-08-23
 
-- Every screen is now fully translated in all 15 supported languages.
-- The panic-lock verifies your current lock-screen credential before arming, so it can no longer arm into a state where it would silently fail under pressure.
-- The panic-lock screen shows whether its watcher is actually running, and the app now tells you when protection could not be restored after a reboot instead of leaving you to assume it survived.
+### Added
 - Schedules support windows that cross midnight, such as 22:00 to 06:00.
-- Countdowns show days on long cycles, and the status notification stays readable when no rule is active.
-- The transmission monitor keeps its session totals and 60-second history when you rotate the device, and its leak warning no longer flickers.
-- Notification access is requested when you start automation, not on first launch.
-- Broader accessibility support, clearer loading and error states, and larger touch targets throughout.
-- Stronger encrypted-storage foundation for the stored panic credentials.
+- Panic-lock screen shows whether its watcher is running.
+- Notification reports when protection cannot be restored after a reboot.
+- Countdowns show days on long cycles.
+
+### Changed
+- Translations cover every screen in all 15 supported languages.
+- Panic-lock verifies the current lock-screen credential before arming.
+- Notification access is requested when automation starts, not on first launch.
+- Accessibility support is broader, loading and error states are clearer, and touch targets are larger.
+- Encrypted storage for the stored panic credentials is strengthened.
+
+### Fixed
+- Panic-lock no longer arms into a state where it fails silently.
+- Transmission monitor keeps session totals and 60-second history on device rotation.
+- Leak warning in the transmission monitor no longer flickers.
+- Status notification stays readable when no rule is active.
 
 ## 0.3.4 — 2026-08-20
 
-- The app draws edge to edge and uses the full screen behind the system bars.
-- Rule rows show a compact status so the countdown is never cut off on narrower screens.
+### Changed
+- App draws edge to edge behind the system bars.
+
+### Fixed
+- Rule rows show a compact status so the countdown is not cut off on narrow screens.
 
 ## 0.3.3 — 2026-08-20
 
-- Arming the panic-lock now requires two deliberate typed confirmations, so it cannot be triggered by accident.
+### Changed
+- Arming the panic-lock requires two typed confirmations to prevent accidental triggering.
 
 ## 0.3.2 — 2026-08-20
 
-- The dashboard title bar now reads just "ANONYM".
+### Changed
+- Dashboard title bar shows the app name only.
 
 ## 0.3.1 — 2026-08-20
 
-- The dashboard fits a single portrait screen without scrolling, with a compact mode on shorter displays.
+### Changed
+- Dashboard fits a single portrait screen without scrolling, with a compact mode on shorter displays.
 
 ## 0.3.0 — 2026-08-20
 
-- New transmission monitor: live sent and received byte rates with a 60-second history, the real state of every radio, and the established outbound connections.
-- Warns when traffic leaves while Wi-Fi and mobile data are both off, and when airplane mode is being bypassed.
-- Explains why mobile data off is not the same as the modem being off.
+### Added
+- Transmission monitor shows live sent and received byte rates, a 60-second history, radio states and established outbound connections.
+- Warning when traffic leaves while Wi-Fi and mobile data are both off.
+- Warning when airplane mode is bypassed.
+- Note explains why mobile data off differs from the modem being off.
 
 ## 0.2.3 — 2026-08-20
 
-- Backend status now reflects the backend you selected.
+### Fixed
+- Backend status reflects the selected backend.
 
 ## 0.2.2 — 2026-08-20
 
-- Added Bluetooth and location to the scheduled radios.
+### Added
+- Bluetooth and location as scheduled radios.
+
+### Changed
 - Root access is recovered automatically after it is granted.
 - Granted permissions are reflected immediately in the interface.
 
 ## 0.2.1 — 2026-08-19
 
-- New clock schedule mode: set on and off times on the weekdays you choose.
+### Added
+- Clock schedule mode with on and off times on selected weekdays.
 
 ## 0.2.0 — 2026-08-19
 
-- Redesigned interface for OLED displays, with tappable rule rows and a responsive layout.
-- Set all radios at once with a single bulk rule.
-- Forced reboots keep running even if the app is stopped.
-- Stop automation directly from the notification.
-- Added in-app update check, about screen and tutorial.
+### Added
+- Bulk rule that sets all radios at once.
+- Stop-automation action in the notification.
+- In-app update check, about screen and tutorial.
+
+### Changed
+- Interface is redesigned for OLED displays, with tappable rule rows and a responsive layout.
+- Forced reboots keep running when the app is stopped.
 
 ## 0.1.2 — 2026-08-19
 
-- Much smaller download.
-- Experimental panic-lock support without root, via Shizuku.
+### Added
+- Experimental panic-lock support without root via Shizuku.
+
+### Changed
+- Download size is reduced.
 
 ## 0.1.1 — 2026-08-19
 
-- The panic-lock is restored automatically after a reboot, with its credentials kept encrypted while armed.
+### Added
+- Panic-lock is restored automatically after a reboot, with credentials kept encrypted while armed.
 
 ## 0.1.0 — 2026-08-19
 
-- First release: schedule Wi-Fi, mobile data and airplane mode on and off, with timed reboots and an optional panic-lock.
-- Available in 15 languages.
+### Added
+- Scheduling of Wi-Fi, mobile data and airplane mode on and off, with timed reboots and an optional panic-lock.
+- Translations in 15 languages.

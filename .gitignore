@@ -21,3 +21,10 @@ keystore.properties
 *.keystore
 app/keystore/
 dist/
+
+# Never in the repository
+.claude/
+CLAUDE.md
+AGENTS.md
+.env
+*demo*.html
